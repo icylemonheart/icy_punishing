@@ -14,13 +14,15 @@ public class SkillState {
     public static final int MAX_ORBS = HOTBAR_SLOTS + STORED_SLOTS;
     public static final int MAX_ENERGY = 100;
 
+    public static final int MAX_OVERLOAD = 60;
+
     private final List<SignalOrb> orbs = new ArrayList<>(MAX_ORBS);
     private int energy;
     private boolean combatMode;
     private int burstTicks;
     private int fireBuffTicks;
     private float fireRatio;
-    /** 未触发过的计时哨兵值：不可用 Long.MIN_VALUE（参与减法会溢出成负数）。 */
+
     public static final long NO_TIME = -100_000L;
 
     private long lastTripleGameTime = NO_TIME;
@@ -29,53 +31,81 @@ public class SkillState {
     private long lastDodgeGameTime = NO_TIME;
     private int rageStacks;
     private int rageTicks;
-    /** 已发放过技能点的经验等级里程碑（每 10 级一个）。 */
+
     private int skillMilestone;
     private int dodgeCooldownTicks;
-    /** 黎明：必杀「红莲剑」剩余时间（tick）。 */
+
     private int dawnBladeTicks;
-    /** 黎明：武器技能「逆断之影」雷伤层数（0-4）。 */
+
     private int lightningStacks;
-    /** 黎明：逆断之影层数剩余时间（tick）。 */
+
     private int lightningTicks;
-    /** 黎明：必杀触发的额外伤害加成剩余时间（tick）。 */
+
     private int ultShadowTicks;
-    /** 黎明：SSS+ 黎明解放额外伤害剩余时间（tick）。 */
+
     private int dawnExtraTicks;
-    /** 黎明：消红/蓝球后获得的引雷蓄势剩余时间（tick）。 */
+
     private int thunderChargeTicks;
-    /** 黎明：跃升 9 级后必杀附带的能量回复剩余时间（tick）。 */
+
     private int ultRefundTicks;
-    /** 深红之渊：剑气状态剩余时间（tick）。 */
+
     private int swordAuraTicks;
-    /** 深红之渊：霸体（免疫击退）剩余时间（tick）。 */
+
     private int superArmorTicks;
-    /** 深红之渊：心剑层数（0-2）。 */
+
     private int swordStacks;
-    /** 深红之渊：强化状态剩余时间（tick）。 */
+
     private int enhanceTicks;
-    /** 深红之渊：强化状态对应的消球数（1-3）。 */
+
     private int enhanceTier;
-    /** 深红之渊：赤鞘出物理伤害加成剩余时间（tick）。 */
+
     private int crimsonTicks;
-    /** 深红之渊：落樱散华层数（0-10）。 */
+
     private int orbBuffStacks;
-    /** 深红之渊：落樱散华剩余时间（tick）。 */
+
     private int orbBuffTicks;
-    /** 深红之渊：剑气状态下必杀后可释放剑气爆发的窗口（tick）。 */
+
     private int ultSwordTicks;
-    /** 深红之渊：三消蓝球后的剑气触发窗口（tick）。 */
+
     private int blueTripleTicks;
-    /** 深红之渊：跃升 18 级的首次出场能量是否已发放。 */
+
     private boolean deployEnergyGranted;
-    /** 深红之渊：武器技能「进入剑气额外获得剑气球」的冷却到期时间（gameTime）。 */
+
     private long auraOrbReadyTime = NO_TIME;
-    /** 深红之渊：太刀大招锁定剩余时间（tick），期间禁止移动、跳跃与左键攻击。 */
+
     private int ultLockTicks;
-    /** 深红之渊：大招锁定期间保持的坐标。 */
+
     private double ultLockX;
     private double ultLockY;
     private double ultLockZ;
+
+    private int overload;
+
+    private int ultFieldTicks;
+
+    private int polarTicks;
+
+    private int radiationTicks;
+
+    private int brandTicks;
+
+    private int brandTier;
+
+    private int coreAtkStacks;
+
+    private int coreAtkTicks;
+
+    private int polarChain;
+
+    private boolean yayuPolar;
+
+    private int yayuUltPoints;
+
+    private long yayuPolarCooldownUntil = NO_TIME;
+
+    private int yayuIceBuffTicks;
+
+    private boolean yayuDeployInit;
 
     public List<SignalOrb> getOrbs() {
         return orbs;
@@ -149,7 +179,6 @@ public class SkillState {
         this.lastDodgeGameTime = lastDodgeGameTime;
     }
 
-    /** 怒火狂刃层数（0-5）。 */
     public int getRageStacks() {
         return rageStacks;
     }
@@ -158,7 +187,6 @@ public class SkillState {
         this.rageStacks = rageStacks;
     }
 
-    /** 怒火狂刃剩余持续时间（tick）。 */
     public int getRageTicks() {
         return rageTicks;
     }
@@ -175,7 +203,6 @@ public class SkillState {
         this.skillMilestone = skillMilestone;
     }
 
-    /** 闪避剩余冷却（tick）。 */
     public int getDodgeCooldownTicks() {
         return dodgeCooldownTicks;
     }
@@ -340,7 +367,6 @@ public class SkillState {
         return ultLockTicks;
     }
 
-    /** 开始大招锁定：记录当前坐标并设置持续时间。 */
     public void startUltLock(int ticks, double x, double y, double z) {
         this.ultLockTicks = ticks;
         this.ultLockX = x;
@@ -354,7 +380,6 @@ public class SkillState {
         }
     }
 
-    /** 强制解除大招锁定。 */
     public void clearUltLock() {
         this.ultLockTicks = 0;
     }
@@ -371,12 +396,122 @@ public class SkillState {
         return ultLockZ;
     }
 
-    /** 把所有信号球转化为指定类型（剑气状态）。 */
+    public int getOverload() {
+        return overload;
+    }
+
+    public void setOverload(int overload) {
+        this.overload = Math.max(0, Math.min(MAX_OVERLOAD, overload));
+    }
+
+    public int getUltFieldTicks() {
+        return ultFieldTicks;
+    }
+
+    public void setUltFieldTicks(int ultFieldTicks) {
+        this.ultFieldTicks = Math.max(0, ultFieldTicks);
+    }
+
+    public int getPolarTicks() {
+        return polarTicks;
+    }
+
+    public void setPolarTicks(int polarTicks) {
+        this.polarTicks = Math.max(0, polarTicks);
+    }
+
+    public int getRadiationTicks() {
+        return radiationTicks;
+    }
+
+    public void setRadiationTicks(int radiationTicks) {
+        this.radiationTicks = Math.max(0, radiationTicks);
+    }
+
+    public int getBrandTicks() {
+        return brandTicks;
+    }
+
+    public void setBrandTicks(int brandTicks) {
+        this.brandTicks = Math.max(0, brandTicks);
+    }
+
+    public int getBrandTier() {
+        return brandTier;
+    }
+
+    public void setBrandTier(int brandTier) {
+        this.brandTier = Math.max(0, Math.min(3, brandTier));
+    }
+
+    public int getCoreAtkStacks() {
+        return coreAtkStacks;
+    }
+
+    public void setCoreAtkStacks(int coreAtkStacks) {
+        this.coreAtkStacks = Math.max(0, Math.min(3, coreAtkStacks));
+    }
+
+    public int getCoreAtkTicks() {
+        return coreAtkTicks;
+    }
+
+    public void setCoreAtkTicks(int coreAtkTicks) {
+        this.coreAtkTicks = Math.max(0, coreAtkTicks);
+    }
+
+    public int getPolarChain() {
+        return polarChain;
+    }
+
+    public void setPolarChain(int polarChain) {
+        this.polarChain = Math.max(0, Math.min(3, polarChain));
+    }
+
+    public boolean isYayuPolar() {
+        return yayuPolar;
+    }
+
+    public void setYayuPolar(boolean yayuPolar) {
+        this.yayuPolar = yayuPolar;
+    }
+
+    public int getYayuUltPoints() {
+        return yayuUltPoints;
+    }
+
+    public void setYayuUltPoints(int yayuUltPoints) {
+        this.yayuUltPoints = Math.max(0, Math.min(4, yayuUltPoints));
+    }
+
+    public long getYayuPolarCooldownUntil() {
+        return yayuPolarCooldownUntil;
+    }
+
+    public void setYayuPolarCooldownUntil(long yayuPolarCooldownUntil) {
+        this.yayuPolarCooldownUntil = yayuPolarCooldownUntil;
+    }
+
+    public int getYayuIceBuffTicks() {
+        return yayuIceBuffTicks;
+    }
+
+    public void setYayuIceBuffTicks(int yayuIceBuffTicks) {
+        this.yayuIceBuffTicks = Math.max(0, yayuIceBuffTicks);
+    }
+
+    public boolean isYayuDeployInit() {
+        return yayuDeployInit;
+    }
+
+    public void setYayuDeployInit(boolean yayuDeployInit) {
+        this.yayuDeployInit = yayuDeployInit;
+    }
+
     public void convertAllOrbs(SignalOrb orb) {
         orbs.replaceAll(o -> orb);
     }
 
-    /** 按色块重新排列，便于凑成三消。 */
     public void sortGrouped() {
         orbs.sort(java.util.Comparator.comparingInt(o -> o.id));
     }
@@ -407,7 +542,7 @@ public class SkillState {
         while (end + 1 <= limit && orbs.get(end + 1) == color) {
             end++;
         }
-        // 单次最多消除 3 个同色球；超过 3 时取包含点击位置的 3 格窗口
+
         if (end - start + 1 > 3) {
             int s = Math.max(start, Math.min(index - 1, end - 2));
             start = s;
@@ -418,7 +553,6 @@ public class SkillState {
         return consumed;
     }
 
-    /** 只消除指定位置的 1 个球（剑气球无二消/三消）。 */
     public int consumeOne(int index) {
         if (orbAt(index) == null) {
             return 0;
@@ -475,6 +609,20 @@ public class SkillState {
         tag.putInt("blueTriple", blueTripleTicks);
         tag.putBoolean("deployEnergy", deployEnergyGranted);
         tag.putLong("auraOrbReady", auraOrbReadyTime);
+        tag.putInt("overload", overload);
+        tag.putInt("ultField", ultFieldTicks);
+        tag.putInt("polar", polarTicks);
+        tag.putInt("radiation", radiationTicks);
+        tag.putInt("brandTicks", brandTicks);
+        tag.putInt("brandTier", brandTier);
+        tag.putInt("coreAtkStacks", coreAtkStacks);
+        tag.putInt("coreAtkTicks", coreAtkTicks);
+        tag.putInt("polarChain", polarChain);
+        tag.putBoolean("yayuPolar", yayuPolar);
+        tag.putInt("yayuUltPoints", yayuUltPoints);
+        tag.putLong("yayuPolarCd", yayuPolarCooldownUntil);
+        tag.putInt("yayuIceBuff", yayuIceBuffTicks);
+        tag.putBoolean("yayuDeployInit", yayuDeployInit);
         return tag;
     }
 
@@ -515,15 +663,27 @@ public class SkillState {
         state.blueTripleTicks = tag.getInt("blueTriple");
         state.deployEnergyGranted = tag.getBoolean("deployEnergy");
         state.auraOrbReadyTime = clampTime(readTime(tag, "auraOrbReady"));
+        state.overload = Math.max(0, Math.min(MAX_OVERLOAD, tag.getInt("overload")));
+        state.ultFieldTicks = tag.getInt("ultField");
+        state.polarTicks = tag.getInt("polar");
+        state.radiationTicks = tag.getInt("radiation");
+        state.brandTicks = tag.getInt("brandTicks");
+        state.brandTier = tag.getInt("brandTier");
+        state.coreAtkStacks = tag.getInt("coreAtkStacks");
+        state.coreAtkTicks = tag.getInt("coreAtkTicks");
+        state.polarChain = tag.getInt("polarChain");
+        state.yayuPolar = tag.getBoolean("yayuPolar");
+        state.yayuUltPoints = Math.max(0, Math.min(4, tag.getInt("yayuUltPoints")));
+        state.yayuPolarCooldownUntil = clampTime(readTime(tag, "yayuPolarCd"));
+        state.yayuIceBuffTicks = tag.getInt("yayuIceBuff");
+        state.yayuDeployInit = tag.getBoolean("yayuDeployInit");
         return state;
     }
 
-    /** 读取计时字段，缺省视为从未触发。 */
     private static long readTime(CompoundTag tag, String key) {
         return tag.contains(key) ? tag.getLong(key) : NO_TIME;
     }
 
-    /** 兼容旧存档里写入的 Long.MIN_VALUE，避免减法溢出。 */
     private static long clampTime(long value) {
         return value < NO_TIME ? NO_TIME : value;
     }

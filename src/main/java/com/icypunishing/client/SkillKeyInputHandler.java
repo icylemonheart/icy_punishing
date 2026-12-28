@@ -44,7 +44,7 @@ public final class SkillKeyInputHandler {
                 while (slots[i].consumeClick()) {
                 }
             }
-            // 战斗态接管 Shift：触发闪避并禁止潜行
+
             while (minecraft.options.keyShift.consumeClick()) {
                 PacketDistributor.sendToServer(new ServerboundSkillKeyPayload((byte) 10));
             }

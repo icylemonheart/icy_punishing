@@ -13,17 +13,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * 极简 OBJ 加载器：支持 v / vt / vn / f / g，按 g 分组存面。
- * item_blade 缩到 0.9 格；blade / blade_luminous 绕 Z -90° 立起、总长 4 格。
- */
 public class ObjModel {
 
     public static class Face {
-        // 3 或 4 个顶点
-        public final float[][] pos;    // [n][3]
-        public final float[][] uv;     // [n][2]
-        public final float[][] normal; // [n][3]
+
+        public final float[][] pos;
+        public final float[][] uv;
+        public final float[][] normal;
         public final int count;
 
         public Face(float[][] pos, float[][] uv, float[][] normal, int count) {
@@ -36,11 +32,39 @@ public class ObjModel {
 
     public final Map<String, List<Face>> groups = new HashMap<>();
 
-    // builtin/entity 空间 1 单位 = 1 格。目标：刀总长 4 格，原始 x=0（护手处）对齐手部锚点（拔刀剑约定）
-    // blade/blade_luminous：原始 X[-350.5..45] 绕 Z -90° -> Y
-    private static final float WORLD_SCALE = 4.0F / 395.5F;
+    private static final float BASE_WORLD_SCALE = 4.0F / 395.5F;
     private static final float WORLD_Y_OFFSET = 0.0F;
-    // item_blade：141.42x141.42 平面图标，缩到 0.9 格居中
+
+    private static final float REF_LENGTH = 1.141F;
+
+    private static final Map<String, Float> OFFICIAL_LENGTH = Map.ofEntries(
+            Map.entry("tachi", 1.144F),
+            Map.entry("hugotou", 1.144F),
+            Map.entry("mumei", 1.143F),
+            Map.entry("kyuuji", 1.163F),
+            Map.entry("tianlang", 1.171F),
+            Map.entry("honglian", 1.154F),
+            Map.entry("yingda", 1.172F),
+            Map.entry("hongying", 1.130F),
+            Map.entry("fenying", 1.088F),
+            Map.entry("lupercalia", 1.128F),
+            Map.entry("floranum", 1.298F),
+            Map.entry("gulinfengren", 1.122F),
+            Map.entry("museyidian", 1.119F),
+
+            Map.entry("canguang", 1.172F),
+
+            Map.entry("sarariel_c1", 1.0506F),
+            Map.entry("sarariel_c2", 1.0694F),
+            Map.entry("sarariel_c3", 1.0563F),
+            Map.entry("sarariel_c4", 1.0603F),
+
+            Map.entry("zhuhua_c1", 1.0604F),
+            Map.entry("zhuhua_c2", 1.0604F),
+            Map.entry("zhuhua_c3", 1.0604F),
+            Map.entry("zhuhua_c4", 1.0604F));
+    private float worldScale = BASE_WORLD_SCALE;
+
     private static final float ICON_SCALE = 0.9F / 141.42F;
 
     private static final Map<ResourceLocation, ObjModel> CACHE = new HashMap<>();
@@ -55,8 +79,20 @@ public class ObjModel {
         });
     }
 
+    private static float lengthScale(ResourceLocation loc) {
+        String path = loc.getPath();
+        int slash = path.lastIndexOf('/');
+        String file = slash >= 0 ? path.substring(slash + 1) : path;
+        String key = file.endsWith("_blade.obj")
+                ? file.substring(0, file.length() - "_blade.obj".length())
+                : file.replace(".obj", "");
+        Float len = OFFICIAL_LENGTH.get(key);
+        return len != null ? len / REF_LENGTH : 1.0F;
+    }
+
     public static ObjModel load(ResourceManager rm, ResourceLocation loc) throws Exception {
         ObjModel model = new ObjModel();
+        model.worldScale = BASE_WORLD_SCALE * lengthScale(loc);
 
         List<float[]> positions = new ArrayList<>();
         List<float[]> uvs = new ArrayList<>();
@@ -80,7 +116,7 @@ public class ObjModel {
                     String[] p = line.substring(3).trim().split("\\s+");
                     float u = Float.parseFloat(p[0]);
                     float v = p.length > 1 ? Float.parseFloat(p[1]) : 0.0F;
-                    // OBJ 的 v 原点在左下，MC 在左上，翻转
+
                     uvs.add(new float[]{u, 1.0F - v});
                 } else if (line.startsWith("vn ")) {
                     String[] p = line.substring(3).trim().split("\\s+");
@@ -107,17 +143,16 @@ public class ObjModel {
                         vnIdx[i] = resolveIndex(parseIntSafe(tok, 2), normals.size());
                     }
 
-                    // 三角化：扇形拆分；3 直接存，4 直接存（QUAD），>4 拆成多个
                     List<Face> faces = model.groups.computeIfAbsent(currentGroup, k -> new ArrayList<>());
                     if (n <= 4) {
-                        faces.add(buildFace(currentGroup, positions, uvs, normals, vIdx, vtIdx, vnIdx, n));
+                        faces.add(buildFace(model.worldScale, currentGroup, positions, uvs, normals, vIdx, vtIdx, vnIdx, n));
                     } else {
-                        // 扇形：(0,i,i+1)
+
                         for (int i = 1; i + 1 < n; i++) {
                             int[] fv = {vIdx[0], vIdx[i], vIdx[i + 1]};
                             int[] fvt = {vtIdx[0], vtIdx[i], vtIdx[i + 1]};
                             int[] fvn = {vnIdx[0], vnIdx[i], vnIdx[i + 1]};
-                            faces.add(buildFace(currentGroup, positions, uvs, normals, fv, fvt, fvn, 3));
+                            faces.add(buildFace(model.worldScale, currentGroup, positions, uvs, normals, fv, fvt, fvn, 3));
                         }
                     }
                 }
@@ -133,14 +168,13 @@ public class ObjModel {
         return Integer.parseInt(s);
     }
 
-    /** OBJ 索引 1-based；负值为相对索引（-1 = 最后一个）。返回 0-based；无效返回 -1 */
     private static int resolveIndex(int raw, int size) {
         if (raw == 0) return -1;
         if (raw > 0) return raw - 1;
         return size + raw;
     }
 
-    private static Face buildFace(String group, List<float[]> positions, List<float[]> uvs, List<float[]> normals,
+    private static Face buildFace(float worldScale, String group, List<float[]> positions, List<float[]> uvs, List<float[]> normals,
                                   int[] vIdx, int[] vtIdx, int[] vnIdx, int n) {
         boolean icon = "item_blade".equalsIgnoreCase(group);
         float[][] pos = new float[n][3];
@@ -149,15 +183,15 @@ public class ObjModel {
         for (int i = 0; i < n; i++) {
             float[] p = vIdx[i] >= 0 && vIdx[i] < positions.size() ? positions.get(vIdx[i]) : new float[]{0, 0, 0};
             if (icon) {
-                // 平面图标：缩到 0.9 格，中心对齐
+
                 pos[i][0] = p[0] * ICON_SCALE;
                 pos[i][1] = p[1] * ICON_SCALE;
                 pos[i][2] = p[2] * ICON_SCALE;
             } else {
-                // 世界刀身：绕 Z -90° (x,y,z)->(y,-x,z)，再缩放平移
-                pos[i][0] = p[1] * WORLD_SCALE;
-                pos[i][1] = -p[0] * WORLD_SCALE + WORLD_Y_OFFSET;
-                pos[i][2] = p[2] * WORLD_SCALE;
+
+                pos[i][0] = p[1] * worldScale;
+                pos[i][1] = -p[0] * worldScale + WORLD_Y_OFFSET;
+                pos[i][2] = p[2] * worldScale;
             }
             if (vtIdx[i] >= 0 && vtIdx[i] < uvs.size()) {
                 float[] t = uvs.get(vtIdx[i]);
@@ -170,7 +204,7 @@ public class ObjModel {
                 if (icon) {
                     nor[i][0] = nn[0]; nor[i][1] = nn[1]; nor[i][2] = nn[2];
                 } else {
-                    // 法线同步绕 Z -90°
+
                     float nx = nn[1], ny = -nn[0], nz = nn[2];
                     float len = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
                     if (len > 1e-6f) { nx /= len; ny /= len; nz /= len; }

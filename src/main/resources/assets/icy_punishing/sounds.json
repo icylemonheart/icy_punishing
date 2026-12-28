@@ -1,0 +1,2098 @@
+{
+  "hy_act_flash1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/act_flash1",
+        "stream": false
+      }
+    ]
+  },
+  "hy_act_flash2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/act_flash2",
+        "stream": false
+      }
+    ]
+  },
+  "hy_nml_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/nml_1",
+        "stream": false
+      }
+    ]
+  },
+  "hy_nml_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/nml_2",
+        "stream": false
+      }
+    ]
+  },
+  "hy_nml_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/nml_3",
+        "stream": false
+      }
+    ]
+  },
+  "hy_nml_4": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/nml_4",
+        "stream": false
+      }
+    ]
+  },
+  "hy_nml_5": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/nml_5",
+        "stream": false
+      }
+    ]
+  },
+  "hy_nml_6": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/nml_6",
+        "stream": false
+      }
+    ]
+  },
+  "hy_atk41": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/atk41",
+        "stream": false
+      }
+    ]
+  },
+  "hy_atk42": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/atk42",
+        "stream": false
+      }
+    ]
+  },
+  "hy_atk43": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/atk43",
+        "stream": false
+      }
+    ]
+  },
+  "hy_atk44": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/atk44",
+        "stream": false
+      }
+    ]
+  },
+  "hy_dandao41": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/dandao41",
+        "stream": false
+      }
+    ]
+  },
+  "hy_dandao42": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/dandao42",
+        "stream": false
+      }
+    ]
+  },
+  "hy_dandao43": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/dandao43",
+        "stream": false
+      }
+    ]
+  },
+  "hy_dandao44": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/dandao44",
+        "stream": false
+      }
+    ]
+  },
+  "hy_skill_11": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/skill_11",
+        "stream": false
+      }
+    ]
+  },
+  "hy_skill_13": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/skill_13",
+        "stream": false
+      }
+    ]
+  },
+  "hy_skill_13zha": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/skill_13zha",
+        "stream": false
+      }
+    ]
+  },
+  "hy_skill_21": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/skill_21",
+        "stream": false
+      }
+    ]
+  },
+  "hy_skill_31": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/skill_31",
+        "stream": false
+      }
+    ]
+  },
+  "hy_skill_33": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/skill_33",
+        "stream": false
+      }
+    ]
+  },
+  "hy_buff01": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/buff01",
+        "stream": false
+      }
+    ]
+  },
+  "hy_ex_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/ex_1",
+        "stream": false
+      }
+    ]
+  },
+  "hy_ex_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/ex_2",
+        "stream": false
+      }
+    ]
+  },
+  "hy_ex_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/ex_3",
+        "stream": false
+      }
+    ]
+  },
+  "hy_ex_nato": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/ex_nato",
+        "stream": false
+      }
+    ]
+  },
+  "hy_ult": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/ult",
+        "stream": false
+      }
+    ]
+  },
+  "hy_ult_buff": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/ult_buff",
+        "stream": false
+      }
+    ]
+  },
+  "hy_ult_weapon": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/ult_weapon",
+        "stream": false
+      }
+    ]
+  },
+  "hy_ult_hit1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/ult_hit1",
+        "stream": false
+      }
+    ]
+  },
+  "hy_ult_hit2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/ult_hit2",
+        "stream": false
+      }
+    ]
+  },
+  "hy_imp_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/imp_1",
+        "stream": false
+      }
+    ]
+  },
+  "hy_imp_2a": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/imp_2a",
+        "stream": false
+      }
+    ]
+  },
+  "hy_imp_2b": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/imp_2b",
+        "stream": false
+      }
+    ]
+  },
+  "hy_imp_3a": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/imp_3a",
+        "stream": false
+      }
+    ]
+  },
+  "hy_imp_3b": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/imp_3b",
+        "stream": false
+      }
+    ]
+  },
+  "hy_imp_3c": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/imp_3c",
+        "stream": false
+      }
+    ]
+  },
+  "hy_imp_4": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/imp_4",
+        "stream": false
+      }
+    ]
+  },
+  "hy_imp_5a": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/imp_5a",
+        "stream": false
+      }
+    ]
+  },
+  "hy_imp_5b": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/imp_5b",
+        "stream": false
+      }
+    ]
+  },
+  "hy_imp_11": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/imp_11",
+        "stream": false
+      }
+    ]
+  },
+  "hy_imp_31": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/imp_31",
+        "stream": false
+      }
+    ]
+  },
+  "hy_imp_41": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/imp_41",
+        "stream": false
+      }
+    ]
+  },
+  "hy_qte": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/qte",
+        "stream": false
+      }
+    ]
+  },
+  "hy_qte_dilie": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/qte_dilie",
+        "stream": false
+      }
+    ]
+  },
+  "hy_imp_qte": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hy/imp_qte",
+        "stream": false
+      }
+    ]
+  },
+  "hl_nml_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/nml_1",
+        "stream": false
+      }
+    ]
+  },
+  "hl_nml_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/nml_2",
+        "stream": false
+      }
+    ]
+  },
+  "hl_nml_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/nml_3",
+        "stream": false
+      }
+    ]
+  },
+  "hl_nml_4": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/nml_4",
+        "stream": false
+      }
+    ]
+  },
+  "hl_nml_5": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/nml_5",
+        "stream": false
+      }
+    ]
+  },
+  "hl_nml_6": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/nml_6",
+        "stream": false
+      }
+    ]
+  },
+  "hl_dual_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/dual_1",
+        "stream": false
+      }
+    ]
+  },
+  "hl_dual_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/dual_2",
+        "stream": false
+      }
+    ]
+  },
+  "hl_dual_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/dual_3",
+        "stream": false
+      }
+    ]
+  },
+  "hl_dual_4": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/dual_4",
+        "stream": false
+      }
+    ]
+  },
+  "hl_red_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/red_1",
+        "stream": false
+      }
+    ]
+  },
+  "hl_red_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/red_3",
+        "stream": false
+      }
+    ]
+  },
+  "hl_yellow_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/yellow_1",
+        "stream": false
+      }
+    ]
+  },
+  "hl_yellow_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/yellow_3",
+        "stream": false
+      }
+    ]
+  },
+  "hl_yellow_1_dilie": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/yellow_1_dilie",
+        "stream": false
+      }
+    ]
+  },
+  "hl_yellow_3_dilie": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/yellow_3_dilie",
+        "stream": false
+      }
+    ]
+  },
+  "hl_blue_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/blue_1",
+        "stream": false
+      }
+    ]
+  },
+  "hl_blue_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/blue_3",
+        "stream": false
+      }
+    ]
+  },
+  "hl_ult_start": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/ult_start",
+        "stream": false
+      }
+    ]
+  },
+  "hl_ult_slash": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/ult_slash",
+        "stream": false
+      }
+    ]
+  },
+  "hl_ult_swordarray": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/ult_swordarray",
+        "stream": false
+      }
+    ]
+  },
+  "hl_ult_houji": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/ult_houji",
+        "stream": false
+      }
+    ]
+  },
+  "hl_flash": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/flash",
+        "stream": false
+      }
+    ]
+  },
+  "hl_state_dual": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/state_dual",
+        "stream": false
+      }
+    ]
+  },
+  "hl_dualblade": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/dualblade",
+        "stream": false
+      }
+    ]
+  },
+  "hl_imp_yellow": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/imp_yellow",
+        "stream": false
+      }
+    ]
+  },
+  "hl_imp_red": {
+    "sounds": [
+      {
+        "name": "icy_punishing:hl/imp_red",
+        "stream": false
+      }
+    ]
+  },
+  "ld_nml_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/nml_1",
+        "stream": false
+      }
+    ]
+  },
+  "ld_nml_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/nml_2",
+        "stream": false
+      }
+    ]
+  },
+  "ld_nml_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/nml_3",
+        "stream": false
+      }
+    ]
+  },
+  "ld_nml_4": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/nml_4",
+        "stream": false
+      }
+    ]
+  },
+  "ld_nml_5": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/nml_5",
+        "stream": false
+      }
+    ]
+  },
+  "ld_nml_6": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/nml_6",
+        "stream": false
+      }
+    ]
+  },
+  "ld_ect_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/ect_1",
+        "stream": false
+      }
+    ]
+  },
+  "ld_ect_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/ect_2",
+        "stream": false
+      }
+    ]
+  },
+  "ld_ect_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/ect_3",
+        "stream": false
+      }
+    ]
+  },
+  "ld_ect_4": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/ect_4",
+        "stream": false
+      }
+    ]
+  },
+  "ld_ect_5": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/ect_5",
+        "stream": false
+      }
+    ]
+  },
+  "ld_ect_6": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/ect_6",
+        "stream": false
+      }
+    ]
+  },
+  "ld_red_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/red_1",
+        "stream": false
+      }
+    ]
+  },
+  "ld_red_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/red_3",
+        "stream": false
+      }
+    ]
+  },
+  "ld_redex_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/redex_1",
+        "stream": false
+      }
+    ]
+  },
+  "ld_redex_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/redex_3",
+        "stream": false
+      }
+    ]
+  },
+  "ld_yellow_1_start": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/yellow_1_start",
+        "stream": false
+      }
+    ]
+  },
+  "ld_yellow_1_field": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/yellow_1_field",
+        "stream": false
+      }
+    ]
+  },
+  "ld_yellow_3_start": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/yellow_3_start",
+        "stream": false
+      }
+    ]
+  },
+  "ld_yellow_3_field": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/yellow_3_field",
+        "stream": false
+      }
+    ]
+  },
+  "ld_yellowex_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/yellowex_1",
+        "stream": false
+      }
+    ]
+  },
+  "ld_yellowex_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/yellowex_3",
+        "stream": false
+      }
+    ]
+  },
+  "ld_blue_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/blue_1",
+        "stream": false
+      }
+    ]
+  },
+  "ld_blue_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/blue_3",
+        "stream": false
+      }
+    ]
+  },
+  "ld_blueex_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/blueex_1",
+        "stream": false
+      }
+    ]
+  },
+  "ld_blueex_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/blueex_3",
+        "stream": false
+      }
+    ]
+  },
+  "ld_ult": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/ult",
+        "stream": false
+      }
+    ]
+  },
+  "ld_ult_nerf_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/ult_nerf_1",
+        "stream": false
+      }
+    ]
+  },
+  "ld_ult_nerf_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/ult_nerf_2",
+        "stream": false
+      }
+    ]
+  },
+  "ld_ult_nerf_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/ult_nerf_3",
+        "stream": false
+      }
+    ]
+  },
+  "ld_ult_nerf_4": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/ult_nerf_4",
+        "stream": false
+      }
+    ]
+  },
+  "ld_ult_wings": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/ult_wings",
+        "stream": false
+      }
+    ]
+  },
+  "ld_iaido": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/iaido",
+        "stream": false
+      }
+    ]
+  },
+  "ld_imp_iaido_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/imp_iaido_1",
+        "stream": false
+      }
+    ]
+  },
+  "ld_imp_iaido_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/imp_iaido_2",
+        "stream": false
+      }
+    ]
+  },
+  "ld_qte": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/qte",
+        "stream": false
+      }
+    ]
+  },
+  "ld_qte_shouji_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/qte_shouji_1",
+        "stream": false
+      }
+    ]
+  },
+  "ld_qte_shouji_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/qte_shouji_2",
+        "stream": false
+      }
+    ]
+  },
+  "ld_qte_shouji_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/qte_shouji_3",
+        "stream": false
+      }
+    ]
+  },
+  "ld_qte_wuqi": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/qte_wuqi",
+        "stream": false
+      }
+    ]
+  },
+  "ld_exelec": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/exelec",
+        "stream": false
+      }
+    ]
+  },
+  "ld_inhale": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/inhale",
+        "stream": false
+      }
+    ]
+  },
+  "ld_flash": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/flash",
+        "stream": false
+      }
+    ]
+  },
+  "ld_imp_red": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/imp_red",
+        "stream": false
+      }
+    ]
+  },
+  "ld_imp_yellow": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/imp_yellow",
+        "stream": false
+      }
+    ]
+  },
+  "ld_imp_blue": {
+    "sounds": [
+      {
+        "name": "icy_punishing:ld/imp_blue",
+        "stream": false
+      }
+    ]
+  },
+  "vl_act_born": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/act_born",
+        "stream": false
+      }
+    ]
+  },
+  "vl_act_flash1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/act_flash1",
+        "stream": false
+      }
+    ]
+  },
+  "vl_act_flash2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/act_flash2",
+        "stream": false
+      }
+    ]
+  },
+  "vl_act_win": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/act_win",
+        "stream": false
+      }
+    ]
+  },
+  "vl_wuqi_xiaoshi": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/wuqi_xiaoshi",
+        "stream": false
+      }
+    ]
+  },
+  "vl_wuqi_xiaoshi_ex": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/wuqi_xiaoshi_ex",
+        "stream": false
+      }
+    ]
+  },
+  "vl_nml_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/nml_1",
+        "stream": false
+      }
+    ]
+  },
+  "vl_nml_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/nml_2",
+        "stream": false
+      }
+    ]
+  },
+  "vl_nml_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/nml_3",
+        "stream": false
+      }
+    ]
+  },
+  "vl_nml_4": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/nml_4",
+        "stream": false
+      }
+    ]
+  },
+  "vl_nml_5": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/nml_5",
+        "stream": false
+      }
+    ]
+  },
+  "vl_nml_10": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/nml_10",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_qte": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_qte",
+        "stream": false
+      }
+    ]
+  },
+  "vl_imp_nm_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/imp_nm_1",
+        "stream": false
+      }
+    ]
+  },
+  "vl_imp_nm_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/imp_nm_2",
+        "stream": false
+      }
+    ]
+  },
+  "vl_imp_nm_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/imp_nm_3",
+        "stream": false
+      }
+    ]
+  },
+  "vl_imp_nm_4": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/imp_nm_4",
+        "stream": false
+      }
+    ]
+  },
+  "vl_imp_nm_5": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/imp_nm_5",
+        "stream": false
+      }
+    ]
+  },
+  "vl_imp_red": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/imp_red",
+        "stream": false
+      }
+    ]
+  },
+  "vl_imp_yellow": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/imp_yellow",
+        "stream": false
+      }
+    ]
+  },
+  "vl_imp_yellow_dandao": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/imp_yellow_dandao",
+        "stream": false
+      }
+    ]
+  },
+  "vl_imp_blue": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/imp_blue",
+        "stream": false
+      }
+    ]
+  },
+  "vl_imp_atk_dandao": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/imp_atk_dandao",
+        "stream": false
+      }
+    ]
+  },
+  "vl_imp_atk_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/imp_atk_1",
+        "stream": false
+      }
+    ]
+  },
+  "vl_imp_atk_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/imp_atk_2",
+        "stream": false
+      }
+    ]
+  },
+  "vl_imp_atk_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/imp_atk_3",
+        "stream": false
+      }
+    ]
+  },
+  "vl_imp_atk_4": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/imp_atk_4",
+        "stream": false
+      }
+    ]
+  },
+  "vl_imp_atk_5": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/imp_atk_5",
+        "stream": false
+      }
+    ]
+  },
+  "vl_imp_ult_dandao": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/imp_ult_dandao",
+        "stream": false
+      }
+    ]
+  },
+  "vl_red_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/red_1",
+        "stream": false
+      }
+    ]
+  },
+  "vl_red_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/red_3",
+        "stream": false
+      }
+    ]
+  },
+  "vl_yellow_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/yellow_1",
+        "stream": false
+      }
+    ]
+  },
+  "vl_yellow_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/yellow_3",
+        "stream": false
+      }
+    ]
+  },
+  "vl_yellow_dandao": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/yellow_dandao",
+        "stream": false
+      }
+    ]
+  },
+  "vl_blue_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/blue_1",
+        "stream": false
+      }
+    ]
+  },
+  "vl_blue_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/blue_3",
+        "stream": false
+      }
+    ]
+  },
+  "vl_blue_dandao": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/blue_dandao",
+        "stream": false
+      }
+    ]
+  },
+  "vl_blue_dandao_ex": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/blue_dandao_ex",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_1",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_1_dandao": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_1_dandao",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_2",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_2_dandao1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_2_dandao1",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_2_dandao2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_2_dandao2",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_3",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_3_dandao": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_3_dandao",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_4": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_4",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_4_dandao": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_4_dandao",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_5": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_5",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_5_dandao1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_5_dandao1",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_5_dandao2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_5_dandao2",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_ex_5": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_ex_5",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_ex_5_dandao1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_ex_5_dandao1",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_ex_5_dandao2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_ex_5_dandao2",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_ex_6": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_ex_6",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_ex_6_buff": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_ex_6_buff",
+        "stream": false
+      }
+    ]
+  },
+  "vl_atk_ex_6_dandao": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/atk_ex_6_dandao",
+        "stream": false
+      }
+    ]
+  },
+  "vl_ult": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/ult",
+        "stream": false
+      }
+    ]
+  },
+  "vl_ult_dandao": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/ult_dandao",
+        "stream": false
+      }
+    ]
+  },
+  "vl_ult_dandao_ex": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/ult_dandao_ex",
+        "stream": false
+      }
+    ]
+  },
+  "vl_ult_dandao_ex2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:vl/ult_dandao_ex2",
+        "stream": false
+      }
+    ]
+  },
+  "cm_daoguang": {
+    "sounds": [
+      {
+        "name": "icy_punishing:cm/daoguang",
+        "stream": false
+      }
+    ]
+  },
+  "cm_baozha": {
+    "sounds": [
+      {
+        "name": "icy_punishing:cm/baozha",
+        "stream": false
+      }
+    ]
+  },
+  "cm_kuosan": {
+    "sounds": [
+      {
+        "name": "icy_punishing:cm/kuosan",
+        "stream": false
+      }
+    ]
+  },
+  "cm_shouji_dark": {
+    "sounds": [
+      {
+        "name": "icy_punishing:cm/shouji_dark",
+        "stream": false
+      }
+    ]
+  },
+  "cm_lightningfall": {
+    "sounds": [
+      {
+        "name": "icy_punishing:cm/lightningfall",
+        "stream": false
+      }
+    ]
+  },
+  "cm_luolei": {
+    "sounds": [
+      {
+        "name": "icy_punishing:cm/luolei",
+        "stream": false
+      }
+    ]
+  },
+  "yy_act_flash_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/act_flash_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_act_flash_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/act_flash_2",
+        "stream": false
+      }
+    ]
+  },
+  "yy_atk_nm_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/atk_nm_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_atk_nm_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/atk_nm_2",
+        "stream": false
+      }
+    ]
+  },
+  "yy_atk_nm_2_dilie": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/atk_nm_2_dilie",
+        "stream": false
+      }
+    ]
+  },
+  "yy_atk_nm_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/atk_nm_3",
+        "stream": false
+      }
+    ]
+  },
+  "yy_atk_nm_3_dilie": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/atk_nm_3_dilie",
+        "stream": false
+      }
+    ]
+  },
+  "yy_atk_nm_3_xuli": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/atk_nm_3_xuli",
+        "stream": false
+      }
+    ]
+  },
+  "yy_atk_nm_4": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/atk_nm_4",
+        "stream": false
+      }
+    ]
+  },
+  "yy_atk_nm_4_xuli": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/atk_nm_4_xuli",
+        "stream": false
+      }
+    ]
+  },
+  "yy_atk_nm_5": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/atk_nm_5",
+        "stream": false
+      }
+    ]
+  },
+  "yy_atk_nm_5_zhansha": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/atk_nm_5_zhansha",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_act_born": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_act_born",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_act_flash_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_act_flash_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_act_flash_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_act_flash_2",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_act_win": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_act_win",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_atk_nm_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_atk_nm_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_atk_nm_1_dilie": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_atk_nm_1_dilie",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_atk_nm_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_atk_nm_2",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_atk_nm_2_xuli": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_atk_nm_2_xuli",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_atk_nm_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_atk_nm_3",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_atk_nm_4": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_atk_nm_4",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_atk_nm_5_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_atk_nm_5_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_atk_nm_5_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_atk_nm_5_2",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_atk_nm_5_dilie": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_atk_nm_5_dilie",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_atk_qte": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_atk_qte",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_imp_blue": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_imp_blue",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_imp_nm_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_imp_nm_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_imp_nm_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_imp_nm_2",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_imp_nm_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_imp_nm_3",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_imp_nm_4": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_imp_nm_4",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_imp_nm_5_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_imp_nm_5_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_imp_nm_5_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_imp_nm_5_2",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_imp_red": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_imp_red",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_imp_yellow": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_imp_yellow",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_skill_blue_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_skill_blue_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_skill_blue_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_skill_blue_3",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_skill_blue_dilie": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_skill_blue_dilie",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_skill_red_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_skill_red_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_skill_red_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_skill_red_3",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_skill_ultimate_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_skill_ultimate_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_skill_ultimate_1_dilie": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_skill_ultimate_1_dilie",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_skill_ultimate_1_fly": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_skill_ultimate_1_fly",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_skill_ultimate_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_skill_ultimate_2",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_skill_ultimate_2_dilie": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_skill_ultimate_2_dilie",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_skill_ultimate_switch": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_skill_ultimate_switch",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_skill_yellow_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_skill_yellow_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_skill_yellow_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_skill_yellow_3",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_skill_yellow_canying": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_skill_yellow_canying",
+        "stream": false
+      }
+    ]
+  },
+  "yy_b_skill_yellow_start": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/b_skill_yellow_start",
+        "stream": false
+      }
+    ]
+  },
+  "yy_imp_blue_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/imp_blue_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_imp_blue_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/imp_blue_2",
+        "stream": false
+      }
+    ]
+  },
+  "yy_imp_nm_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/imp_nm_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_imp_nm_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/imp_nm_2",
+        "stream": false
+      }
+    ]
+  },
+  "yy_imp_nm_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/imp_nm_3",
+        "stream": false
+      }
+    ]
+  },
+  "yy_imp_nm_4": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/imp_nm_4",
+        "stream": false
+      }
+    ]
+  },
+  "yy_imp_nm_5": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/imp_nm_5",
+        "stream": false
+      }
+    ]
+  },
+  "yy_imp_red_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/imp_red_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_imp_red_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/imp_red_2",
+        "stream": false
+      }
+    ]
+  },
+  "yy_imp_yellow_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/imp_yellow_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_imp_yellow_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/imp_yellow_2",
+        "stream": false
+      }
+    ]
+  },
+  "yy_luciacisha": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/luciacisha",
+        "stream": false
+      }
+    ]
+  },
+  "yy_skill_blue_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/skill_blue_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_skill_blue_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/skill_blue_2",
+        "stream": false
+      }
+    ]
+  },
+  "yy_skill_blue_dilie_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/skill_blue_dilie_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_skill_blue_dilie_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/skill_blue_dilie_2",
+        "stream": false
+      }
+    ]
+  },
+  "yy_skill_blue_dilie_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/skill_blue_dilie_3",
+        "stream": false
+      }
+    ]
+  },
+  "yy_skill_red_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/skill_red_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_skill_red_canying": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/skill_red_canying",
+        "stream": false
+      }
+    ]
+  },
+  "yy_skill_red_dilie": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/skill_red_dilie",
+        "stream": false
+      }
+    ]
+  },
+  "yy_skill_yellow_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/skill_yellow_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_skill_yellow_3": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/skill_yellow_3",
+        "stream": false
+      }
+    ]
+  },
+  "yy_skill_yellow_baoqi": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/skill_yellow_baoqi",
+        "stream": false
+      }
+    ]
+  },
+  "yy_skill_yellow_canying": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/skill_yellow_canying",
+        "stream": false
+      }
+    ]
+  },
+  "yy_skill_yellow_dilie_1": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/skill_yellow_dilie_1",
+        "stream": false
+      }
+    ]
+  },
+  "yy_skill_yellow_dilie_2": {
+    "sounds": [
+      {
+        "name": "icy_punishing:yy/skill_yellow_dilie_2",
+        "stream": false
+      }
+    ]
+  }
+}

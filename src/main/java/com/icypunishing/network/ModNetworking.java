@@ -26,5 +26,7 @@ public class ModNetworking {
                 ClientboundUltTrailPayload::handle);
         registrar.playToClient(ClientboundUltStartPayload.TYPE, ClientboundUltStartPayload.STREAM_CODEC,
                 ClientboundUltStartPayload::handle);
+        registrar.playToClient(ClientboundPgrFxPayload.TYPE, ClientboundPgrFxPayload.STREAM_CODEC,
+                ClientboundPgrFxPayload::handle);
     }
 }

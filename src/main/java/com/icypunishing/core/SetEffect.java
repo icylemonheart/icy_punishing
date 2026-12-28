@@ -30,10 +30,6 @@ public abstract class SetEffect {
 
     public void remove(LivingEntity entity) {}
 
-    public float getMinionDamageBonus() {
-        return 1.0f;
-    }
-
     protected void addModifierIfAbsent(AttributeInstance instance, AttributeModifier modifier) {
         if (!instance.hasModifier(modifier.id())) {
             instance.addTransientModifier(modifier);

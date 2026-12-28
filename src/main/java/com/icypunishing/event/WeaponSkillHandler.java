@@ -23,10 +23,6 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * 无专属角色武器的武器技能：九字之定落雷、天狼星副手悬浮攻击。
- * 无铭的会心伤害加成由 ObjKatanaItem 的属性修饰符实现。
- */
 public class WeaponSkillHandler {
 
     private static final String KYUUJI = "kyuuji";
@@ -40,13 +36,11 @@ public class WeaponSkillHandler {
     private static final int TIANLANG_INTERVAL_TICKS = 20;
     private static final float TIANLANG_RATIO = 1.00f;
 
-    /** 玩家当前普攻目标，用于天狼星优先攻击 */
     private final Map<UUID, UUID> attackTargets = new ConcurrentHashMap<>();
     private final Map<UUID, Long> lightningCooldowns = new ConcurrentHashMap<>();
     private final Map<UUID, Long> tianlangCooldowns = new ConcurrentHashMap<>();
     private final Map<UUID, TianlangBladeEntity> blades = new ConcurrentHashMap<>();
 
-    /** 记录普攻目标，并处理九字之定的落雷 */
     @SubscribeEvent
     public void onLivingDamage(LivingDamageEvent.Post event) {
         DamageSource source = event.getSource();
@@ -77,7 +71,6 @@ public class WeaponSkillHandler {
         strikeLightning(player, target);
     }
 
-    /** 九字之定落雷：仅视觉，不点燃、不破坏方块，伤害单独结算 */
     private void strikeLightning(ServerPlayer player, LivingEntity target) {
         ServerLevel level = player.serverLevel();
         LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
@@ -88,7 +81,7 @@ public class WeaponSkillHandler {
         }
         level.playSound(null, target.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER,
                 SoundSource.PLAYERS, 0.8f, 1.4f);
-        // 竖直雷柱 + 地面冲击波特效
+
         SkillUtils.sendVfx(player, (byte) 7, target.getX(), target.getY(), target.getZ(),
                 0.0f, 3.0f, 0.9f, 0xFFE98A, 420);
         SkillUtils.sendVfx(player, (byte) 8, target.getX(), target.getY() + 0.1, target.getZ(),
@@ -104,7 +97,6 @@ public class WeaponSkillHandler {
         }
     }
 
-    /** 天狼星：副手持有时自动攻击 */
     @SubscribeEvent
     public void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
@@ -138,7 +130,6 @@ public class WeaponSkillHandler {
         }
     }
 
-    /** 确保天狼星悬浮体存在 */
     private void ensureBlade(ServerPlayer player) {
         TianlangBladeEntity blade = blades.get(player.getUUID());
         if (blade != null && blade.isAlive() && blade.level() == player.level()) {
@@ -161,7 +152,7 @@ public class WeaponSkillHandler {
     }
 
     private LivingEntity findTarget(ServerPlayer player) {
-        // 优先玩家当前目标；否则取最近的敌对生物
+
         UUID lastTarget = attackTargets.get(player.getUUID());
         if (lastTarget != null) {
             var entity = player.serverLevel().getEntity(lastTarget);
@@ -199,7 +190,6 @@ public class WeaponSkillHandler {
         return stack.getItem() instanceof ObjKatanaItem katana && modelId.equals(katana.getModelId());
     }
 
-    /** 下线时清理缓存 */
     @SubscribeEvent
     public void onPlayerLoggedOut(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
         UUID id = event.getEntity().getUUID();

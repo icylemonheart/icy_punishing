@@ -10,7 +10,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** C2S：左键长按/松开，用于逆闪切、纳刀斩与剑气爆发。 */
 public record ServerboundKatanaHoldPayload(boolean pressed) implements CustomPacketPayload {
 
     public static final CustomPacketPayload.Type<ServerboundKatanaHoldPayload> TYPE =

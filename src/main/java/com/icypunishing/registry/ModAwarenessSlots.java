@@ -2,7 +2,6 @@ package com.icypunishing.registry;
 
 import net.neoforged.bus.api.IEventBus;
 
-/** 意识饰品栏位：由 Curios 数据包 JSON（slots / entities / tags）注册，无代码注册逻辑。 */
 public class ModAwarenessSlots {
     public static final String AWARENESS_1 = "awareness_1";
     public static final String AWARENESS_2 = "awareness_2";

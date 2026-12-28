@@ -40,7 +40,7 @@ public class SkillCombatHandler {
             return;
         }
         SkillState state = SkillUtils.state(player);
-        // 大招锁定期间屏蔽技能输入
+
         if (state.getUltLockTicks() > 0) {
             return;
         }
@@ -54,7 +54,7 @@ public class SkillCombatHandler {
                 state.setCombatMode(entering);
                 state.setCombatCooldownUntil(now + COMBAT_TOGGLE_COOLDOWN);
                 if (entering) {
-                    // 终阶解放：首次进入战斗获得三个信号球
+
                     for (int i = 0; i < 3; i++) {
                         state.addOrb(SignalOrb.random(player.getRandom()));
                     }
@@ -79,7 +79,6 @@ public class SkillCombatHandler {
         }
     }
 
-    /** 长按/松开左键，交给技能组处理 */
     public static void onAttackHold(ServerPlayer player, boolean pressed) {
         CharacterSkillSet set = SkillSetRegistry.find(player);
         if (set == null) {
@@ -113,7 +112,6 @@ public class SkillCombatHandler {
         set.onMeleeHit(player, target, event.getNewDamage(), SkillUtils.state(player));
     }
 
-    /** 霸体：深红之渊闪身/突进期间免疫击退。 */
     @SubscribeEvent
     public void onKnockback(net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
@@ -124,7 +122,6 @@ public class SkillCombatHandler {
         }
     }
 
-    /** 大招锁定期间禁止左键攻击与挖掘 */
     @SubscribeEvent
     public void onAttackEntity(net.neoforged.neoforge.event.entity.player.AttackEntityEvent event) {
         if (event.getEntity() instanceof ServerPlayer player
@@ -175,7 +172,6 @@ public class SkillCombatHandler {
         CharacterSkillSet set = SkillSetRegistry.find(player);
         boolean holding = set != null;
 
-        // ConcurrentHashMap 不允许 null value：未持有武器时用 remove 清理旧条目
         CharacterSkillSet prev = set != null
                 ? LAST_SET.put(player.getUUID(), set)
                 : LAST_SET.remove(player.getUUID());
@@ -193,7 +189,6 @@ public class SkillCombatHandler {
 
         SkillUtils.tickScheduled(player);
 
-        // 太刀大招锁定：固定坐标，屏蔽位移
         SkillState lockState = SkillUtils.state(player);
         if (lockState.getUltLockTicks() > 0) {
             lockState.tickUltLock();
@@ -220,7 +215,6 @@ public class SkillCombatHandler {
         }
     }
 
-    /** 标记该玩家正在造成非普攻伤害，防止再次触发普攻机制 */
     public static boolean beginBonus(ServerPlayer player) {
         return BONUS_PROCESSING.add(player.getUUID());
     }
@@ -281,6 +275,42 @@ public class SkillCombatHandler {
             dmg *= SkillUpgradeHelper.leapMultiplier(player);
             DamageSource lightning = DamageTypeHelper.createDamageSource(player, IcyDamageTypes.LIGHT);
             target.hurt(lightning != null ? lightning : player.damageSources().lightningBolt(), dmg);
+        } finally {
+            BONUS_PROCESSING.remove(player.getUUID());
+        }
+    }
+
+    public static void dealBonusShadow(ServerPlayer player, LivingEntity target, float ratio) {
+        if (!BONUS_PROCESSING.add(player.getUUID())) {
+            return;
+        }
+        try {
+            float dmg = SkillUtils.attackOf(player) * ratio * CLASS_EXTRA_BONUS;
+            CharacterSkillSet set = SkillSetRegistry.find(player);
+            if (set != null) {
+                dmg = set.modifySkillDamage(player, SkillUtils.state(player), dmg);
+            }
+            dmg *= SkillUpgradeHelper.leapMultiplier(player);
+            DamageSource shadow = DamageTypeHelper.createDamageSource(player, IcyDamageTypes.SHADOW);
+            target.hurt(shadow != null ? shadow : player.damageSources().magic(), dmg);
+        } finally {
+            BONUS_PROCESSING.remove(player.getUUID());
+        }
+    }
+
+    public static void dealBonusIce(ServerPlayer player, LivingEntity target, float ratio) {
+        if (!BONUS_PROCESSING.add(player.getUUID())) {
+            return;
+        }
+        try {
+            float dmg = SkillUtils.attackOf(player) * ratio * CLASS_EXTRA_BONUS;
+            CharacterSkillSet set = SkillSetRegistry.find(player);
+            if (set != null) {
+                dmg = set.modifySkillDamage(player, SkillUtils.state(player), dmg);
+            }
+            dmg *= SkillUpgradeHelper.leapMultiplier(player);
+            DamageSource ice = DamageTypeHelper.createDamageSource(player, IcyDamageTypes.ICE);
+            target.hurt(ice != null ? ice : player.damageSources().freeze(), dmg);
         } finally {
             BONUS_PROCESSING.remove(player.getUUID());
         }

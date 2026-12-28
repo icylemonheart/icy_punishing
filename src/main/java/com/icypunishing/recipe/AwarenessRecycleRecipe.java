@@ -10,9 +10,6 @@ import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
-/**
- * 回收意识：工作台只放一枚意识，按星级产出强化素材（2/3/4 星→II/III/IV，5 星以上→2 个 IV）。
- */
 public class AwarenessRecycleRecipe extends CustomRecipe {
 
     public AwarenessRecycleRecipe(CraftingBookCategory category) {
@@ -39,7 +36,6 @@ public class AwarenessRecycleRecipe extends CustomRecipe {
         };
     }
 
-    /** 网格内必须恰好只有一枚意识。 */
     private static ItemStack findAwareness(CraftingInput input) {
         ItemStack found = null;
         for (int i = 0; i < input.size(); i++) {

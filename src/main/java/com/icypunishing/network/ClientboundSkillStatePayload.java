@@ -7,7 +7,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** S2C：同步玩家技能状态（信号球、能量与各 Buff 计时）到客户端缓存。 */
 public record ClientboundSkillStatePayload(byte[] orbIds, int energy, int burstTicks,
                                            int fireBuffTicks, boolean holdingSkillWeapon,
                                            boolean combatMode, int rageStacks, int rageTicks,
@@ -16,7 +15,11 @@ public record ClientboundSkillStatePayload(byte[] orbIds, int energy, int burstT
                                            int ultShadowTicks, int dawnExtraTicks,
                                            int ultEnergyCost, int swordAuraTicks,
                                            int swordStacks, int enhanceTicks, int enhanceTier,
-                                           int crimsonTicks, int orbBuffStacks, int ultSwordTicks)
+                                           int crimsonTicks, int orbBuffStacks, int ultSwordTicks,
+                                           int overload, int ultFieldTicks, int polarTicks,
+                                           int radiationTicks, int brandTicks, int brandTier,
+                                           int coreAtkStacks, int coreAtkTicks, int polarChain,
+                                           boolean yayuPolar, int yayuUltPoints, int yayuIceBuffTicks)
         implements CustomPacketPayload {
 
     public static final CustomPacketPayload.Type<ClientboundSkillStatePayload> TYPE =
@@ -48,10 +51,24 @@ public record ClientboundSkillStatePayload(byte[] orbIds, int energy, int burstT
         int crimsonTicks = buf.readVarInt();
         int orbBuffStacks = buf.readVarInt();
         int ultSword = buf.readVarInt();
+        int overload = buf.readVarInt();
+        int ultField = buf.readVarInt();
+        int polar = buf.readVarInt();
+        int radiation = buf.readVarInt();
+        int brandTicks = buf.readVarInt();
+        int brandTier = buf.readVarInt();
+        int coreAtkStacks = buf.readVarInt();
+        int coreAtkTicks = buf.readVarInt();
+        int polarChain = buf.readVarInt();
+        boolean yayuPolar = buf.readBoolean();
+        int yayuUltPoints = buf.readVarInt();
+        int yayuIceBuffTicks = buf.readVarInt();
         return new ClientboundSkillStatePayload(orbIds, energy, burst, fire, holding, combat,
                 rageStacks, rageTicks, dodgeCd, dawnBlade, lightningStacks, lightningTicks,
                 ultShadow, dawnExtra, ultCost, swordAura, swordStacks, enhanceTicks, enhanceTier,
-                crimsonTicks, orbBuffStacks, ultSword);
+                crimsonTicks, orbBuffStacks, ultSword, overload, ultField, polar, radiation,
+                brandTicks, brandTier, coreAtkStacks, coreAtkTicks, polarChain,
+                yayuPolar, yayuUltPoints, yayuIceBuffTicks);
     }
 
     private void write(FriendlyByteBuf buf) {
@@ -77,6 +94,18 @@ public record ClientboundSkillStatePayload(byte[] orbIds, int energy, int burstT
         buf.writeVarInt(crimsonTicks);
         buf.writeVarInt(orbBuffStacks);
         buf.writeVarInt(ultSwordTicks);
+        buf.writeVarInt(overload);
+        buf.writeVarInt(ultFieldTicks);
+        buf.writeVarInt(polarTicks);
+        buf.writeVarInt(radiationTicks);
+        buf.writeVarInt(brandTicks);
+        buf.writeVarInt(brandTier);
+        buf.writeVarInt(coreAtkStacks);
+        buf.writeVarInt(coreAtkTicks);
+        buf.writeVarInt(polarChain);
+        buf.writeBoolean(yayuPolar);
+        buf.writeVarInt(yayuUltPoints);
+        buf.writeVarInt(yayuIceBuffTicks);
     }
 
     @Override

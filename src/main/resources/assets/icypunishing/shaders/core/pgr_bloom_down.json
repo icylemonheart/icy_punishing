@@ -1,0 +1,14 @@
+{
+    "vertex": "icypunishing:pgr_post",
+    "fragment": "icypunishing:pgr_bloom_down",
+    "attributes": [ "Position", "UV0" ],
+    "samplers": [
+        { "name": "Sampler0" }
+    ],
+    "uniforms": [
+        { "name": "OutSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "FirstPass", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "Threshold", "type": "float", "count": 1, "values": [ 1.0 ] },
+        { "name": "Knee", "type": "float", "count": 1, "values": [ 0.5 ] }
+    ]
+}

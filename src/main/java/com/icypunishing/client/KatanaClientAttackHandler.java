@@ -12,9 +12,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/**
- * 手持太刀时拦截原版左键攻击（准星单点射线），改由服务端按刀身扫掠结算。
- */
 @EventBusSubscriber(modid = IcyPunishing.MODID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
 public class KatanaClientAttackHandler {
 
@@ -36,7 +33,6 @@ public class KatanaClientAttackHandler {
             return;
         }
 
-        // 取消原版攻击（事件取消后手上仍会播放原版挥手动画）
         event.setCanceled(true);
         player.resetAttackStrengthTicker();
         PacketDistributor.sendToServer(new ServerboundKatanaSwingPayload());

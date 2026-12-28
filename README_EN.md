@@ -14,9 +14,10 @@ Currently included:
 
 - **30 awareness sets, 180 items in total**, each with 2/4/6-piece bonuses;
 - **16 usable tachi** + 6 cosmetic coatings, **6 bows** + 7 cosmetic coatings;
-- 3 complete character skill sets: **Honglian**, **Shadowblade - Inverse Severance**, **Hongying**;
-- Blade-sweep attacks, Supercomputing Space, a floating-blade minion;
-- Full weapon breakthrough / enhancement / leap and awareness enhancement / recycling systems.
+- 5 complete character skill sets: **Honglian (Lucia: Lotus)**, **Shadowblade - Inverse Severance (Lucia: Dawn)**, **Hongying (Crimson Abyss)**, **Sarariel (Vera: Garnet)**, **Zhu Hua (Lucia: Plume)**;
+- Combat dodge with perfect-dodge QTEs, Supercomputing Space, a floating-blade minion;
+- Screen post-processing and camera work, per-character signal-orb HUDs with form / ult-point gauges;
+- Blade-sweep attacks (3D hit detection) and full weapon ascension / leap / breakthrough / enhancement plus awareness enhancement / recycling systems.
 
 ### Glossary
 
@@ -33,7 +34,7 @@ Currently included:
 | --- | --- |
 | Name | Icy Punishing |
 | Mod ID | `icy_punishing` |
-| Version | 1.1.0 |
+| Version | 1.1.2 |
 | Minecraft | 1.21.1 |
 | Loader | NeoForge 21.1.235 |
 | Java | 21 |
@@ -46,26 +47,29 @@ Currently included:
 ## Installation
 
 1. Install Java 21 and NeoForge 21.1.235 (or a compatible 1.21.1 build);
-2. Download `icy_punishing-1.1.0.jar` from [Releases](https://github.com/icylemonheart/icy_punishing/releases), plus Icy Lib 1.1.2+ and Curios API;
+2. Download `icy_punishing-1.1.2.jar` from [Releases](https://github.com/icylemonheart/icy_punishing/releases), plus Icy Lib 1.1.3+ and Curios API;
 3. Put the jars into your client `mods` folder; servers also need them for multiplayer;
 4. Optional: install More Upgrade Templates — weapon recipes use its materials.
 
 ## Gameplay
 
-1. Attack enemies to build up signal orbs and energy;
+1. Press `Z` to enter combat stance; attack enemies to build up signal orbs and energy;
 2. Press number keys `1`–`8` to clear an orb and cast a skill; a **3-match** casts the enhanced version;
-3. When energy is full, press `X` to unleash your Signature;
-4. Use the item **Humanity Stands Here** to open the enhancement UI for leveling, ascension, weapon breakthrough and awareness enhancement.
+3. When the energy requirement is met, press `X` to unleash your Signature (for Plume: switch Frost form / Moment of Frost);
+4. Press `Shift` to dodge (in combat stance); a perfect dodge triggers Supercomputing Space or a character QTE;
+5. Use the item **Humanity Stands Here** to open the enhancement UI for leveling, ascension, weapon breakthrough and awareness enhancement.
 
 ### Default Controls
 
 | Key | Action |
 | --- | --- |
 | `Z` | Toggle combat / sheathed stance |
-| `X` | Cast Signature |
+| `X` | Cast Signature (Plume: switch Frost form / Moment of Frost) |
 | `1`–`8` | Clear the orb in that slot and cast its skill |
+| `Shift` | Dodge (in combat stance; includes i-frames and perfect-dodge window) |
+| Hold LMB | Character-specific core attack / charged move (Vera core attack, Crimson Abyss inv-flash / sheathing slash, etc.) |
 
-> All keys can be rebound in Options → Controls.
+> `Z` and `X` can be rebound in Options → Controls.
 
 ## Awareness System
 
@@ -150,8 +154,8 @@ Currently included:
 | Hongying | 6★ | Weapon skill "Falling Sakura" |
 | Sirius | 6★ | Off-hand floating blade attacks targets within 12 blocks once per second |
 | Shadowblade - Inverse Severance | 6★ | Weapon skill "Shadow of Severance" |
-| Zhu Hua (Stage I–IV) | 6★ | Four-stage growth tachi |
-| Sarariel (Stage I–IV) | 6★ | Four-stage growth tachi |
+| Zhu Hua (Stage I–IV) | 6★ | Lucia: Plume's four-stage tachi; weapon skill "Crimson Snow": frost DMG +15%, and +10% all DMG for 5s after any 3-match |
+| Sarariel (Stage I–IV) | 6★ | Vera: Garnet's four-stage tachi; weapon skill "Heart of Thorns": dark DMG +15%, 15% chance on attack to release a 75% dark shadow shock (0.5s cooldown) |
 
 **Cosmetic coatings**: Benizakura, Lupercalia, Canguang, Bonescale Blade, Red Sky Ritual, Floranum.
 
@@ -165,7 +169,8 @@ Available: Ramiel, Tonitrus, Astraea, Falcon E-3320, Pulley Bow, Practice Bow. C
 
 - **Enhance**: consume Weapon Enhancement Material II / III / IV to raise level and stats;
 - **Breakthrough**: consume low/high breakthrough alloys and low/high weapon breakthrough cores to raise the level cap;
-- **Leap**: consume inverse fragments and leap chips to unlock leap passives in the character skill set;
+- **Ascension**: hold the weapon in your main hand with its exclusive **Inverse Fragment** in your off-hand and right-click to raise it to SS / SSS / SSS+ and unlock ascension passives (Honglian / Inverse Severance / Hongying / Sarariel / Zhu Hua each have their own fragment);
+- **Leap**: hold the weapon in your main hand with its **Leap Chip** in your off-hand and right-click to unlock leap skills and passives at nodes (Inverse Severance / Hongying / Sarariel, up to level 54; Honglian and Zhu Hua currently have no leap);
 - **Recycle**: iron / diamond / netherite-tier recipes return part of the materials;
 - **Skill upgrade**: submit **Skill Points** into the center slot of the enhancement UI.
 
@@ -183,7 +188,7 @@ Each tachi maps to a skill set; the weapon in your main hand determines your cur
 - **Passive "Twin Blades"**: as leader, all-team ATK +10%; class bonus extra DMG +20%; Fury gives basic attacks +10% extra DMG and stacks Battle Will (+5% per stack, up to 5, 2s)
 - **Dodge**: 30-tick cooldown, movement speed ×1.15, 12 ticks of invulnerability, 8-tick perfect-dodge window, triggers 60 ticks of Supercomputing Space and refunds 2 orbs
 - **Ascension**: stage 1 air slash +20%; stage 2 finisher +15%; stage 3 core basic attack +15% and final liberation refunds 3 orbs
-- **Leap**: +2% all skill DMG per level
+- **Leap**: no exclusive Leap Chip yet
 
 ### Shadowblade - Inverse Severance (Lucia: Dawn, lightning)
 
@@ -208,6 +213,32 @@ Each tachi maps to a skill set; the weapon in your main hand determines your cur
 - **Leap**: dash 300%, Naito 600%, Signature sword aura 350% (extra +50% / +100%)
 - **Ascension**: stage 1 +10% (4s); stage 2 +5% and refunds 2 orbs on exit; stage 3 blue-state physical DMG +20% and refunds 3 orbs
 
+### Sarariel (Vera: Garnet, dark — all four stages share one skill set)
+
+- **Red Orb "Crimson Rend"**: a chain of dashing slashes dealing physical DMG; on a 3-match the physical DMG converts to dark DMG
+- **Yellow Orb "Crimson Raid"**: fires a dark-energy wave for dark DMG, then dashes forward for multi-hit physical DMG; on a 3-match the physical DMG converts to dark DMG
+- **Blue Orb "Erosion Brand"**: short forward shock that marks the first enemy hit (one mark at a time); the marked enemy deals periodic AoE dark DMG and heals nearby allies based on Garnet's ATK; on a 3-match the physical DMG converts to dark DMG
+- **Signature "Dark Field"**: costs 100 energy; deals AoE dark DMG on cast and creates a Dark Field that follows you for 6s; the field deals AoE dark DMG and heals allies every second; allies inside gain Dark Radiation (+10% dark DMG) and +20% movement speed
+- **Core Passive "Mass Afterimage"**: clearing orbs grants Overload (3 / 7 / 12), auto-regenerates 2 per second, cap 60; with ≥12 Overload, hold LMB to release Core Attacks (multi-hit AoE dark DMG + close-range physical DMG), keep clicking to chain further hits; each hit costs 12 Overload and grants 6 energy
+- **Leader / Class Skill**: team HP +5%, healing received +5%; Support: healing +20%
+- **Perfect Dodge**: triggers the QTE and Supercomputing Space, granting bonus signal orbs
+- **Ascension**: SS "Multi-Point Tear" each Core Attack grants +5% ATK for 5s, up to 3 stacks; SSS "Darkfield Deepening" Dark Radiation dark DMG bonus raised to 20%; SSS+ "Extra Output" Dark Field duration +4s, first entering combat immediately grants 3 signal orbs
+- **Leap**: "Ominous Engraving" empowers Erosion Brand and detonates/spreads the mark; "Deep Night Void" enters Polarnight form on a full-Overload Signature and casts Final Night Slash with the Signature key; "Disordered Simulacrum" converts orbs into Polarnight Orbs during Polarnight form, and clearing them casts Polarnight Chain Slash with a dodge check
+
+### Zhu Hua (Lucia: Plume, physical / frost — all four stages share one skill set)
+
+- **Two Forms**: Normal and **Frost form**; press `X` to switch to Frost form at any time (no energy requirement, 3s internal cooldown, invulnerable during the switch; switching with full energy re-sorts signal orbs by 3-match rules)
+- **Basic Attack "Frost Blade"**: five physical slashes in Normal form (640% total); Frost form adds frost DMG
+- **Red Orb "Everfrost Path"**: Normal — 4/4/8 slashes in place (240%/480%/960% physical total); Frost — sends a moving, fast-spinning ice tornado forward for 9 hits (30%/60%/90% frost) plus a far-hit strike (130%/260%/390% frost)
+- **Yellow Orb "Shattering Impact"**: Normal — 2 dash hits (115%/235%/355% physical); Frost — leaps to the target and slams twice (150%/300%/450% frost)
+- **Blue Orb "Frost Soul Circulation"**: Normal — 5 spinning hits + overhead slam (30%/60%/90% and 70%/160%/250% physical); Frost — sends a swirling vortex forward from yourself for 5 hits (40%/80%/120% frost) and pulls targets back when it returns (80%/160%/240% frost)
+- **Core Passive "Qualitative Cold Current"**: on any 3-match — Normal: energy +50 and ult points +1 (cap 2); Frost: energy drains as the core-passive timer (5 points/s), frost DMG +50% while energy remains, +1 ult point per 3-match (cap 4); when the timer ends only the bonus ends — you stay in Frost form
+- **Signature "Moment of Frost"**: in Frost form with more than 1 ult point, press Signature to slam an ice blade in front of you for large AoE frost DMG and a brief slow, dealing 1200%/1600%/3040% by points; at 4 points it becomes the **Finisher**: larger radius, longer slow, plus ice-crystal pillars and a second ice splash; afterwards returns to Normal form with a 3s cooldown
+- **Weapon Skill "Crimson Snow"**: frost DMG +15%; after any 3-match, all DMG +10% for 5s
+- **Perfect Dodge QTE "Frost Blade - Ice Shatter"**: 320% physical + 320% frost, refunds 1 signal orb
+- **Ascension**: SS "Eternal Zero Point" blue orb marks the target for 8s, +10% DMG dealt to it by Plume; SSS "Everfrost Feather" start combat with full energy and +2 ult points, +10% orb-skill DMG during the core passive; SSS+ "Frostbearing Stance" core-passive frost DMG +20% more
+- **Leap**: none yet
+
 ## Combat Mechanics
 
 ### Signal Orbs
@@ -219,11 +250,20 @@ Each tachi maps to a skill set; the weapon in your main hand determines your cur
 
 ### Blade Sweep
 
-Attacks hit through weapon-model collision: enemies within a 3-block blade length, 0.35-block radius and roughly 120° fan take damage.
+Attacks hit through weapon-model collision: enemies within a 3-block blade length, 0.35-block radius and roughly 120° fan take damage; skill hitboxes are fully 3D (vertical extent scales with radius, so they won't hit floors above or below).
+
+### Dodge and Perfect Dodge
+
+Press `Shift` in combat stance to dodge: brief invulnerability and a cooldown, with character-specific follow-ups — Honglian refunds orbs and opens Supercomputing Space on a perfect dodge, Vera: Garnet triggers a QTE, Plume triggers the "Frost Blade - Ice Shatter" QTE, etc.
 
 ### Supercomputing Space
 
 Certain triggers (perfect dodge, set bonuses) enter Supercomputing Space: the screen gains a filter and nearby enemies are greatly slowed — the core window for damage and repositioning.
+
+### Effects and Sound
+
+- Character skills, signatures and most hit feedback use sound effects, mapped per character;
+- Supercomputing Space and signature sequences come with screen post-processing and camera effects (low-end machines may disable shader packs if needed).
 
 ### Floating Blades
 
@@ -277,16 +317,17 @@ A: No. The mod includes HUD, effects and keybinds, so both client and server mus
 
 JDK 21 is required. The project resolves its library through `flatDir` against a sibling directory, so a fresh clone must build icy_lib first:
 
-1. Place the icy_lib source in a sibling directory named `icy_lib-NeoForge-1.21.1` and run `gradlew build`;
+1. Place the icy_lib 1.1.3 source in a sibling directory named `icy_lib-NeoForge-1.21.1` and run `gradlew build`;
 2. Run `gradlew build` in this project;
-3. The artifact is `build/libs/icy_punishing-1.1.0.jar`.
+3. The artifact is `build/libs/icy_punishing-1.1.2.jar`.
 
 ## License and Credits
 
 - **Code**: MIT License, see [LICENSE](LICENSE);
 - **Art and content assets**: CC BY-NC-SA 4.0;
-- Awareness portraits, accessory and weapon textures are owned by **Kuro Games** and used non-commercially under CC BY-NC-SA 4.0;
+- Awareness portraits, accessory and weapon textures, skill icons, official sound effects and VFX assets are owned by **Kuro Games** and used non-commercially under CC BY-NC-SA 4.0;
 - This is a fan-made, unofficial mod with no affiliation with Kuro Games;
-- Inspired by *Punishing: Gray Raven*.
+- Inspired by *Punishing: Gray Raven*;
+- Thanks to [Huaxu (huaxu.app)](https://huaxu.app/) for the *Punishing: Gray Raven* character and skill data; much of this mod's skill design and values reference the site's data.
 
 Please report issues via [Issues](https://github.com/icylemonheart/icy_punishing/issues).

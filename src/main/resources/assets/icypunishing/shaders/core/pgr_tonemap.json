@@ -1,0 +1,35 @@
+{
+    "vertex": "icypunishing:pgr_post",
+    "fragment": "icypunishing:pgr_tonemap",
+    "attributes": [ "Position", "UV0" ],
+    "samplers": [
+        { "name": "Sampler0" },
+        { "name": "Sampler1" },
+        { "name": "Sampler2" },
+        { "name": "Sampler3" },
+        { "name": "Sampler4" }
+    ],
+    "uniforms": [
+        { "name": "OutSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "LightPosWS", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 0.0 ] },
+        { "name": "LightColor", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "LightRadius", "type": "float", "count": 1, "values": [ 1.0 ] },
+        { "name": "DepthParams", "type": "float", "count": 4, "values": [ 0.05, 512.0, 0.0, 0.0 ] },
+        { "name": "CamBasisR", "type": "float", "count": 4, "values": [ 1.0, 0.0, 0.0, 0.5 ] },
+        { "name": "CamBasisU", "type": "float", "count": 4, "values": [ 0.0, 1.0, 0.0, 0.5 ] },
+        { "name": "CamBasisF", "type": "float", "count": 4, "values": [ 0.0, 0.0, 1.0, 0.0 ] },
+        { "name": "BloomStrength", "type": "float", "count": 1, "values": [ 0.35 ] },
+        { "name": "Exposure", "type": "float", "count": 1, "values": [ 1.0 ] },
+        { "name": "RadialBlur", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "RadialBlurRadius", "type": "float", "count": 1, "values": [ 0.2 ] },
+        { "name": "RadialBlurNoise", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "Gray", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "Vignette", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "Contrast", "type": "float", "count": 1, "values": [ 1.0 ] },
+        { "name": "Saturation", "type": "float", "count": 1, "values": [ 1.0 ] },
+        { "name": "DarkenColor", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 0.0 ] },
+        { "name": "SlashAlpha", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "SlashProgress", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "SlashAngle", "type": "float", "count": 1, "values": [ 0.5 ] }
+    ]
+}

@@ -15,7 +15,6 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.UUID;
 
-/** 天狼星副手悬浮体：跟随主人停在左后上方，纯表现实体，不参与碰撞与伤害。 */
 public class TianlangBladeEntity extends Entity {
 
     private static final EntityDataAccessor<ItemStack> DATA_ITEM =
@@ -44,7 +43,6 @@ public class TianlangBladeEntity extends Entity {
         builder.define(DATA_OWNER, 0);
     }
 
-    /** 主人实体 id（同步到客户端，供渲染端做逐帧跟随）。 */
     public int getOwnerEntityId() {
         return this.getEntityData().get(DATA_OWNER);
     }

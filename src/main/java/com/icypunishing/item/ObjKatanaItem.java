@@ -36,12 +36,12 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
     private static final String TAG_ASCENSION = "ascension";
     private static final String TAG_LEAP = "weapon_leap";
     private static final String TAG_SKILL_LEVELS = "skill_levels";
-    /** 技能名：0红 1黄 2蓝 3必杀 4被动 5-7跃升 */
+
     private static final String[] SKILL_NAME_KEYS = {
             "skill.icy_punishing.red", "skill.icy_punishing.yellow", "skill.icy_punishing.blue",
             "skill.icy_punishing.ult", "skill.icy_punishing.passive",
             "skill.icy_punishing.leap1", "skill.icy_punishing.leap2", "skill.icy_punishing.leap3"};
-    /** 跃升上限：3 节点 × 18 级 */
+
     public static final int MAX_LEAP = 54;
     private static final ResourceLocation UPGRADE_ATTACK_ID =
             ResourceLocation.fromNamespaceAndPath("icy_punishing", "weapon_upgrade_attack");
@@ -49,7 +49,7 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
             ResourceLocation.fromNamespaceAndPath("icy_punishing", "weapon_upgrade_crit");
     private static final ResourceLocation MUMEI_CRIT_DAMAGE_ID =
             ResourceLocation.fromNamespaceAndPath("icy_punishing", "mumei_crit_damage");
-    /** 无铭：额外 0.15 会心伤害 */
+
     private static final double MUMEI_CRIT_DAMAGE_BONUS = 0.15;
 
     private final String modelId;
@@ -80,7 +80,11 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
 
     public int getLeap(ItemStack stack) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        return tag.getInt(TAG_LEAP);
+        int chipLeap = tag.getInt(TAG_LEAP);
+        int skillLeap = Math.max(0, getSkillLevel(stack, ISkillWeapon.SKILL_LEAP_1) - 1)
+                + Math.max(0, getSkillLevel(stack, ISkillWeapon.SKILL_LEAP_2) - 1)
+                + Math.max(0, getSkillLevel(stack, ISkillWeapon.SKILL_LEAP_3) - 1);
+        return Math.max(0, Math.min(MAX_LEAP, Math.max(chipLeap, skillLeap)));
     }
 
     public void setLeap(ItemStack stack, int level) {
@@ -88,8 +92,6 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
         tag.putInt(TAG_LEAP, level);
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
     }
-
-    // ISkillWeapon：技能等级与阶级
 
     @Override
     public String skillName(int index) {
@@ -100,15 +102,20 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
         return Component.translatable(key, args).getString();
     }
 
+    private static boolean isVera(String id) {
+        return id != null && id.startsWith("sarariel");
+    }
+
     @Override
     public boolean supportsSkillUpgrade(ItemStack stack) {
-        // 仅红莲、影打、红樱有技能培养界面
-        return "honglian".equals(modelId) || "yingda".equals(modelId) || "hongying".equals(modelId);
+
+        return "honglian".equals(modelId) || "yingda".equals(modelId)
+                || "hongying".equals(modelId) || isVera(modelId);
     }
 
     @Override
     public boolean skillUpgradable(int index) {
-        // 被动仅作介绍，不参与技能点升级
+
         return index != ISkillWeapon.SKILL_PASSIVE;
     }
 
@@ -118,11 +125,11 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
             case "honglian" -> honglianSkillDesc(index, level);
             case "yingda" -> yingdaSkillDesc(index, level);
             case "hongying" -> hongyingSkillDesc(index, level);
+            case "sarariel_c1", "sarariel_c2", "sarariel_c3", "sarariel_c4" -> veraSkillDesc(index, level);
             default -> tr("skill_desc.icy_punishing.placeholder", skillName(index));
         };
     }
 
-    /** 红莲技能文本：18 级为表值，1 级半值，线性增长 */
     private String honglianSkillDesc(int index, int level) {
         int lv = Math.max(1, Math.min(ISkillWeapon.MAX_SKILL_LEVEL, level));
         float s = 0.5f + 0.5f * (lv - 1) / (ISkillWeapon.MAX_SKILL_LEVEL - 1);
@@ -142,7 +149,6 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
         };
     }
 
-    /** 影打-逆断技能文本 */
     private String yingdaSkillDesc(int index, int level) {
         float s = skillScale(level);
         return switch (index) {
@@ -162,7 +168,6 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
         };
     }
 
-    /** 红樱技能文本 */
     private String hongyingSkillDesc(int index, int level) {
         float s = skillScale(level);
         return switch (index) {
@@ -182,7 +187,29 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
         };
     }
 
-    /** 技能缩放：1 级 50%，18 级 100%，线性 */
+    private String veraSkillDesc(int index, int level) {
+        float s = skillScale(level);
+        return switch (index) {
+            case ISkillWeapon.SKILL_RED -> tr("skill_desc.icy_punishing.vera.red",
+                    pct(180f * s), pct(360f * s), pct(540f * s));
+            case ISkillWeapon.SKILL_YELLOW -> tr("skill_desc.icy_punishing.vera.yellow",
+                    pct(100f * s), pct(200f * s), pct(300f * s),
+                    pct(10f * s), pct(20f * s), pct(30f * s));
+            case ISkillWeapon.SKILL_BLUE -> tr("skill_desc.icy_punishing.vera.blue",
+                    pct(100f * s), pct(200f * s), pct(300f * s),
+                    pct(20f * s), pct(40f * s), pct(60f * s),
+                    pct(10f * s), pct(20f * s), pct(30f * s));
+            case ISkillWeapon.SKILL_ULT -> tr("skill_desc.icy_punishing.vera.ult",
+                    pct(320f * s), pct(80f * s), pct(16f * s));
+            case ISkillWeapon.SKILL_PASSIVE -> tr("skill_desc.icy_punishing.vera.passive",
+                    pct(300f * s), pct(290f * s), pct(290f * s), pct(290f * s), pct(312f * s),
+                    pct(20f * s), pct(40f * s), pct(20f * s), pct(20f * s), pct(40f * s));
+            case ISkillWeapon.SKILL_LEAP_1 -> tr("skill_desc.icy_punishing.vera.leap1");
+            case ISkillWeapon.SKILL_LEAP_2 -> tr("skill_desc.icy_punishing.vera.leap2");
+            default -> tr("skill_desc.icy_punishing.vera.leap3");
+        };
+    }
+
     private static float skillScale(int level) {
         int lv = Math.max(1, Math.min(ISkillWeapon.MAX_SKILL_LEVEL, level));
         return 0.5f + 0.5f * (lv - 1) / (ISkillWeapon.MAX_SKILL_LEVEL - 1);
@@ -203,6 +230,9 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
         if ("honglian".equals(modelId) || "yingda".equals(modelId) || "hongying".equals(modelId)) {
             return tr("asc_desc.icy_punishing." + modelId + "." + stage);
         }
+        if (isVera(modelId)) {
+            return tr("asc_desc.icy_punishing.sarariel." + stage);
+        }
         return null;
     }
 
@@ -213,7 +243,7 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
         }
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         int[] levels = tag.getIntArray(TAG_SKILL_LEVELS);
-        // 等级 1~18；旧存档缺省按 1 级
+
         int level = levels.length > index ? levels[index] : 1;
         return Math.max(1, Math.min(ISkillWeapon.MAX_SKILL_LEVEL, level));
     }
@@ -226,14 +256,14 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         int[] levels = tag.getIntArray(TAG_SKILL_LEVELS);
         if (levels.length != ISkillWeapon.SKILL_COUNT) {
-            // 旧存档 7 项，迁移时保留原等级
+
             int[] migrated = new int[ISkillWeapon.SKILL_COUNT];
             java.util.Arrays.fill(migrated, 1);
             System.arraycopy(levels, 0, migrated, 0, Math.min(levels.length, ISkillWeapon.SKILL_COUNT));
             levels = migrated;
         }
         levels[index] = Math.max(1, Math.min(ISkillWeapon.MAX_SKILL_LEVEL, level));
-        // 空槽补 1 级，避免留下 0
+
         for (int i = 0; i < levels.length; i++) {
             if (levels[i] < 1) {
                 levels[i] = 1;
@@ -249,7 +279,7 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
         if (asc >= maxAscension()) {
             return List.of();
         }
-        // 专属武器：对应逆元碎片 ×1
+
         if ("honglian".equals(modelId)) {
             return List.of(new ItemStack(com.icypunishing.registry.ModItems.INVERSE_FRAGMENT_HONGLIAN.get()));
         }
@@ -259,7 +289,13 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
         if ("hongying".equals(modelId)) {
             return List.of(new ItemStack(com.icypunishing.registry.ModItems.INVERSE_FRAGMENT_HONGYING.get()));
         }
-        // 其他武器：核心·初（0→1）/ 核心·高（1→3）
+        if (isVera(modelId)) {
+            return List.of(new ItemStack(com.icypunishing.registry.ModItems.INVERSE_FRAGMENT_VERA.get()));
+        }
+        if (modelId != null && modelId.startsWith("zhuhua")) {
+            return List.of(new ItemStack(com.icypunishing.registry.ModItems.INVERSE_FRAGMENT_YAYU.get()));
+        }
+
         return List.of(new ItemStack(asc == 0
                 ? com.icypunishing.registry.ModItems.WEAPON_BREAKTHROUGH_CORE_LOW.get()
                 : com.icypunishing.registry.ModItems.WEAPON_BREAKTHROUGH_CORE_HIGH.get()));
@@ -283,9 +319,11 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
         int leap = getLeap(stack);
         boolean yingda = "yingda".equals(modelId);
         boolean hongying = "hongying".equals(modelId);
-        // 跃升晶片：提升跃升等级
+        boolean vera = isVera(modelId);
+
         boolean leapChip = (yingda && offhand.is(com.icypunishing.registry.ModItems.ASCENSION_CHIP_DAWN.get()))
-                || (hongying && offhand.is(com.icypunishing.registry.ModItems.ASCENSION_CHIP_HONGYING.get()));
+                || (hongying && offhand.is(com.icypunishing.registry.ModItems.ASCENSION_CHIP_HONGYING.get()))
+                || (vera && offhand.is(com.icypunishing.registry.ModItems.ASCENSION_CHIP_VERA.get()));
         if (leapChip) {
             if (leap >= MAX_LEAP) {
                 if (!level.isClientSide) {
@@ -329,7 +367,6 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
         if (!tag.contains(TAG_UPGRADE_STATS)) {
             AwarenessUpgradeStats stats = new AwarenessUpgradeStats(getRank());
             stats.addAttribute("attack", WeaponUpgradeData.getBaseAttack(modelId));
-            setUpgradeStats(stack, stats);
             return Optional.of(stats);
         }
         AwarenessUpgradeStats stats = AwarenessUpgradeStats.fromTag(tag.getCompound(TAG_UPGRADE_STATS));
@@ -461,7 +498,6 @@ public class ObjKatanaItem extends SwordItem implements IUpgradeableItem, ISkill
         int maxCrit = WeaponUpgradeData.getMaxCrit(modelId);
         double crit = baseCrit + (maxCrit - baseCrit) * progress;
 
-        // 以 WIKI 攻击值为准，先清掉默认攻击修饰符
         event.removeAllModifiersFor(Attributes.ATTACK_DAMAGE);
         event.addModifier(
                 Attributes.ATTACK_DAMAGE,

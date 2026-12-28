@@ -10,29 +10,63 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import org.joml.Matrix4f;
 
 import java.util.List;
 import java.util.Map;
 
-/** 用 OBJ 网格渲染太刀物品：只画 blade / blade_luminous，item_blade 底板跳过。 */
 public class ObjKatanaRenderer extends BlockEntityWithoutLevelRenderer {
+
+    private static final Matrix4f HONGLIAN_RIGHT = new Matrix4f();
+    private static long honglianRightNanos;
+    private static boolean honglianRightValid;
+    private static final Matrix4f HONGLIAN_LEFT = new Matrix4f();
+    private static long honglianLeftNanos;
+    private static boolean honglianLeftValid;
 
     private final ResourceLocation modelLoc;
     private final ResourceLocation textureLoc;
+    private final ResourceLocation lumTextureLoc;
     private final boolean holdCenter;
+    private final boolean trackHonglian;
     private float guiCx, guiCy, guiCz;
     private boolean guiCenterReady;
 
     public ObjKatanaRenderer(ResourceLocation modelLoc, ResourceLocation textureLoc) {
-        this(modelLoc, textureLoc, false);
+        this(modelLoc, textureLoc, false, null);
     }
 
     public ObjKatanaRenderer(ResourceLocation modelLoc, ResourceLocation textureLoc, boolean holdCenter) {
+        this(modelLoc, textureLoc, holdCenter, null);
+    }
+
+    public ObjKatanaRenderer(ResourceLocation modelLoc, ResourceLocation textureLoc, boolean holdCenter,
+                             ResourceLocation lumTextureLoc) {
         super(Minecraft.getInstance().getBlockEntityRenderDispatcher(),
                 Minecraft.getInstance().getEntityModels());
         this.modelLoc = modelLoc;
         this.textureLoc = textureLoc;
+        this.lumTextureLoc = lumTextureLoc;
         this.holdCenter = holdCenter;
+        String modelPath = modelLoc != null ? modelLoc.getPath() : "";
+
+        this.trackHonglian = modelPath.endsWith("honglian_blade.obj") || modelPath.endsWith("hongying_blade.obj");
+    }
+
+    public static Matrix4f honglianModelToView(long maxAgeNanos) {
+        long now = System.nanoTime();
+        if (honglianRightValid && now - honglianRightNanos <= maxAgeNanos) {
+            return HONGLIAN_RIGHT;
+        }
+        if (honglianLeftValid && now - honglianLeftNanos <= maxAgeNanos) {
+            return HONGLIAN_LEFT;
+        }
+        return null;
+    }
+
+    private static boolean isHandContext(ItemDisplayContext ctx) {
+        return ctx == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND || ctx == ItemDisplayContext.FIRST_PERSON_LEFT_HAND
+                || ctx == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND || ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
     }
 
     @Override
@@ -43,24 +77,43 @@ public class ObjKatanaRenderer extends BlockEntityWithoutLevelRenderer {
         pose.pushPose();
 
         if (ctx == ItemDisplayContext.GUI) {
-            // 物品栏 3D 斜刀：按模型包围盒中心居中缩放到 slot，再斜 45°
+
             computeGuiCenter(model);
             pose.translate(0.5F, 0.5F, 0.5F);
             pose.scale(0.55F, 0.55F, 0.55F);
             pose.mulPose(Axis.ZP.rotationDegrees(-45.0F));
             pose.translate(-guiCx, -guiCy, -guiCz);
         } else {
-            // 抵消原版管线调用 BEWLR 前的 -0.5 平移（与 GeckoLib 约定一致），让模型原点落在手部锚点
+
             pose.translate(0.5F, 0.51F, 0.5F);
             if (holdCenter) {
-                // 弓类握把在模型长轴中点，将长轴中心平移到手上（X/Z 保持轴向原点，避免附件干扰）
+
                 computeGuiCenter(model);
                 pose.translate(0.0F, -guiCy, 0.0F);
             }
+            if (trackHonglian && isHandContext(ctx)) {
+
+                boolean left = ctx == ItemDisplayContext.FIRST_PERSON_LEFT_HAND
+                        || ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+                long stamp = System.nanoTime();
+                if (left) {
+                    HONGLIAN_LEFT.set(pose.last().pose());
+                    honglianLeftNanos = stamp;
+                    honglianLeftValid = true;
+                } else {
+                    HONGLIAN_RIGHT.set(pose.last().pose());
+                    honglianRightNanos = stamp;
+                    honglianRightValid = true;
+                }
+            }
         }
 
-        // 单层渲染：baseColor 实体光照，luminous 组全亮
-        renderLayer(model, pose, buf, RenderType.entityCutoutNoCull(textureLoc), light, overlay);
+        renderLayer(model, pose, buf, RenderType.entityCutoutNoCull(textureLoc), light, overlay,
+                lumTextureLoc != null);
+        if (lumTextureLoc != null) {
+
+            renderLuminousGroup(model, pose, buf, RenderType.entityTranslucentEmissive(lumTextureLoc), overlay);
+        }
 
         pose.popPose();
 
@@ -70,15 +123,16 @@ public class ObjKatanaRenderer extends BlockEntityWithoutLevelRenderer {
     }
 
     private void renderLayer(ObjModel model, PoseStack pose, MultiBufferSource buf,
-                             RenderType rt, int light, int overlay) {
+                             RenderType rt, int light, int overlay, boolean skipLuminous) {
         VertexConsumer vc = buf.getBuffer(rt);
         for (Map.Entry<String, List<ObjModel.Face>> entry : model.groups.entrySet()) {
             String group = entry.getKey();
 
-            // 平面图标底板不渲染，所有场景都用真刀身
             if ("item_blade".equalsIgnoreCase(group)) continue;
 
-            int useLight = "blade_luminous".equalsIgnoreCase(group) ? 0xF000F0 : light;
+            boolean luminous = "blade_luminous".equalsIgnoreCase(group);
+            if (luminous && skipLuminous) continue;
+            int useLight = luminous ? 0xF000F0 : light;
 
             for (ObjModel.Face f : entry.getValue()) {
                 int n = f.count;
@@ -94,6 +148,29 @@ public class ObjKatanaRenderer extends BlockEntityWithoutLevelRenderer {
                     writeVertex(vc, pose, f, 2, useLight, overlay);
                 }
             }
+        }
+    }
+
+    private void renderLuminousGroup(ObjModel model, PoseStack pose, MultiBufferSource buf,
+                                     RenderType rt, int overlay) {
+        for (Map.Entry<String, List<ObjModel.Face>> entry : model.groups.entrySet()) {
+            if (!"blade_luminous".equalsIgnoreCase(entry.getKey())) continue;
+            VertexConsumer vc = buf.getBuffer(rt);
+            for (ObjModel.Face f : entry.getValue()) {
+                int n = f.count;
+                if (n == 4) {
+                    writeVertex(vc, pose, f, 0, 0xF000F0, overlay);
+                    writeVertex(vc, pose, f, 1, 0xF000F0, overlay);
+                    writeVertex(vc, pose, f, 2, 0xF000F0, overlay);
+                    writeVertex(vc, pose, f, 3, 0xF000F0, overlay);
+                } else {
+                    writeVertex(vc, pose, f, 0, 0xF000F0, overlay);
+                    writeVertex(vc, pose, f, 1, 0xF000F0, overlay);
+                    writeVertex(vc, pose, f, 2, 0xF000F0, overlay);
+                    writeVertex(vc, pose, f, 2, 0xF000F0, overlay);
+                }
+            }
+            return;
         }
     }
 

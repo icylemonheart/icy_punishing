@@ -1,6 +1,18 @@
+icy_punishing — 自定义许可协议 / Custom License
+Copyright (c) 2026 icylemonheart
+
+本模组采用双许可：源代码使用 MIT 许可证，美术与内容资源使用 CC BY-NC-SA 4.0。
+This mod is dual-licensed: source code under MIT, art & content assets under CC BY-NC-SA 4.0.
+
+====================================================================
+一、源代码 / Source Code — MIT License
+====================================================================
+本模组中所有 Java 源代码文件（.java）以及构建脚本均以 MIT 许可证授权。
+All Java source files (.java) and build scripts are licensed under the MIT License.
+
 MIT License
 
-Copyright (c) 2024 icylemonheart
+Copyright (c) 2026 icylemonheart
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +31,75 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+====================================================================
+二、美术与内容资源 / Art & Content Assets — CC BY-NC-SA 4.0
+====================================================================
+以下内容不属于上述 MIT 授权范围，均以 Creative Commons 署名-非商业性使用-相同方式共享
+4.0 国际许可协议（CC BY-NC-SA 4.0）授权：
+
+- 所有贴图与图标（textures/**）
+- 武器 / 物品 3D 模型及其材质（models/**、model/**、*.obj、*.mtl、*.png 等）
+- 音效与音乐（sounds/**）
+- 语言文本、HUD 与界面资源（lang/**、gui/**）
+- 其他美术、模型、音频等非代码内容
+
+The following are NOT covered by the MIT license above and are instead
+licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International License (CC BY-NC-SA 4.0):
+
+- All textures and icons (textures/**)
+- Weapon / item 3D models and their materials (models/**, model/**, *.obj, *.mtl, *.png, etc.)
+- Sounds and music (sounds/**)
+- Language files, HUD and GUI assets (lang/**, gui/**)
+- Any other art, model, audio or other non-code content
+
+在遵守以下条件的前提下，你可以复制、分发、修改这些资源：
+- 署名（BY）：必须注明原作者 icylemonheart 与本模组名称 icy_punishing；
+- 非商业性使用（NC）：不得将上述资源用于商业目的；
+- 相同方式共享（SA）：若修改或基于上述资源创作，须以相同的 CC BY-NC-SA 4.0 协议分发。
+
+You may share and adapt these assets provided that you:
+- give appropriate credit to icylemonheart and icy_punishing (BY);
+- do not use them for commercial purposes (NC);
+- distribute your contributions under the same license (SA).
+
+完整法律文本 / Full legal code:
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-hans
+协议摘要 / Deed:
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+====================================================================
+三、整合包分发 / Modpack Distribution
+====================================================================
+允许在非商业整合包中直接分发本模组；商业整合包如需使用本模组的美术资源，须另行获得许可。
+You may include this mod in non-commercial modpacks. Commercial modpacks
+require separate permission to use the assets.
+
+====================================================================
+四、免责声明 / Disclaimer
+====================================================================
+本模组与 Mojang Studios、Microsoft 及《战双帕弥什》(Punishing: Gray Raven) 的开发商 / 发行商
+无任何隶属或授权关系。
+This mod is not affiliated with, endorsed by, or licensed by Mojang Studios,
+Microsoft, or the developers / publishers of Punishing: Gray Raven.
+
+====================================================================
+五、鸣谢 / Acknowledgements
+====================================================================
+感谢以下个人与平台在本模组开发过程中提供的早期帮助与开源支持：
+
+- 模之屋 猫咪老师 —— https://www.aplaybox.com/u/617405624
+- 模之屋 艾蒙什娜露 —— https://www.aplaybox.com/u/739210013
+- 模之屋 灰企E —— https://www.aplaybox.com/u/844497298
+- 华胥（huaxu.app）提供的相关开源内容 —— https://huaxu.app/
+
+Special thanks to the following individuals and platforms for their early
+help and open-source contributions during the development of this mod:
+
+- 猫咪老师 (Teacher Mao) on aplaybox — https://www.aplaybox.com/u/617405624
+- 艾蒙什娜露 (Aimonshinalu) on aplaybox — https://www.aplaybox.com/u/739210013
+- 灰企E (HuiqiE) on aplaybox — https://www.aplaybox.com/u/844497298
+- huaxu.app for the related open-source content — https://huaxu.app/
+

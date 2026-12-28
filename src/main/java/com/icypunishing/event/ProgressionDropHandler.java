@@ -14,9 +14,6 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-/**
- * 经验仓、螺母包与技能点的获取途径。
- */
 public class ProgressionDropHandler {
 
     @SubscribeEvent
@@ -32,7 +29,7 @@ public class ProgressionDropHandler {
         if (xp <= 0) {
             return;
         }
-        // 经验越多概率越高；末影龙等大量经验必掉
+
         double chance = Math.min(1.0, xp / (double) IcyPunishingConfig.EXP_CONTAINER_CHANCE_DIVISOR.get());
         if (player.getRandom().nextDouble() > chance) {
             return;
@@ -47,7 +44,7 @@ public class ProgressionDropHandler {
         } else {
             container = ModItems.EXP_CONTAINER_SMALL.get();
         }
-        // 经验极高时额外多给几个
+
         int count = Math.min(IcyPunishingConfig.EXP_CONTAINER_MAX_COUNT.get(), 1 + xp / 400);
         give(player, container, count);
     }

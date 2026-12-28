@@ -48,7 +48,11 @@ public final class SkillUtils {
                 state.getUltShadowTicks(), state.getDawnExtraTicks(), ultCost,
                 state.getSwordAuraTicks(), state.getSwordStacks(), state.getEnhanceTicks(),
                 state.getEnhanceTier(), state.getCrimsonTicks(), state.getOrbBuffStacks(),
-                state.getUltSwordTicks()));
+                state.getUltSwordTicks(), state.getOverload(), state.getUltFieldTicks(),
+                state.getPolarTicks(), state.getRadiationTicks(), state.getBrandTicks(),
+                state.getBrandTier(), state.getCoreAtkStacks(), state.getCoreAtkTicks(),
+                state.getPolarChain(), state.isYayuPolar(), state.getYayuUltPoints(),
+                state.getYayuIceBuffTicks()));
     }
 
     public static int ascension(ServerPlayer player) {
@@ -93,7 +97,6 @@ public final class SkillUtils {
         return (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE);
     }
 
-    /** 按 tick 排定的演出（仅视觉与音效，不延迟伤害结算）。 */
     private static final java.util.Map<java.util.UUID, java.util.Queue<Scheduled>> SCHEDULED =
             new java.util.concurrent.ConcurrentHashMap<>();
 
@@ -134,10 +137,9 @@ public final class SkillUtils {
         SCHEDULED.remove(player.getUUID());
     }
 
-    /** 广播太刀大招开始，客户端据此驱动玩家模型动画。 */
-    public static void sendUltStart(ServerPlayer player, int durationTicks) {
+    public static void sendUltStart(ServerPlayer player, String timelineId) {
         com.icypunishing.network.ClientboundUltStartPayload payload =
-                new com.icypunishing.network.ClientboundUltStartPayload(player.getUUID(), durationTicks);
+                new com.icypunishing.network.ClientboundUltStartPayload(player.getUUID(), timelineId);
         for (ServerPlayer other : player.serverLevel().players()) {
             if (other.distanceToSqr(player) < 4096.0) {
                 PacketDistributor.sendToPlayer(other, payload);
@@ -145,7 +147,6 @@ public final class SkillUtils {
         }
     }
 
-    /** 广播刀光状态切换（0 = 白转红，1 = 全部清除）。 */
     public static void sendUltTrail(ServerPlayer player, byte action) {
         com.icypunishing.network.ClientboundUltTrailPayload payload =
                 new com.icypunishing.network.ClientboundUltTrailPayload(action);
@@ -156,12 +157,39 @@ public final class SkillUtils {
         }
     }
 
+    public static void sendPgrFx(ServerPlayer player, String effectId,
+                                 double x, double y, double z, float yaw, int followId) {
+        sendPgrFx(player, effectId, x, y, z, yaw, 0f, followId, 0f);
+    }
+
+    public static void sendPgrFx(ServerPlayer player, String effectId,
+                                 double x, double y, double z, float yaw, int followId, float durationCap) {
+        sendPgrFx(player, effectId, x, y, z, yaw, 0f, followId, durationCap);
+    }
+
+    public static void sendPgrFx(ServerPlayer player, String effectId,
+                                 double x, double y, double z, float yaw, float pitch,
+                                 int followId, float durationCap) {
+        com.icypunishing.network.ClientboundPgrFxPayload payload =
+                new com.icypunishing.network.ClientboundPgrFxPayload(effectId,
+                        (float) x, (float) y, (float) z, yaw, pitch, followId, durationCap);
+        for (ServerPlayer other : player.serverLevel().players()) {
+            if (other.distanceToSqr(x, y, z) < 4096.0) {
+                PacketDistributor.sendToPlayer(other, payload);
+            }
+        }
+
+        net.minecraft.sounds.SoundEvent impact = com.icypunishing.registry.ModSounds.fxImpactSound(effectId);
+        if (impact != null) {
+            player.level().playSound(null, x, y, z, impact, net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 1.0f);
+        }
+    }
+
     public static void sendVfx(ServerPlayer player, byte shape, double x, double y, double z,
                                float pitchOffset, float radius, float thickness, int color, int lifeMillis) {
         sendVfx(player, shape, x, y, z, pitchOffset, radius, thickness, color, lifeMillis, (byte) 0);
     }
 
-    /** 允许显式指定朝向（线/环等需要任意方向时使用） */
     public static void sendVfx(ServerPlayer player, byte shape, double x, double y, double z,
                                float yaw, float pitch, float radius, float thickness, int color, int lifeMillis,
                                byte style) {
@@ -190,7 +218,6 @@ public final class SkillUtils {
         }
     }
 
-    /** 跟随实体的特效：客户端每帧按该实体位置与朝向重建，用于必杀刀阵等长时间演出。 */
     public static void sendVfxFollow(ServerPlayer player, int followId, byte shape,
                                      float radius, float thickness, int color, int lifeMillis, byte style) {
         com.icypunishing.network.ClientboundSkillVfxPayload payload =

@@ -37,7 +37,6 @@ public final class SkillVfxClient {
         return List.copyOf(ACTIVE);
     }
 
-    /** 大招刀光：把已存在的白色残留刀光整体切换为红色。 */
     public static void recolorUltTrails(int color) {
         for (int i = 0; i < ACTIVE.size(); i++) {
             Fx fx = ACTIVE.get(i);
@@ -49,7 +48,6 @@ public final class SkillVfxClient {
         }
     }
 
-    /** 大招终结爆发：清除全部残留刀光。 */
     public static void clearUltTrails() {
         ACTIVE.removeIf(fx -> fx.shape() == SkillVfxRenderer.SHAPE_ULT_TRAIL);
     }

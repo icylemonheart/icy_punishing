@@ -19,7 +19,6 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 import java.util.Map;
 
-/** 天狼星悬浮体的渲染：直接用太刀 OBJ 绘制在实体位置。 */
 public class TianlangBladeRenderer extends EntityRenderer<TianlangBladeEntity> {
 
     private static final float SCALE = 0.45f;
@@ -48,7 +47,7 @@ public class TianlangBladeRenderer extends EntityRenderer<TianlangBladeEntity> {
             return;
         }
         pose.pushPose();
-        // 客户端逐帧用主人的插值位置/朝向重新计算环绕位置，避免网络 3 tick 同步造成的抽动
+
         Entity owner = entity.level().isClientSide()
                 ? entity.level().getEntity(entity.getOwnerEntityId()) : null;
         if (owner != null) {
@@ -63,12 +62,12 @@ public class TianlangBladeRenderer extends EntityRenderer<TianlangBladeEntity> {
                     .add(left.scale(TianlangBladeEntity.LEFT_OFFSET))
                     .add(0.0, TianlangBladeEntity.HEIGHT + bob, 0.0);
             Vec3 current = entity.getPosition(partialTick);
-            // 抵消实体自身朝向 → 平移到主人身上的目标点 → 套用主人朝向
+
             pose.mulPose(Axis.YP.rotationDegrees(entityYaw));
             pose.translate(target.x - current.x, target.y - current.y, target.z - current.z);
             pose.mulPose(Axis.YP.rotationDegrees(ownerYaw));
         }
-        // 实体渲染时 pose 已按实体朝向旋转，局部 +Z 即前方；下一层把刀身长轴摆平
+
         switch (longAxis) {
             case 0 -> pose.mulPose(Axis.YP.rotationDegrees(-90.0f));
             case 1 -> pose.mulPose(Axis.XP.rotationDegrees(90.0f));
@@ -77,7 +76,7 @@ public class TianlangBladeRenderer extends EntityRenderer<TianlangBladeEntity> {
         }
         pose.mulPose(Axis.ZP.rotationDegrees((float) Math.sin((entity.tickCount + partialTick) * 0.08) * 5.0f));
         pose.scale(SCALE, SCALE, SCALE);
-        // 抵消 renderByItem 内部为非 GUI 场景添加的 +0.5 平移
+
         pose.translate(-0.5f, -0.51f, -0.5f);
         renderer.renderByItem(stack, ItemDisplayContext.FIXED, pose, buffer, 0xF000F0, OverlayTexture.NO_OVERLAY);
         pose.popPose();

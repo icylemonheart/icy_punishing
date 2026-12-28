@@ -6,61 +6,54 @@ import com.icypunishing.skill.SignalOrb;
 import com.icypunishing.skill.SkillState;
 import com.icypunishing.skill.SkillUpgradeHelper;
 import com.icypunishing.skill.SkillUtils;
-import net.minecraft.core.BlockPos;
+import com.icypunishing.registry.ModSounds;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
-/** 影打-逆断（露西亚·黎明）技能组，雷属性机体。 */
 public class YingdaSkillSet implements CharacterSkillSet {
 
-    // 红球「红莲-乱舞」：5 段，1/2/3 消 = 40%/80%/144%，3 消转为雷属性
     static final float[] RED_RATIO = {0.40f, 0.80f, 1.44f};
     static final int RED_HITS = 5;
     static final int RED_SUPER_ARMOR_TICKS = 20;
-    // 黄球「红莲-雷震」：1/2/3 消 = 100%/200%/300% 物伤，雷域每秒 20%/30%/40% 雷伤
+
     static final float[] YELLOW_RATIO = {1.00f, 2.00f, 3.00f};
     static final float[] FIELD_RATIO = {0.20f, 0.30f, 0.40f};
     static final int[] FIELD_DURATION = {60, 80, 100};
-    // 蓝球「红莲-煌月斩」：突进 80%/160%/240% 雷伤 + 拉近 80%/160%/240% 物伤
+
     static final float[] BLUE_THRUST_RATIO = {0.80f, 1.60f, 2.40f};
     static final float[] BLUE_PULL_RATIO = {0.80f, 1.60f, 2.40f};
 
-    // 普攻「红莲-迅刀式」：整套连段共 650% 物伤，这里折算为每次命中的追加段
     static final float NORMAL_COMBO_BONUS = 1.30f;
 
     static final int ENERGY_PER_HIT = 2;
     static final int ENERGY_PER_ORB = 8;
 
-    // 必杀「红莲」：50 能量，开启红莲剑 15 秒
     static final int ULT_COST = 50;
     static final int DAWN_BLADE_DURATION = 300;
     static final float DAWN_BLADE_RATIO = 0.25f;
 
-    // 标记：最多 3 层，攻击被标记敌人时按层数概率落雷
     static final int MARK_MAX = 3;
     static final int MARK_DURATION_TICKS = 160;
     static final float[] MARK_CHANCE = {0.25f, 0.50f, 0.75f};
     static final float THUNDER_RATIO = 0.60f;
     static final int THUNDER_CHARGE_TICKS = 100;
 
-    // 升阶
     static final float SS_FIELD_BONUS = 0.20f;
     static final float SSS_THUNDER_BONUS = 0.20f;
     static final float SSS_PLUS_EXTRA = 0.15f;
     static final int SSS_PLUS_DURATION = 200;
 
-    // 跃升：三个节点各 18 级，总等级 1-54（顺序解锁）
     static final int LEAP_RED = 1;
     static final int LEAP_RED_PULL = 9;
     static final int LEAP_RED_FINISHER = 18;
@@ -79,19 +72,27 @@ public class YingdaSkillSet implements CharacterSkillSet {
     static final int LEAP_REFUND_INTERVAL = 20;
     static final int LEAP_REFUND_ENERGY = 2;
 
-    // 武器技能「逆断之影」
     static final float WEAPON_LIGHTNING_STACK = 0.05f;
     static final int WEAPON_LIGHTNING_MAX = 4;
     static final int WEAPON_LIGHTNING_DURATION = 80;
     static final float WEAPON_ULT_EXTRA = 0.10f;
     static final int WEAPON_ULT_DURATION = 200;
 
-    // 动画时序：取自黎明官方动作 clip（Attack11/21/31/51），按 1 tick = 1/20 秒换算
     static final int[] RED_SWINGS = {7, 9, 13, 15, 18};
+
+    static final int[] RED_HIT_TICKS_DOUBLE = {4, 9};
+
+    static final int[] RED_HIT_TICKS_TRIPLE = {5, 6, 8, 10, 12};
     static final int YELLOW_SWING = 4;
+
+    static final int YELLOW_CAST_HIT = 9;
     static final int YELLOW_FIELD = 11;
-    static final int BLUE_HIT = 9;
-    static final int BLUE_PULL = 21;
+
+    static final int BLUE_HIT = 4;
+    static final int BLUE_PULL = 12;
+
+    static final int FINISHER_HOLD_WINDOW = 45;
+    static final int HOLD_MIN_TICKS = 10;
     static final int ULT_OPEN = 11;
     static final int ULT_FINISH = 47;
 
@@ -104,15 +105,17 @@ public class YingdaSkillSet implements CharacterSkillSet {
     static final int HYPER_SPACE_DURATION = 60;
     static final int PERFECT_DODGE_ORB_REWARD = 2;
 
-    static final int COLOR_LIGHTNING = 0xA8E6FF;
-    static final int COLOR_RED = 0xFF4A3A;
-    static final int COLOR_YELLOW = 0xFFE14A;
-    static final int COLOR_BLUE = 0x4AA8FF;
-    static final int COLOR_ULT = 0xE8F4FF;
-
-    /** 被标记目标：层数 + 到期时间（世界 gameTime）。 */
     private static final Map<UUID, MarkData> MARKS = new ConcurrentHashMap<>();
     private static final Map<UUID, ThunderField> FIELDS = new ConcurrentHashMap<>();
+
+    private final Map<UUID, Integer> basicStage = new ConcurrentHashMap<>();
+    private final Map<UUID, Long> lastBasicTick = new ConcurrentHashMap<>();
+
+    private final Map<UUID, Long> weaponBuffTick = new ConcurrentHashMap<>();
+
+    private final Map<UUID, Long> finisherUntil = new ConcurrentHashMap<>();
+    private final Map<UUID, Long> holdStart = new ConcurrentHashMap<>();
+    private final java.util.Set<UUID> holdFired = ConcurrentHashMap.newKeySet();
 
     @Override
     public String getModelId() {
@@ -126,7 +129,7 @@ public class YingdaSkillSet implements CharacterSkillSet {
 
     @Override
     public float sssPlusNormalBonus() {
-        // 黎明的 SSS+ 是「释放必杀后额外伤害 +15%」，由 dawnExtraTicks 接管
+
         return 0.0f;
     }
 
@@ -142,7 +145,7 @@ public class YingdaSkillSet implements CharacterSkillSet {
         }
         int tier = Math.min(consumed, 3);
         state.addEnergy(consumed * ENERGY_PER_ORB);
-        // 核心被动「红莲-引雷舞」：消黄/蓝球后获得引雷蓄势
+
         if (color == SignalOrb.YELLOW || color == SignalOrb.BLUE) {
             state.setThunderChargeTicks(THUNDER_CHARGE_TICKS);
         }
@@ -154,209 +157,290 @@ public class YingdaSkillSet implements CharacterSkillSet {
         SkillUtils.sync(player);
     }
 
-    /** 把一段演出延后到指定 tick 执行（伤害结算不随之延后）。 */
     private void schedule(ServerPlayer player, int delayTicks, Consumer<ServerPlayer> action) {
         SkillUtils.schedule(player, delayTicks, action);
     }
 
+    private static Vec3 horizontalLook(ServerPlayer player) {
+        Vec3 look = player.getLookAngle();
+        Vec3 flat = new Vec3(look.x, 0.0, look.z);
+        return flat.lengthSqr() < 1.0E-6 ? new Vec3(0.0, 0.0, 1.0) : flat.normalize();
+    }
+
+    private static void lunge(ServerPlayer player, Vec3 dir, double speed, double up) {
+        player.setDeltaMovement(dir.x * speed, up, dir.z * speed);
+        player.hurtMarked = true;
+    }
+
     private void castRed(ServerPlayer player, SkillState state, int tier) {
         state.setSuperArmorTicks(RED_SUPER_ARMOR_TICKS);
-        Vec3 look = player.getLookAngle().normalize();
-        player.setDeltaMovement(look.scale(0.75).add(0, 0.04, 0));
-        player.hurtMarked = true;
+        Vec3 lungeDir = horizontalLook(player);
         int leap = SkillUtils.leap(player);
         boolean triple = tier >= 3;
-        // 跃升 1/9/18 级：三消 +10% 伤害 / 牵引敌人 / 必杀中追加终结一击
+
         float ratioMult = triple && leap >= LEAP_RED ? 1.0f + LEAP_RED_BONUS : 1.0f;
         boolean pull = triple && leap >= LEAP_RED_PULL;
-        boolean finisher = triple && leap >= LEAP_RED_FINISHER && state.getDawnBladeTicks() > 0;
+        boolean dawn = state.getDawnBladeTicks() > 0;
+        boolean finisher = triple && leap >= LEAP_RED_FINISHER && dawn;
         boolean lightning = triple;
 
-        // 动画是 2 秒的 5 段乱舞，5 次挥刀落在 0.33~0.90 秒；伤害仍即时结算，只还原演出节奏
-        SkillUtils.sendVfx(player, (byte) 2, player.getX(), player.getY() + 0.15, player.getZ(),
-                0.0f, 1.3f, 0.10f, 0xFFFFFF, 200);
-        for (int i = 0; i < RED_SWINGS.length; i++) {
-            final byte style = (byte) (i % 4);
-            final float radius = 3.0f + (i % 2) * 0.35f;
-            final float thick = 0.65f + (i % 2) * 0.15f;
-            schedule(player, RED_SWINGS[i], p -> {
-                Vec3 eye = p.getEyePosition();
-                Vec3 dir = p.getLookAngle().normalize();
-                SkillUtils.sendVfx(p, (byte) 1, eye.x + dir.x * 1.1,
-                        eye.y + dir.y * 1.1 + 0.15, eye.z + dir.z * 1.1,
-                        0.0f, radius, thick, COLOR_RED, 260, style);
-            });
-        }
-        // 乱舞收尾：贯穿全屏的细红线
-        schedule(player, RED_SWINGS[RED_SWINGS.length - 1], p -> {
-            Vec3 eye = p.getEyePosition();
-            Vec3 dir = p.getLookAngle().normalize();
-            SkillUtils.sendVfx(p, (byte) 24,
-                    eye.x + dir.x * 0.8, eye.y + dir.y * 0.8, eye.z + dir.z * 0.8,
-                    0.0f, 5.4f, 0.05f, COLOR_RED, 360, (byte) 3);
-        });
-        schedule(player, RED_SWINGS[0], p -> p.level().playSound(null, p.blockPosition(),
-                SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0f, 1.35f));
-        schedule(player, RED_SWINGS[2], p -> p.level().playSound(null, p.blockPosition(),
-                SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.1f, 1.15f));
+        String castFx = triple ? (dawn ? "r2_attack13ex" : "r2_attack13") : (dawn ? "r2_attack11ex" : "r2_attack11");
+        SkillUtils.sendPgrFx(player, castFx, player.getX(), player.getY(), player.getZ(), player.getYRot(), 0);
+        if (triple && dawn) {
 
-        List<LivingEntity> targets = SkillUtils.sectorTargets(player, 3.5, 0.5);
-        float perHit = RED_RATIO[tier - 1] * ratioMult / RED_HITS
-                * SkillUpgradeHelper.orbMultiplier(player, SignalOrb.RED);
-        for (LivingEntity target : targets) {
-            for (int i = 0; i < RED_HITS; i++) {
-                if (lightning) {
-                    dealLightning(player, target, perHit, state, false);
-                } else {
-                    SkillCombatHandler.dealBonusPhysical(player, target, perHit);
-                }
+            SkillUtils.sendPgrFx(player, "r2_atk13exwind", player.getX(), player.getY(), player.getZ(), player.getYRot(), 0);
+        }
+
+        SoundEvent redSnd = dawn ? (triple ? ModSounds.LD_REDEX_3.get() : ModSounds.LD_REDEX_1.get())
+                : (triple ? ModSounds.LD_RED_3.get() : ModSounds.LD_RED_1.get());
+        ModSounds.play(player.level(), player.getX(), player.getY(), player.getZ(), redSnd, 1.0f, 1.0f);
+
+        lunge(player, lungeDir, 0.42, 0.03);
+        schedule(player, 4, p -> lunge(p, lungeDir, 0.20, 0.01));
+        schedule(player, 9, p -> lunge(p, lungeDir, 0.12, 0.0));
+
+        float total = RED_RATIO[tier - 1] * ratioMult * SkillUpgradeHelper.orbMultiplier(player, SignalOrb.RED);
+        if (lightning) {
+            int[] ticks = RED_HIT_TICKS_TRIPLE;
+            for (int i = 0; i < ticks.length; i++) {
+                final float per = total / ticks.length;
+                final boolean first = i == 0;
+                final boolean last = i == ticks.length - 1;
+                schedule(player, ticks[i], p -> {
+                    List<LivingEntity> targets = SkillUtils.sectorTargets(p, 3.5, 0.5);
+                    for (LivingEntity target : targets) {
+                        dealLightning(p, target, per, state, false);
+                        if (first) {
+                            applyDawnBlade(p, target, state);
+                        }
+                        if (last && pull) {
+                            Vec3 dir = p.position().subtract(target.position()).normalize().scale(0.6).add(0, 0.2, 0);
+                            target.setDeltaMovement(dir);
+                            target.hurtMarked = true;
+                        }
+                    }
+                    if (first && !targets.isEmpty()) {
+                        spawnShouji11(p, targets.get(0));
+                    }
+                });
             }
-            if (pull) {
-                Vec3 dir = player.position().subtract(target.position()).normalize().scale(0.6).add(0, 0.2, 0);
-                target.setDeltaMovement(dir);
-                target.hurtMarked = true;
+        } else {
+            int[] ticks = RED_HIT_TICKS_DOUBLE;
+            for (int i = 0; i < ticks.length; i++) {
+                final float per = total / ticks.length;
+                final boolean first = i == 0;
+                schedule(player, ticks[i], p -> {
+                    List<LivingEntity> targets = SkillUtils.sectorTargets(p, 3.5, 0.5);
+                    for (LivingEntity target : targets) {
+                        SkillCombatHandler.dealBonusPhysical(p, target, per);
+                        if (first) {
+                            applyDawnBlade(p, target, state);
+                        }
+                    }
+                    if (first && !targets.isEmpty()) {
+                        spawnShouji11(p, targets.get(0));
+                    }
+                });
             }
-            applyDawnBlade(player, target, state);
         }
         if (finisher) {
-            for (LivingEntity target : targets) {
-                dealLightning(player, target, LEAP_FINISHER_RATIO, state, false);
-            }
-            int iaidoTick = RED_SWINGS[RED_SWINGS.length - 1];
-            // 居合斩：前冲 + 贯穿红线 + 脚下白环
-            schedule(player, iaidoTick, p -> {
-                Vec3 dir = p.getLookAngle().normalize();
-                p.setDeltaMovement(dir.scale(2.4).add(0, 0.12, 0));
-                p.hurtMarked = true;
-                Vec3 eye = p.getEyePosition();
-                SkillUtils.sendVfx(p, (byte) 24,
-                        eye.x + dir.x * 0.8, eye.y + dir.y * 0.8, eye.z + dir.z * 0.8,
-                        0.0f, 7.0f, 0.06f, COLOR_RED, 520, (byte) 4);
-                SkillUtils.sendVfx(p, (byte) 2, p.getX(), p.getY() + 0.1, p.getZ(),
-                        0.0f, 2.6f, 0.09f, 0xFFFFFF, 460);
-                p.level().playSound(null, p.blockPosition(), SoundEvents.TRIDENT_THUNDER.value(),
-                        SoundSource.PLAYERS, 0.9f, 1.2f);
-            });
-            // 居合收尾：敌人身上逐段炸开三连斩
-            for (LivingEntity target : targets) {
-                for (int i = 0; i < 3; i++) {
-                    final int index = i;
-                    schedule(player, iaidoTick + 4 + i * 3, p -> {
-                        if (!target.isAlive()) {
-                            return;
-                        }
-                        Vec3 c = target.position().add(0, target.getBbHeight() * 0.55, 0);
-                        SkillUtils.sendVfx(p, (byte) 1, c.x, c.y, c.z,
-                                p.getYRot() + 60.0f + index * 45.0f, -25.0f + index * 20.0f,
-                                1.6f, 0.42f, COLOR_RED, 280, (byte) (index % 4));
-                    });
-                }
-            }
+
+            finisherUntil.put(player.getUUID(), player.level().getGameTime() + FINISHER_HOLD_WINDOW);
         }
+    }
+
+    private static void spawnShouji11(ServerPlayer player, LivingEntity target) {
+        Vec3 tc = target.position().add(0, target.getBbHeight() * 0.5, 0);
+        SkillUtils.sendPgrFx(player, "r2_attack11shouji", tc.x, tc.y, tc.z, target.getYRot(), 0);
+    }
+
+    private void castFinisher(ServerPlayer player, SkillState state) {
+        Vec3 dir = horizontalLook(player);
+        lunge(player, dir, 2.4, 0.12);
+        SkillUtils.sendPgrFx(player, "r2_atk06juhedilie", player.getX(), player.getY(), player.getZ(), player.getYRot(), 0);
+        ModSounds.play(player.level(), player.getX(), player.getY(), player.getZ(), ModSounds.LD_IAIDO.get(), 1.0f, 1.0f);
+
+        schedule(player, 3, p -> {
+            List<LivingEntity> targets = SkillUtils.sectorTargets(p, 5.0, 0.5);
+            for (LivingEntity target : targets) {
+                dealLightning(p, target, LEAP_FINISHER_RATIO, state, false);
+                Vec3 c = target.position().add(0, target.getBbHeight() * 0.5, 0);
+                SkillUtils.sendPgrFx(p, "r2_atk06juhehit01", c.x, c.y, c.z, target.getYRot(), 0);
+                SkillUtils.sendPgrFx(p, "r2_atk06juhehit", c.x, c.y, c.z, target.getYRot(), 0);
+                ModSounds.play(p.level(), c.x, c.y, c.z, ModSounds.LD_IMP_IAIDO_1.get(), 0.7f, 1.0f);
+            }
+        });
+    }
+
+    @Override
+    public void onAttackHold(ServerPlayer player, SkillState state, boolean pressed) {
+        UUID id = player.getUUID();
+        if (pressed) {
+            holdStart.put(id, player.level().getGameTime());
+            holdFired.remove(id);
+        } else {
+            holdStart.remove(id);
+            holdFired.remove(id);
+        }
+    }
+
+    private boolean tickFinisherHold(ServerPlayer player, SkillState state) {
+        UUID id = player.getUUID();
+        Long until = finisherUntil.get(id);
+        if (until == null) {
+            return false;
+        }
+        long now = player.level().getGameTime();
+        if (now > until) {
+            finisherUntil.remove(id);
+            return false;
+        }
+        Long start = holdStart.get(id);
+        if (start == null || holdFired.contains(id) || now - start < HOLD_MIN_TICKS) {
+            return false;
+        }
+        if (SkillUtils.leap(player) < LEAP_RED_FINISHER || state.getDawnBladeTicks() <= 0) {
+            return false;
+        }
+
+        if (start < until - FINISHER_HOLD_WINDOW - 5) {
+            return false;
+        }
+        holdFired.add(id);
+        finisherUntil.remove(id);
+        castFinisher(player, state);
+        return true;
     }
 
     private void castYellow(ServerPlayer player, SkillState state, int tier) {
-        Vec3 look = player.getLookAngle().normalize();
+        Vec3 look = horizontalLook(player);
         Vec3 center = player.position().add(look.scale(2.0));
-        // 官方动作 1.6 秒：0.2 秒挥刀 → 0.55 秒雷柱落地；伤害与雷域仍即时生效
+
+        boolean dawn = state.getDawnBladeTicks() > 0;
+        boolean high = tier >= 3;
+        String castFx = high ? (dawn ? "r2_attack33ex" : "r2_attack33") : (dawn ? "r2_attack31ex" : "r2_attack31");
+        SkillUtils.sendPgrFx(player, castFx, player.getX(), player.getY(), player.getZ(), player.getYRot(), 0);
+
+        ModSounds.play(player.level(), player.getX(), player.getY(), player.getZ(),
+                dawn ? (high ? ModSounds.LD_YELLOWEX_3.get() : ModSounds.LD_YELLOWEX_1.get())
+                     : (high ? ModSounds.LD_YELLOW_3_START.get() : ModSounds.LD_YELLOW_1_START.get()),
+                1.0f, 1.0f);
+
+        String fieldFx = tier == 1 ? "r2_attack31dandao" : (tier == 2 ? "r2_attack32dandao" : "r2_attack33dandao");
         schedule(player, YELLOW_SWING, p -> {
-            SkillUtils.sendVfx(p, (byte) 22, p.getX(), p.getY() + 0.06, p.getZ(),
-                    0.0f, 3.0f, 1.0f, COLOR_YELLOW, 460);
-            p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP,
-                    SoundSource.PLAYERS, 1.0f, 1.1f);
+
+            lunge(p, look, 0.22, 0.0);
         });
         schedule(player, YELLOW_FIELD, p -> {
-            // 两道方向相反的轮盘转击
-            SkillUtils.sendVfx(p, (byte) 25, center.x, center.y + 0.05, center.z,
-                    0.0f, 3.0f, 0.3f, 0xFF6A2A, 560, (byte) 0);
-            SkillUtils.sendVfx(p, (byte) 25, center.x, center.y + 0.05, center.z,
-                    0.0f, 2.2f, 0.22f, 0xFFC83C, 520, (byte) 1);
-            if (SkillUtils.leap(p) >= LEAP_THUNDER) {
-                // 跃升：轮盘展开为范围领域
-                SkillUtils.sendVfx(p, (byte) 26, center.x, center.y + 0.05, center.z,
-                        0.0f, 4.4f, 0.22f, 0xFFD24A, 1200);
-            } else {
-                SkillUtils.sendVfx(p, (byte) 2, center.x, center.y + 0.1, center.z,
-                        0.0f, 2.4f, 0.12f, 0xFFFFFF, 340);
-            }
-            p.level().playSound(null, BlockPos.containing(center), SoundEvents.TRIDENT_THUNDER.value(),
-                    SoundSource.PLAYERS, 0.9f, 1.4f);
+            SkillUtils.sendPgrFx(p, fieldFx, center.x, center.y, center.z, p.getYRot(), 0);
+
+            ModSounds.play(p.level(), center.x, center.y, center.z,
+                    dawn ? (high ? ModSounds.LD_YELLOWEX_3.get() : ModSounds.LD_YELLOWEX_1.get())
+                         : (high ? ModSounds.LD_YELLOW_3_FIELD.get() : ModSounds.LD_YELLOW_1_FIELD.get()),
+                    0.95f, 1.0f);
+
+            FIELDS.put(p.getUUID(), new ThunderField(center.x, center.y, center.z, FIELD_RADIUS,
+                    FIELD_DURATION[tier - 1], FIELD_RATIO[tier - 1]));
         });
-        List<LivingEntity> targets = SkillUtils.sectorTargets(player, 3.0, 0.4);
-        for (LivingEntity target : targets) {
-            SkillCombatHandler.dealBonusPhysical(player, target,
-                    YELLOW_RATIO[tier - 1] * SkillUpgradeHelper.orbMultiplier(player, SignalOrb.YELLOW));
-            addMark(target, 1);
-            applyDawnBlade(player, target, state);
-        }
-        ThunderField field = new ThunderField(center.x, center.y, center.z, FIELD_RADIUS,
-                FIELD_DURATION[tier - 1], FIELD_RATIO[tier - 1]);
-        FIELDS.put(player.getUUID(), field);
+
+        schedule(player, YELLOW_CAST_HIT, p -> {
+            List<LivingEntity> targets = SkillUtils.sectorTargets(p, 3.0, 0.4);
+            for (LivingEntity target : targets) {
+                SkillCombatHandler.dealBonusPhysical(p, target,
+                        YELLOW_RATIO[tier - 1] * SkillUpgradeHelper.orbMultiplier(p, SignalOrb.YELLOW));
+                addMark(p, target, 1);
+                applyDawnBlade(p, target, state);
+                Vec3 tc = target.position().add(0, target.getBbHeight() * 0.5, 0);
+                SkillUtils.sendPgrFx(p, "r2_attack31shouji", tc.x, tc.y, tc.z, target.getYRot(), 0);
+            }
+        });
     }
 
     private void castBlue(ServerPlayer player, SkillState state, int tier) {
-        Vec3 look = player.getLookAngle().normalize();
-        Vec3 eye = player.getEyePosition();
-        Vec3 right = look.cross(new Vec3(0, 1, 0)).normalize();
-        SkillUtils.sendVfx(player, (byte) 23,
-                eye.x + right.x * 0.4, eye.y - 0.3, eye.z + right.z * 0.4,
-                0.0f, 0.75f, 0.1f, COLOR_RED, 480);
+        boolean dawn = state.getDawnBladeTicks() > 0;
+        boolean high = tier >= 3;
 
-        // 三根矛以 -22°/0°/+22° 扇形掷出，BLUE_HIT 时命中，BLUE_PULL 时收回
-        final float[] fan = {-0.38f, 0.0f, 0.38f};
-        final float range = 7.0f;
-        final int steps = 4;
-        for (float angle : fan) {
-            Vec3 dir = look.yRot(angle).normalize();
-            float yaw = (float) Math.toDegrees(Math.atan2(-dir.x, dir.z));
-            float pitch = (float) -Math.toDegrees(Math.asin(dir.y));
-            for (int i = 0; i <= steps; i++) {
-                final float dist = range * i / steps;
-                final int delay = Math.max(1, BLUE_HIT * i / steps);
-                schedule(player, delay, p -> sendSpear(p, dir, dist, yaw, pitch));
+        String castFx = high ? (dawn ? "r2_attack23ex" : "r2_attack23") : (dawn ? "r2_attack21ex" : "r2_attack21");
+        SkillUtils.sendPgrFx(player, castFx, player.getX(), player.getY(), player.getZ(), player.getYRot(), 0);
+
+        ModSounds.play(player.level(), player.getX(), player.getY(), player.getZ(),
+                dawn ? (high ? ModSounds.LD_BLUEEX_3.get() : ModSounds.LD_BLUEEX_1.get())
+                     : (high ? ModSounds.LD_BLUE_3.get() : ModSounds.LD_BLUE_1.get()),
+                1.0f, 1.0f);
+
+        schedule(player, BLUE_HIT, p -> {
+            ModSounds.play(p.level(), p.getX(), p.getY(), p.getZ(), ModSounds.LD_EXELEC.get(), 0.85f, 1.0f);
+            List<LivingEntity> targets = SkillUtils.sectorTargets(p, 8.0, 0.5);
+            for (LivingEntity target : targets) {
+                dealLightning(p, target, BLUE_THRUST_RATIO[tier - 1], state, false);
+                addMark(p, target, 1);
+                applyDawnBlade(p, target, state);
+                Vec3 tc = target.position().add(0, target.getBbHeight() * 0.5, 0);
+                SkillUtils.sendPgrFx(p, "r2_attack21shouji02", tc.x, tc.y, tc.z, target.getYRot(), 0);
             }
-            int backSpan = BLUE_PULL - BLUE_HIT - 4;
-            for (int i = 0; i <= steps; i++) {
-                final float dist = range * (1.0f - i / (float) steps);
-                final int delay = BLUE_HIT + 4 + backSpan * i / steps;
-                schedule(player, delay, p -> sendSpear(p, dir, dist, yaw, pitch));
-            }
-        }
-        schedule(player, BLUE_HIT, p -> p.level().playSound(null, p.blockPosition(),
-                SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 1.0f, 1.3f));
+        });
 
-        // 去程命中
-        List<LivingEntity> targets = SkillUtils.sectorTargets(player, range + 1.5, 0.62);
-        for (LivingEntity target : targets) {
-            dealLightning(player, target, BLUE_THRUST_RATIO[tier - 1], state, false);
-            addMark(target, 1);
-            applyDawnBlade(player, target, state);
-        }
-
-        // 回程命中：第二段伤害并把敌人拉向自己
         schedule(player, BLUE_PULL, p -> {
-            List<LivingEntity> recall = SkillUtils.sectorTargets(p, range + 1.5, 0.62);
-            for (LivingEntity target : recall) {
+            List<LivingEntity> targets = SkillUtils.sectorTargets(p, 11.0, 0.5);
+            for (LivingEntity target : targets) {
                 if (!target.isAlive()) {
                     continue;
                 }
                 SkillCombatHandler.dealBonusPhysical(p, target,
                         BLUE_PULL_RATIO[tier - 1] * SkillUpgradeHelper.orbMultiplier(p, SignalOrb.BLUE));
-                Vec3 pull = p.position().subtract(target.position()).normalize().scale(0.9).add(0, 0.25, 0);
+                Vec3 pull = p.position().subtract(target.position()).normalize().scale(1.15).add(0, 0.3, 0);
                 target.setDeltaMovement(pull);
                 target.hurtMarked = true;
             }
-            p.level().playSound(null, p.blockPosition(), SoundEvents.TRIDENT_THROW.value(),
-                    SoundSource.PLAYERS, 0.9f, 1.6f);
         });
     }
 
-    /** 单根投掷矛的演出：在飞行路径的某一格位置生成一截矛影。 */
-    private void sendSpear(ServerPlayer player, Vec3 dir, float dist, float yaw, float pitch) {
-        Vec3 eye = player.getEyePosition();
-        SkillUtils.sendVfx(player, (byte) 28,
-                eye.x + dir.x * dist, eye.y + dir.y * dist, eye.z + dir.z * dist,
-                yaw, pitch, 1.3f, 0.12f, COLOR_RED, 240, (byte) 0);
+    private void thrustBehind(ServerPlayer player, LivingEntity target) {
+        Vec3 from = player.position();
+        Vec3 to = target.position().subtract(from);
+        Vec3 flat = new Vec3(to.x, 0.0, to.z);
+        Vec3 dir = flat.lengthSqr() < 1.0E-4 ? horizontalLook(player) : flat.normalize();
+        Vec3 goal = target.position().add(dir.scale(1.1));
+        goal = new Vec3(goal.x, from.y, goal.z);
+        Vec3 end = clampDash(player, from, goal);
+        if (end.distanceToSqr(from) < 0.25) {
+            lunge(player, horizontalLook(player), 0.45, player.getDeltaMovement().y);
+            return;
+        }
+        schedule(player, 1, p -> dashStep(p, from, end, 0.55f));
+        schedule(player, 2, p -> dashStep(p, from, end, 1.0f));
+    }
+
+    private Vec3 clampDash(ServerPlayer player, Vec3 from, Vec3 goal) {
+        Vec3 delta = goal.subtract(from);
+        if (delta.lengthSqr() < 1.0E-6) {
+            return from;
+        }
+        var clip = player.level().clip(new net.minecraft.world.level.ClipContext(
+                from.add(0, 0.9, 0), goal.add(0, 0.9, 0),
+                net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, player));
+        if (clip.getType() != net.minecraft.world.phys.HitResult.Type.MISS) {
+            Vec3 hit = clip.getLocation().subtract(0, 0.9, 0);
+            Vec3 back = hit.subtract(delta.normalize().scale(0.7));
+            double along = back.subtract(from).dot(delta.normalize());
+            if (along <= 0.2) {
+                return from;
+            }
+            return from.add(delta.normalize().scale(Math.min(along, delta.length())));
+        }
+        return goal;
+    }
+
+    private static void dashStep(ServerPlayer player, Vec3 from, Vec3 arrival, float frac) {
+        Vec3 want = from.add(arrival.subtract(from).scale(frac));
+        Vec3 cur = player.position();
+        if (want.distanceToSqr(cur) < 1.0E-4) {
+            return;
+        }
+        player.teleportTo(want.x, arrival.y, want.z);
+        player.setDeltaMovement(0.0, 0.0, 0.0);
+        player.hurtMarked = true;
     }
 
     @Override
@@ -367,50 +451,50 @@ public class YingdaSkillSet implements CharacterSkillSet {
             return;
         }
         state.setEnergy(state.getEnergy() - ULT_COST);
-        // 红莲剑 15 秒：普攻与技能附带 25% 雷伤
+
         state.setDawnBladeTicks(DAWN_BLADE_DURATION);
         int leap = SkillUtils.leap(player);
         if (leap >= LEAP_ULT_SHADOW) {
-            // 跃升节点三：必杀后额外伤害 +10%，持续 10 秒
+
             state.setUltShadowTicks(WEAPON_ULT_DURATION);
         }
         if (leap >= LEAP_ULT_REFUND) {
-            // 跃升 45 级：必杀后 10 秒内自动回复能量
+
             state.setUltRefundTicks(LEAP_REFUND_DURATION);
         }
         if (SkillUtils.ascension(player) >= 3) {
             state.setDawnExtraTicks(SSS_PLUS_DURATION);
         }
-        // 官方必杀动作 4.1 秒：0.55 秒起手斩 → 2.35 秒终结爆发；Buff 立即生效，此处只补演出节奏
-        SkillUtils.sendVfx(player, (byte) 2, player.getX(), player.getY() + 0.4, player.getZ(),
-                0.0f, 3.6f, 0.12f, 0xFFFFFF, 420);
-        // 必杀强化：身后四把残光太刀持续到红莲剑结束（跟随角色）
-        SkillUtils.sendVfxFollow(player, player.getId(), (byte) 27, 1.2f, 0.11f, COLOR_RED,
-                DAWN_BLADE_DURATION * 50, (byte) 0);
+
+        double px = player.getX(), py = player.getY(), pz = player.getZ();
+        float yaw = player.getYRot();
+        float ultCap = DAWN_BLADE_DURATION / 20.0f;
+        SkillUtils.sendPgrFx(player, "r2_attack51", px, py, pz, yaw, player.getId(), ultCap);
+        SkillUtils.sendPgrFx(player, "r2_attack52", px, py, pz, yaw, player.getId(), ultCap);
+
+        SkillUtils.sendPgrFx(player, "r2_attack51pingmu", px, py, pz, yaw, player.getId());
+        spawnWeaponBuff(player, state.getDawnBladeTicks());
+
+        ModSounds.play(player.level(), px, py, pz, ModSounds.LD_ULT.get(), 1.0f, 1.0f);
+
+        lunge(player, horizontalLook(player), 0.35, 0.2);
         schedule(player, ULT_OPEN, p -> {
-            Vec3 eye = p.getEyePosition();
-            Vec3 dir = p.getLookAngle().normalize();
-            SkillUtils.sendVfx(p, (byte) 1, eye.x + dir.x * 1.4, eye.y + 0.2, eye.z + dir.z * 1.4,
-                    0.0f, 4.4f, 1.1f, COLOR_RED, 400);
-            p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP,
-                    SoundSource.PLAYERS, 1.2f, 0.9f);
+            ModSounds.play(p.level(), p.getX(), p.getY(), p.getZ(), ModSounds.LD_ULT_NERF_1.get(), 1.0f, 1.0f);
+            lunge(p, horizontalLook(p), 0.2, 0.0);
         });
         schedule(player, ULT_FINISH, p -> {
-            Vec3 eye = p.getEyePosition();
-            Vec3 dir = p.getLookAngle().normalize();
-            Vec3 hit = eye.add(dir.scale(1.6));
-            SkillUtils.sendVfx(p, (byte) 4, hit.x, hit.y, hit.z,
-                    0.0f, 5.4f, 1.5f, COLOR_RED, 620);
-            SkillUtils.sendVfx(p, (byte) 3, hit.x, hit.y, hit.z,
-                    0.0f, 4.6f, 1.4f, COLOR_LIGHTNING, 560);
-            SkillUtils.sendVfx(p, (byte) 8, p.getX(), p.getY() + 0.3, p.getZ(),
-                    0.0f, 5.0f, 1.0f, COLOR_LIGHTNING, 520);
-            p.level().playSound(null, p.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER,
-                    SoundSource.PLAYERS, 1.0f, 1.0f);
-            p.level().playSound(null, p.blockPosition(), SoundEvents.END_PORTAL_SPAWN,
-                    SoundSource.PLAYERS, 0.5f, 1.6f);
+            ModSounds.play(p.level(), p.getX(), p.getY(), p.getZ(), ModSounds.LD_ULT_NERF_4.get(), 1.05f, 1.0f);
+            ModSounds.play(p.level(), p.getX(), p.getY(), p.getZ(), ModSounds.LD_ULT_WINGS.get(), 0.6f, 1.0f);
         });
         SkillUtils.sync(player);
+    }
+
+    private void spawnWeaponBuff(ServerPlayer player, int remainingTicks) {
+        weaponBuffTick.put(player.getUUID(), player.level().getGameTime());
+
+        float cap = Math.max(0.4f, remainingTicks / 20.0f);
+        SkillUtils.sendPgrFx(player, "r2_attack51wuqibuff",
+                player.getX(), player.getY(), player.getZ(), player.getYRot(), -player.getId(), cap);
     }
 
     @Override
@@ -423,15 +507,45 @@ public class YingdaSkillSet implements CharacterSkillSet {
             state.addOrb(SignalOrb.random(player.getRandom()));
         }
 
-        // 普攻「红莲-迅刀式」额外连段
         SkillCombatHandler.dealBonusPhysical(player, target, NORMAL_COMBO_BONUS);
 
-        // 消红/蓝球后的引雷蓄势：下一次普攻必定落雷（优先，避免与标记引雷同时触发）
+        Long lastBasic = lastBasicTick.get(player.getUUID());
+        int stage = (lastBasic != null && gameTime - lastBasic <= 30)
+                ? basicStage.getOrDefault(player.getUUID(), 0) + 1 : 1;
+        if (stage > 6) {
+            stage = 1;
+        }
+        basicStage.put(player.getUUID(), stage);
+        lastBasicTick.put(player.getUUID(), gameTime);
+        String attackFx = String.format("r2_attack0%d", stage);
+        if (state.getDawnBladeTicks() > 0 && stage < 6) {
+
+            attackFx = attackFx + "ex";
+        }
+        SkillUtils.sendPgrFx(player, attackFx, player.getX(), player.getY(), player.getZ(), player.getYRot(), 0);
+
+        ModSounds.play(player.level(), player.getX(), player.getY(), player.getZ(),
+                state.getDawnBladeTicks() > 0 ? ModSounds.ldEct(stage) : ModSounds.ldNml(stage), 1.0f, 1.0f);
+        Vec3 hitCenter = target.position().add(0, target.getBbHeight() * 0.55, 0);
+
+        String shoujiFx = stage == 2
+                ? ((gameTime & 1L) == 0L ? "r2_attack02shouji01" : "r2_attack02shouji02")
+                : String.format("r2_attack0%dshouji", stage);
+        SkillUtils.sendPgrFx(player, shoujiFx,
+                hitCenter.x, hitCenter.y, hitCenter.z, target.getYRot(), 0);
+
+        if (stage >= 6) {
+            thrustBehind(player, target);
+        } else {
+            double stepSpeed = stage == 5 ? 0.50 : 0.26;
+            lunge(player, horizontalLook(player), stepSpeed, player.getDeltaMovement().y);
+        }
+
         if (state.getThunderChargeTicks() > 0) {
             thunderStrike(player, target, state);
             state.setThunderChargeTicks(0);
         } else {
-            // 核心被动：被标记目标按层数概率引雷（跃升 27 级后概率提升至 50%/75%/100%）
+
             int marks = markStacks(target, gameTime);
             float[] chance = SkillUtils.leap(player) >= LEAP_MARK_UP ? MARK_CHANCE_UPGRADED : MARK_CHANCE;
             if (marks > 0 && player.getRandom().nextFloat() < chance[marks - 1]) {
@@ -443,14 +557,12 @@ public class YingdaSkillSet implements CharacterSkillSet {
         SkillUtils.sync(player);
     }
 
-    /** 必杀「红莲剑」：普攻与技能附带 25% 雷属性伤害。 */
     private void applyDawnBlade(ServerPlayer player, LivingEntity target, SkillState state) {
         if (state.getDawnBladeTicks() > 0) {
             dealLightning(player, target, DAWN_BLADE_RATIO * SkillUpgradeHelper.ultMultiplier(player), state, false);
         }
     }
 
-    /** 引雷：标记触发或蓄势触发的落雷（跃升节点二强化伤害与形态）。 */
     private void thunderStrike(ServerPlayer player, LivingEntity target, SkillState state) {
         int leap = SkillUtils.leap(player);
         float mult = 1.0f;
@@ -463,15 +575,13 @@ public class YingdaSkillSet implements CharacterSkillSet {
         }
         dealLightning(player, target, THUNDER_RATIO * mult, state, true);
         Vec3 pos = target.position();
-        float radius = upgraded ? 2.2f : 1.6f;
-        int color = upgraded ? 0xFFFFFF : COLOR_LIGHTNING;
-        SkillUtils.sendVfx(player, (byte) 7, pos.x, pos.y, pos.z, 0.0f, radius, 0.45f,
-                color, upgraded ? 380 : 320);
-        player.level().playSound(null, target.blockPosition(), SoundEvents.LIGHTNING_BOLT_IMPACT,
-                SoundSource.PLAYERS, 0.7f, 1.4f);
+        Vec3 center = pos.add(0, target.getBbHeight() * 0.5, 0);
+
+        SkillUtils.sendPgrFx(player, upgraded ? "r2_beidongex" : "r2_beidong",
+                center.x, center.y, center.z, target.getYRot(), 0);
+        ModSounds.play(player.level(), center.x, center.y, center.z, ModSounds.CM_LUOLEI.get(), 0.8f, 1.0f);
     }
 
-    /** 统一雷伤结算：叠加逆断之影层数、SS 雷域与 SSS 引雷加成。 */
     private void dealLightning(ServerPlayer player, LivingEntity target, float ratio,
                                SkillState state, boolean thunder) {
         float mult = 1.0f + WEAPON_LIGHTNING_STACK * state.getLightningStacks();
@@ -483,7 +593,7 @@ public class YingdaSkillSet implements CharacterSkillSet {
             mult *= 1.0f + SSS_THUNDER_BONUS;
         }
         SkillCombatHandler.dealBonusLightning(player, target, ratio * mult);
-        // 逆断之影：每次雷伤 +5%，持续 4 秒，最多 4 层
+
         state.setLightningStacks(Math.min(WEAPON_LIGHTNING_MAX, state.getLightningStacks() + 1));
         state.setLightningTicks(WEAPON_LIGHTNING_DURATION);
     }
@@ -513,7 +623,11 @@ public class YingdaSkillSet implements CharacterSkillSet {
     public void onPlayerTick(ServerPlayer player, SkillState state) {
         boolean dirty = false;
         int leap = SkillUtils.leap(player);
-        // 跃升 54 级：非战斗状态（后台）不消耗红莲剑时间
+
+        if (tickFinisherHold(player, state)) {
+            dirty = true;
+        }
+
         boolean backline = leap >= LEAP_BACKLINE && !state.isCombatMode();
         if (state.getDawnBladeTicks() > 0 && !backline) {
             state.setDawnBladeTicks(state.getDawnBladeTicks() - 1);
@@ -556,6 +670,16 @@ public class YingdaSkillSet implements CharacterSkillSet {
         if (state.getSuperArmorTicks() > 0) {
             state.setSuperArmorTicks(state.getSuperArmorTicks() - 1);
         }
+        if (state.getDawnBladeTicks() > 0) {
+
+            long nowTick = player.level().getGameTime();
+            Long lastBuff = weaponBuffTick.get(player.getUUID());
+            if (lastBuff == null || nowTick - lastBuff >= 130L) {
+                spawnWeaponBuff(player, state.getDawnBladeTicks());
+            }
+        } else {
+            weaponBuffTick.remove(player.getUUID());
+        }
 
         if (tickField(player, state)) {
             dirty = true;
@@ -571,7 +695,6 @@ public class YingdaSkillSet implements CharacterSkillSet {
         }
     }
 
-    /** 雷域每秒结算一次，返回是否发生需要同步的变化。 */
     private boolean tickField(ServerPlayer player, SkillState state) {
         ThunderField field = FIELDS.get(player.getUUID());
         if (field == null) {
@@ -579,13 +702,16 @@ public class YingdaSkillSet implements CharacterSkillSet {
         }
         field.ticksLeft--;
         field.pulseTicks--;
+
+        if (field.pulseTicks <= 0) {
+            field.pulseTicks = 20;
+            if (field.ticksLeft >= 0) {
+                pulseField(player, field, state);
+            }
+        }
         if (field.ticksLeft <= 0) {
             FIELDS.remove(player.getUUID());
             return true;
-        }
-        if (field.pulseTicks <= 0) {
-            field.pulseTicks = 20;
-            pulseField(player, field, state);
         }
         return false;
     }
@@ -594,7 +720,6 @@ public class YingdaSkillSet implements CharacterSkillSet {
         AABB box = new AABB(field.x - field.radius, field.y - 1.5, field.z - field.radius,
                 field.x + field.radius, field.y + 2.5, field.z + field.radius);
         List<LivingEntity> targets = player.level().getEntitiesOfClass(LivingEntity.class, box);
-        boolean any = false;
         for (LivingEntity target : targets) {
             if (target == player || !target.isAlive()) {
                 continue;
@@ -603,12 +728,10 @@ public class YingdaSkillSet implements CharacterSkillSet {
                 continue;
             }
             dealLightning(player, target, field.ratio, state, false);
-            addMark(target, 1);
-            any = true;
-        }
-        if (any) {
-            SkillUtils.sendVfx(player, (byte) 2, field.x, field.y + 0.1, field.z,
-                    0.0f, (float) field.radius, 0.35f, COLOR_YELLOW, 300);
+            addMark(player, target, 1);
+
+            Vec3 tc = target.position().add(0, target.getBbHeight() * 0.5, 0);
+            SkillUtils.sendPgrFx(player, "r2_attack31shouji", tc.x, tc.y, tc.z, target.getYRot(), 0);
         }
     }
 
@@ -620,12 +743,19 @@ public class YingdaSkillSet implements CharacterSkillSet {
         return target.position().distanceToSqr(field.x, field.y, field.z) <= field.radius * field.radius;
     }
 
-    private void addMark(LivingEntity target, int stacks) {
+    private void addMark(ServerPlayer player, LivingEntity target, int stacks) {
         long now = target.level().getGameTime();
         MarkData old = MARKS.get(target.getUUID());
-        int base = old != null && old.expireTime > now ? old.stacks : 0;
-        int value = Math.min(MARK_MAX, base + stacks);
+        int oldStacks = old != null && old.expireTime > now ? old.stacks : 0;
+        long oldExpire = old != null && old.expireTime > now ? old.expireTime : 0L;
+        int value = Math.min(MARK_MAX, oldStacks + stacks);
         MARKS.put(target.getUUID(), new MarkData(value, now + MARK_DURATION_TICKS));
+        if (value != oldStacks || oldExpire - now <= 70L) {
+            Vec3 c = target.position().add(0, target.getBbHeight() * 0.75, 0);
+
+            SkillUtils.sendPgrFx(player, "r2_biaoji0" + value, c.x, c.y, c.z, target.getYRot(),
+                    com.icypunishing.client.pgrfx.PgrFxInstance.FOLLOW_ENTITY_BASE + target.getId());
+        }
     }
 
     private int markStacks(LivingEntity target, long now) {
@@ -655,10 +785,9 @@ public class YingdaSkillSet implements CharacterSkillSet {
             for (int i = 0; i < PERFECT_DODGE_ORB_REWARD; i++) {
                 state.addOrb(SignalOrb.random(p.getRandom()));
             }
-            p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE,
-                    SoundSource.PLAYERS, 1.0f, 1.8f);
-            SkillUtils.sendVfx(p, (byte) 2, p.getX(), p.getY() + 1.0, p.getZ(),
-                    0.0f, 3.0f, 1.2f, COLOR_LIGHTNING, 420);
+            ModSounds.play(p.level(), p.getX(), p.getY(), p.getZ(), ModSounds.LD_FLASH.get(), 0.9f, 1.0f);
+            SkillUtils.sendPgrFx(p, "r2_move2", p.getX(), p.getY(), p.getZ(), p.getYRot(), 0);
+            castQte(p, state);
             SkillUtils.sync(p);
         });
         Vec3 look = player.getLookAngle();
@@ -674,15 +803,76 @@ public class YingdaSkillSet implements CharacterSkillSet {
                 z / len * DODGE_SPEED);
         player.hurtMarked = true;
         player.invulnerableTime = DODGE_IFRAMES;
-        player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP,
-                SoundSource.PLAYERS, 0.8f, 1.6f);
-        SkillUtils.sendVfx(player, (byte) 2, player.getX(), player.getY() + 1.0, player.getZ(),
-                0.0f, 1.8f, 0.3f, COLOR_LIGHTNING, 200);
+        ModSounds.play(player.level(), player.getX(), player.getY(), player.getZ(), ModSounds.LD_FLASH.get(), 0.7f, 0.92f);
+        SkillUtils.sendPgrFx(player, "r2_move1", player.getX(), player.getY(), player.getZ(), player.getYRot(), 0);
+    }
+
+    private void castQte(ServerPlayer player, SkillState state) {
+        Vec3 center = player.position();
+        float yaw = player.getYRot();
+        double px = center.x, py = center.y, pz = center.z;
+        SkillUtils.sendPgrFx(player, "r2_qte", px, py, pz, yaw, 0);
+        SkillUtils.sendPgrFx(player, "r2_qteguadianswordcase", px, py, pz, yaw, 0);
+        ModSounds.play(player.level(), px, py, pz, ModSounds.LD_QTE.get(), 1.0f, 1.0f);
+        SkillUtils.schedule(player, 20, p -> ModSounds.play(p.level(), px, py, pz,
+                ModSounds.LD_QTE_WUQI.get(), 0.75f, 1.0f));
+
+        int[] waveTicks = {4, 20, 46};
+        String[] waveFx = {"r2_qteshouji01", "r2_qteshouji02", "r2_qteshouji03"};
+        for (int w = 0; w < waveTicks.length; w++) {
+            final int wave = w;
+            SkillUtils.schedule(player, waveTicks[w], p -> {
+                if (wave == 0) {
+                    ModSounds.play(p.level(), center.x, center.y, center.z,
+                            ModSounds.LD_QTE_SHOUJI_1.get(), 0.6f, 1.0f);
+                } else if (wave == 1) {
+                    ModSounds.play(p.level(), center.x, center.y, center.z,
+                            ModSounds.LD_QTE_SHOUJI_2.get(), 0.85f, 1.0f);
+                } else {
+                    ModSounds.play(p.level(), center.x, center.y, center.z,
+                            ModSounds.LD_QTE_SHOUJI_3.get(), 0.95f, 1.0f);
+                }
+                for (LivingEntity target : qteTargets(p, center, 5.5)) {
+                    SkillCombatHandler.dealBonusPhysical(p, target, 0.70f);
+                    dealLightning(p, target, 1.90f, state, false);
+                    Vec3 tc = target.position().add(0, target.getBbHeight() * 0.5, 0);
+                    SkillUtils.sendPgrFx(p, waveFx[wave], tc.x, tc.y, tc.z, target.getYRot(), 0);
+                }
+            });
+        }
+    }
+
+    private static List<LivingEntity> qteTargets(ServerPlayer player, Vec3 center, double radius) {
+        double r = radius + 0.6;
+        AABB box = new AABB(center.x - r, center.y - radius - 0.5, center.z - r,
+                center.x + r, center.y + radius + 0.5, center.z + r);
+        List<LivingEntity> result = new ArrayList<>();
+        for (LivingEntity e : player.level().getEntitiesOfClass(LivingEntity.class, box)) {
+            if (e == player || !e.isAlive()) {
+                continue;
+            }
+            if (e.getY() + e.getBbHeight() < center.y - radius || e.getY() > center.y + radius) {
+                continue;
+            }
+            double dx = e.getX() - center.x;
+            double dz = e.getZ() - center.z;
+            double rr = radius + e.getBbWidth() * 0.5;
+            if (dx * dx + dz * dz <= rr * rr) {
+                result.add(e);
+            }
+        }
+        return result;
     }
 
     @Override
     public void onUnequip(ServerPlayer player, SkillState state) {
         FIELDS.remove(player.getUUID());
+        basicStage.remove(player.getUUID());
+        lastBasicTick.remove(player.getUUID());
+        weaponBuffTick.remove(player.getUUID());
+        finisherUntil.remove(player.getUUID());
+        holdStart.remove(player.getUUID());
+        holdFired.remove(player.getUUID());
         SkillUtils.clearScheduled(player);
         state.setLightningStacks(0);
         state.setLightningTicks(0);

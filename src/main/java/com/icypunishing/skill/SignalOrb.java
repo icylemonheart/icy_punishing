@@ -6,7 +6,7 @@ public enum SignalOrb {
     RED(0, 0xE74856),
     YELLOW(1, 0xF0C060),
     BLUE(2, 0x3E8FFF),
-    /** 剑气球：深红之渊剑气状态下的特殊球。 */
+
     SWORD(3, 0xFF3A55);
 
     public final int id;

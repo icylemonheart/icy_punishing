@@ -43,54 +43,54 @@ public class SkillVfxRenderer {
     public static final byte SHAPE_SPIRAL = 6;
     public static final byte SHAPE_PILLAR = 7;
     public static final byte SHAPE_SHOCKWAVE = 8;
-    /** 极细直线贯穿；thickness 半宽，radius 长度 */
+
     public static final byte SHAPE_LINE = 9;
-    /** 放射细线扇；style 控数量 */
+
     public static final byte SHAPE_RAY = 10;
-    /** 面向视角的细椭圆环 */
+
     public static final byte SHAPE_LOOP = 11;
-    /** 地面圆 + 径向辐条 */
+
     public static final byte SHAPE_GRID = 12;
-    /** 空间撕裂：多层锯齿环 + 能量喷流 */
+
     public static final byte SHAPE_WARP = 13;
-    /** 红球终结：冲击波 + 金色光带 */
+
     public static final byte SHAPE_RED_FINISH = 14;
-    /** 黄球终结：虫洞 + 垂直吸 beam */
+
     public static final byte SHAPE_YELLOW_FINISH = 15;
-    /** 蓝球终结：吸聚漩涡 + 闪电 */
+
     public static final byte SHAPE_BLUE_FINISH = 16;
-    /** 水平环形斩 */
+
     public static final byte SHAPE_H_RING = 17;
-    /** 水平 Z 字折线斩 */
+
     public static final byte SHAPE_H_ZIGZAG = 18;
-    /** 竖直月牙剑气 */
+
     public static final byte SHAPE_QI_ARC = 19;
-    /** 大招残留刀光 */
+
     public static final byte SHAPE_ULT_TRAIL = 20;
-    /** 竖直悬浮刀影环 */
+
     public static final byte SHAPE_BLADE_RING = 21;
-    /** 地面挑起的月牙斩 */
+
     public static final byte SHAPE_GROUND_ARC = 22;
-    /** 剑身螺旋能量带 + 火星 */
+
     public static final byte SHAPE_BLADE_AURA = 23;
-    /** 突刺贯穿：极细红线 + 碎刃 */
+
     public static final byte SHAPE_PIERCE = 24;
-    /** 地面分段弧旋转轮盘 */
+
     public static final byte SHAPE_SPIN_WHEEL = 25;
-    /** 范围领域：多重环 + 光墙 */
+
     public static final byte SHAPE_DOMAIN = 26;
-    /** 背后四把悬浮太刀 */
+
     public static final byte SHAPE_ULT_BLADES = 27;
-    /** 投掷矛：枪杆 + 菱形矛头 */
+
     public static final byte SHAPE_SPEAR = 28;
 
     private static final Vec3 WORLD_UP = new Vec3(0, 1, 0);
     private static final int ARC_SEGMENTS = 40;
     private static final int RING_SEGMENTS = 56;
-    /** 剑气月牙贴图 */
+
     private static final ResourceLocation QI_TEXTURE =
             ResourceLocation.fromNamespaceAndPath(IcyPunishing.MODID, "textures/particle/sword_qi.png");
-    /** 残光刀身模型/贴图（必杀背后四把刀） */
+
     private static final ResourceLocation CANGUANG_MODEL =
             ResourceLocation.fromNamespaceAndPath(IcyPunishing.MODID, "model/katana/canguang_blade.obj");
     private static final ResourceLocation CANGUANG_TEXTURE =
@@ -131,20 +131,17 @@ public class SkillVfxRenderer {
             BufferUploader.drawWithShader(mesh);
         }
 
-        // 剑气贴图单独一遍：加法混合
         renderQiPass(list, mat, cam, now);
 
         RenderSystem.depthMask(true);
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
 
-        // 太刀模型通道（必杀背后四把残光）
         renderBladePass(list, pose, cam, now, partialTick);
 
         pose.popPose();
     }
 
-    /** 背后太刀通道：直接绘制残光 OBJ，四把刀扇形展开，前段弹出、尾段收起。 */
     private static void renderBladePass(List<SkillVfxClient.Fx> list, PoseStack pose, Vec3 cam, long now,
                                         float partialTick) {
         boolean needed = false;
@@ -199,7 +196,6 @@ public class SkillVfxRenderer {
         }
     }
 
-    /** 剑气贴图通道：月牙贴图面向玩家，顶点色只负责染色与淡出。 */
     private static void renderQiPass(List<SkillVfxClient.Fx> list, Matrix4f mat, Vec3 cam, long now) {
         boolean any = false;
         for (SkillVfxClient.Fx fx : list) {
@@ -229,7 +225,6 @@ public class SkillVfxRenderer {
             right = right.normalize();
             Vec3 up = right.cross(fwd).normalize();
 
-            // 0.1 秒淡入后整体淡出并轻微放大；两道剑气反向倾斜交叉成 X
             float alpha = Math.min(1.0f, p * 10.0f) * (float) Math.pow(1.0 - p, 0.8);
             float size = fx.radius() * 1.55f * (1.0f + p * 0.18f);
             double tilt = Math.toRadians((fx.style() < 10 ? -1.0 : 1.0) * 28.0);
@@ -271,7 +266,6 @@ public class SkillVfxRenderer {
         buf.addVertex(mat, (float) d.x, (float) d.y, (float) d.z).setColor(ar, ag, ab, alpha).setUv(0.0f, 0.0f);
     }
 
-    /** 跟随实体的特效在世界中的实时锚点；followId 为 0 时退回发送时记录的坐标。 */
     private record Anchor(Vec3 pos, float yaw, float pitch) {
     }
 
@@ -279,7 +273,7 @@ public class SkillVfxRenderer {
         if (fx.followId() != 0 && Minecraft.getInstance().level != null) {
             var entity = Minecraft.getInstance().level.getEntity(fx.followId());
             if (entity != null) {
-                // 用插值坐标与朝向，避免 20 tick/秒的阶梯抖动
+
                 return new Anchor(entity.getPosition(partialTick),
                         Mth.rotLerp(partialTick, entity.yRotO, entity.getYRot()),
                         Mth.lerp(partialTick, entity.xRotO, entity.getXRot()));
@@ -339,7 +333,7 @@ public class SkillVfxRenderer {
             case SHAPE_SPIN_WHEEL -> spinWheel(buf, mat, origin, radius, thick, color, p, fx.style() & 0xFF);
             case SHAPE_DOMAIN -> domain(buf, mat, origin, radius, thick, color, p);
             case SHAPE_SPEAR -> spear(buf, mat, origin, fwd, right, up, radius, thick, color, p);
-            // ULT_BLADES 走模型通道，不画顶点色几何
+
             default -> {
             }
         }
@@ -373,10 +367,9 @@ public class SkillVfxRenderer {
                 radius - thick * 1.5, radius + thick * 1.5, 0xFFFFFF, 0.85f * fade, 0.0f);
     }
 
-    /** 大招刀光：穿过视线的月牙弧带；style &amp; 3 决定挥砍走向。 */
     private static void ultTrail(BufferBuilder buf, Matrix4f mat, Vec3 origin, Vec3 fwd, Vec3 right, Vec3 up,
                                  float radius, float thick, int color, float p, float elapsedMs, int style) {
-        // 几何与服务端刀身判定共用 UltTimeline，改一处两边同步
+
         double angle = Math.toRadians(UltTimeline.SWEEP_ANGLE[style & 3]);
         Vec3 u = right.scale(Math.cos(angle)).add(up.scale(Math.sin(angle))).normalize();
         Vec3 w = right.scale(-Math.sin(angle)).add(up.scale(Math.cos(angle))).normalize();
@@ -385,7 +378,7 @@ public class SkillVfxRenderer {
 
         double half = Math.toRadians(UltTimeline.HALF_ANGLE);
         double end = -half + half * 2.0 * Math.min(1.0f, elapsedMs / 140.0f);
-        // 斩出瞬间爆亮，随后回落到残留亮度
+
         float flash = 0.5f + 0.5f * (float) Math.pow(1.0 - Math.min(1.0f, elapsedMs / 320.0f), 4.0);
         float bright = flash * (1.0f - (float) Math.pow(p, 6.0));
 
@@ -444,8 +437,9 @@ public class SkillVfxRenderer {
             ringBand(buf, mat, origin, u[i], v[i], r - th * 0.15, r + th * 0.15,
                     towardsWhite(color, 0.65f), 0.9f * fade);
         }
-        float flash = radius * 0.9f * (1.0f - p * 0.6f);
-        float flashAlpha = (float) Math.pow(1.0f - p, 2.4) * 0.95f;
+
+        float flash = Math.min(1.8f, radius * 0.9f * (1.0f - p * 0.6f));
+        float flashAlpha = (float) Math.pow(1.0f - p, 2.4) * 0.45f;
         quad(buf, mat, origin.add(up.scale(-flash)), origin.add(right.scale(flash)),
                 origin.add(up.scale(flash)), origin.add(right.scale(-flash)), 0xFFFFFF, flashAlpha, flashAlpha);
         quad(buf, mat, origin.add(forward.scale(-flash)), origin.add(right.scale(flash)),
@@ -542,15 +536,14 @@ public class SkillVfxRenderer {
 
     private static void line(BufferBuilder buf, Matrix4f mat, Vec3 origin, Vec3 fwd, Vec3 right, Vec3 up,
                              float length, float thick, int color, float p) {
-        // 前期快速爬升（斩击出现），后期 (1-p)^0.6 缓慢淡出，整体更亮
+
         float onset = Math.min(1.0f, p * 8.0f);
         float fade = onset * (float) Math.pow(1.0 - p, 0.6);
         int coreColor = towardsWhite(color, 0.75f);
         int dimColor = dim(color, 0.5f);
-        // 尾部保持 45% 宽度
+
         float tailFalloff = 0.55f;
 
-        // 三层叠加：外光晕 / 固有色 / 白芯
         beamTail(buf, mat, origin, fwd, right, length, thick * 5.0f, tailFalloff, dimColor, 0.28f * fade);
         beamTail(buf, mat, origin, fwd, up, length, thick * 5.0f, tailFalloff, dimColor, 0.28f * fade);
         beamTail(buf, mat, origin, fwd, right, length, thick * 1.6f, tailFalloff, color, 0.72f * fade);
@@ -561,7 +554,7 @@ public class SkillVfxRenderer {
 
     private static void ray(BufferBuilder buf, Matrix4f mat, Vec3 origin, Vec3 fwd, Vec3 right, Vec3 up,
                             float radius, float thick, int color, float p, int style) {
-        int count = 6 + (style & 0x0F) * 2; // 6 ~ 36
+        int count = 6 + (style & 0x0F) * 2;
         float fade = (float) Math.pow(1.0 - p, 1.2);
         int coreColor = towardsWhite(color, 0.7f);
         int dimColor = dim(color, 0.5f);
@@ -600,7 +593,6 @@ public class SkillVfxRenderer {
         }
     }
 
-    /** 空间撕裂：多层不规则裂缝环 + 内部能量喷流。 */
     private static void warp(BufferBuilder buf, Matrix4f mat, Vec3 origin, Vec3 fwd, Vec3 right, Vec3 up,
                              float radius, float thick, int color, float p) {
         float onset = Math.min(1.0f, p * 6.0f);
@@ -613,7 +605,7 @@ public class SkillVfxRenderer {
             double layerOffset = layer / (double) tearLayers;
             double rProgress = (layerOffset + p * 1.2) % 1.0;
             double ringR = radius * (0.15 + 0.85 * rProgress);
-            // 每层沿 fwd 错开纵深，形成 3D 扭曲
+
             float depth = thick * 2.2f * (1.0f - (float) layer * 0.15f);
             float fwdOffset = (float) Math.sin(layer * 1.7 + p * 3.14) * thick * 0.6f;
 
@@ -674,7 +666,6 @@ public class SkillVfxRenderer {
         }
     }
 
-    /** beam 尾部收细可控：tailFalloff 越小末端越粗。 */
     private static void beamTail(BufferBuilder buf, Matrix4f mat, Vec3 origin, Vec3 dir, Vec3 side,
                                  float length, float halfWidth, float tailFalloff, int color, float alpha) {
         int n = 7;
@@ -692,7 +683,6 @@ public class SkillVfxRenderer {
         }
     }
 
-    /** 红球终结：向外爆发冲击波 + 一道金色弧形光带。 */
     private static void redFinish(BufferBuilder buf, Matrix4f mat, Vec3 origin, Vec3 fwd, Vec3 right, Vec3 up,
                                   float radius, float thick, int color, float p) {
         float onset = Math.min(1.0f, p * 6.0f);
@@ -717,7 +707,6 @@ public class SkillVfxRenderer {
                     core, la * 1.4f);
         }
 
-        // 金色弧形光带，横扫 180°，略斜向上
         double halfArc = Math.toRadians(96.0);
         arcBand(buf, mat, origin, fwd, up, -halfArc, halfArc,
                 r - thick * 4.0, r + thick * 4.0, goldDim, fade * 0.25f, 0.4f);
@@ -735,13 +724,11 @@ public class SkillVfxRenderer {
         }
     }
 
-    /** 黄球终结：黑色虫洞核心 + 白色光环 + 垂直向下吸 beam。 */
     private static void yellowFinish(BufferBuilder buf, Matrix4f mat, Vec3 origin, Vec3 fwd, Vec3 right, Vec3 up,
                                       float radius, float thick, int color, float p) {
         float onset = Math.min(1.0f, p * 8.0f);
         float fade = onset * (float) Math.pow(1.0 - p, 0.9);
 
-        // 核心半径先小→大→小（出现→稳定→消失）
         float coreR = radius * (float) (0.3 + 0.5 * Math.sin(p * Math.PI));
         float ringR = coreR * 1.45f;
 
@@ -753,7 +740,6 @@ public class SkillVfxRenderer {
 
         drawDisc(buf, mat, origin, right, up, coreR, 0x0A0408, fade * 0.9f);
 
-        // 从核心垂直向下的吸聚 beam
         float beamLen = radius * 2.2f * onset;
         Vec3 groundHit = origin.add(up.scale(-beamLen));
         for (int i = 0; i < 8; i++) {
@@ -785,7 +771,6 @@ public class SkillVfxRenderer {
         }
     }
 
-    /** 蓝球终结：内收吸聚漩涡 + 放射闪电 beam。 */
     private static void blueFinish(BufferBuilder buf, Matrix4f mat, Vec3 origin, Vec3 fwd, Vec3 right, Vec3 up,
                                     float radius, float thick, int color, float p) {
         float onset = Math.min(1.0f, p * 5.0f);
@@ -793,7 +778,6 @@ public class SkillVfxRenderer {
         int core = towardsWhite(color, 0.65f);
         int dim = dim(color, 0.55f);
 
-        // 吸聚螺旋：半径从大内收到 0
         int segments = 80;
         double turns = 3.5;
         for (int i = 0; i < segments; i++) {
@@ -806,7 +790,7 @@ public class SkillVfxRenderer {
             double a1 = turns * Math.PI * 2.0 * t1 + p * 6.28;
             Vec3 d0 = right.scale(Math.cos(a0)).add(up.scale(Math.sin(a0)));
             Vec3 d1 = right.scale(Math.cos(a1)).add(up.scale(Math.sin(a1)));
-            // 螺旋同时沿 fwd 推进，形成 3D 漩涡
+
             double fwd0 = fwd.scale(r0 * 0.3).x + fwd.scale(r0 * 0.3).y * 0.0 + fwd.scale(r0 * 0.3).z;
             double fwd1 = fwd.scale(r1 * 0.3).x + fwd.scale(r1 * 0.3).y * 0.0 + fwd.scale(r1 * 0.3).z;
             Vec3 c0 = origin.add(d0.scale(r0)).add(fwd0 > 0 ? fwd.scale(r0 * 0.3) : Vec3.ZERO);
@@ -834,7 +818,6 @@ public class SkillVfxRenderer {
             beamTail(buf, mat, origin, dir, side, len, thick * 0.2f, 0.25f, core, ba * 0.95f);
         }
 
-        // 向内收缩的白芯
         float coreR = radius * 0.25f * (1.0f - p * 0.85f);
         if (coreR > 0.01f) {
             ringBand(buf, mat, origin, right, up, Math.max(0, coreR - thick * 0.5), coreR + thick * 0.5,
@@ -843,7 +826,6 @@ public class SkillVfxRenderer {
         }
     }
 
-    /** 水平面 Z 字折线斩：按 横→斜→横 逐段显现。 */
     private static void hZigzag(BufferBuilder buf, Matrix4f mat, Vec3 origin, Vec3 fwd, Vec3 right,
                                 float radius, float thick, int color, float p) {
         float onset = Math.min(1.0f, p * 8.0f);
@@ -851,7 +833,6 @@ public class SkillVfxRenderer {
         int core = towardsWhite(color, 0.7f);
         int dim = dim(color, 0.5f);
 
-        // 只取水平分量，让折线贴地
         Vec3 f = new Vec3(fwd.x, 0.0, fwd.z);
         if (f.lengthSqr() < 1.0E-6) {
             f = new Vec3(0.0, 0.0, -1.0);
@@ -874,7 +855,7 @@ public class SkillVfxRenderer {
             segLen[i] = pts[i].distanceTo(pts[i + 1]);
             total += segLen[i];
         }
-        // Z 字逐段显现
+
         double reveal = total * Math.min(1.0, p * 4.0);
         double acc = 0.0;
         for (int i = 0; i < 3; i++) {
@@ -967,7 +948,7 @@ public class SkillVfxRenderer {
         float fade = onset * (float) Math.pow(1.0 - p, 0.8);
         int core = towardsWhite(color, 0.65f);
         int dimColor = dim(color, 0.55f);
-        // 从贴地 -35° 一路挑到竖直偏后
+
         double start = Math.toRadians(-35.0);
         double sweep = Math.toRadians(150.0) * Math.min(1.0f, p * 1.7f);
         double end = start + sweep;
@@ -1021,7 +1002,7 @@ public class SkillVfxRenderer {
                         core, a * 0.95f, a * 0.95f);
             }
         }
-        // 火星：沿螺旋上浮的小亮点
+
         int sparks = 18;
         for (int i = 0; i < sparks; i++) {
             double ang = i * 2.399963 + p * 2.4;
@@ -1037,7 +1018,6 @@ public class SkillVfxRenderer {
         }
     }
 
-    /** 突刺贯穿：极细红线 + 垂直细环 + 碎刃。 */
     private static void pierce(BufferBuilder buf, Matrix4f mat, Vec3 origin, Vec3 fwd, Vec3 right, Vec3 up,
                                float length, float thick, int color, float p, int style) {
         float onset = Math.min(1.0f, p * 12.0f);
@@ -1089,7 +1069,7 @@ public class SkillVfxRenderer {
         beamTail(buf, mat, origin, fwd, up, length, thick * 0.42f, 0.55f, dimColor, 0.45f * fade);
         beamTail(buf, mat, origin, fwd, right, length, thick * 0.14f, 0.55f, core, 0.85f * fade);
         beamTail(buf, mat, origin, fwd, up, length, thick * 0.14f, 0.55f, core, 0.85f * fade);
-        // 矛头：十字交叉的双层菱形
+
         Vec3 base = origin.add(fwd.scale(length * 0.5f));
         Vec3 tip = origin.add(fwd.scale(length));
         quad4(buf, mat, base.add(right.scale(thick * 1.9f)), tip,
@@ -1143,7 +1123,6 @@ public class SkillVfxRenderer {
         ringBand(buf, mat, origin, u, v, Math.max(0, r - thick * 0.9), r + thick * 0.9, color, 0.52f * fade);
         ringBand(buf, mat, origin, u, v, Math.max(0, r - thick * 0.26), r + thick * 0.26, core, 0.9f * fade);
 
-        // 圆柱光墙：逐层抬升的细环
         int layers = 5;
         for (int i = 1; i <= layers; i++) {
             float h = radius * 0.15f * i;
@@ -1159,7 +1138,6 @@ public class SkillVfxRenderer {
             beam(buf, mat, origin, d, WORLD_UP, r * 0.9f, thick * 0.14f, dimColor, 0.2f * fade);
         }
 
-        // 旋转断环
         double spin = p * Math.PI * 1.5;
         float mid = r * 0.62f;
         for (int i = 0; i < 4; i++) {
@@ -1190,7 +1168,6 @@ public class SkillVfxRenderer {
         arcBand(buf, mat, origin, a, b, startRad, endRad, rIn, rOut, color, alpha, alpha, tailPow);
     }
 
-    /** 内外缘 alpha 可分别控制的弧带：内缘调小即可羽化。 */
     private static void arcBand(BufferBuilder buf, Matrix4f mat, Vec3 origin, Vec3 a, Vec3 b,
                                 double startRad, double endRad, double rIn, double rOut,
                                 int color, float alphaIn, float alphaOut, float tailPow) {
@@ -1249,7 +1226,6 @@ public class SkillVfxRenderer {
         quad4(buf, mat, a, b, c, d, color, alphaA, alphaA, alphaB, alphaB);
     }
 
-    /** 每个顶点独立 alpha 的四边形，用于顶点级羽化。 */
     private static void quad4(BufferBuilder buf, Matrix4f mat, Vec3 a, Vec3 b, Vec3 c, Vec3 d,
                               int color, float alphaA, float alphaB, float alphaC, float alphaD) {
         int ai = alphaByte(alphaA);

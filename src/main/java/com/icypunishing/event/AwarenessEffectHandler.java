@@ -7,6 +7,8 @@ import com.icylib.damage.DamageTypeHelper;
 import com.icylib.damage.IcyDamageTypes;
 import com.icylib.init.ModAttributes;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -40,7 +42,7 @@ public class AwarenessEffectHandler {
     public static final Map<Player, Integer> edisonCritTimer = new ConcurrentHashMap<>();
     public static final Map<Player, Integer> archimedesTimer = new ConcurrentHashMap<>();
     public static final Map<Player, Boolean> archimedesEmpowered = new ConcurrentHashMap<>();
-    
+
     public static final Map<Player, Integer> aifuCritStacks = new ConcurrentHashMap<>();
     public static final Map<Player, Integer> aifuStackTimer = new ConcurrentHashMap<>();
     public static final Map<Player, Integer> aifuUltimateCooldown = new ConcurrentHashMap<>();
@@ -50,19 +52,19 @@ public class AwarenessEffectHandler {
     public static final Map<UUID, Integer> voltaireDefenseReduction = new ConcurrentHashMap<>();
     public static final Map<UUID, Integer> voltaireDefenseTimer = new ConcurrentHashMap<>();
     public static final Map<UUID, Integer> gorodaElementalResistanceTimer = new ConcurrentHashMap<>();
-    
+
     public static final Map<Player, Integer> richelieuHealCooldown = new ConcurrentHashMap<>();
     public static final Map<Player, Integer> richelieuCritCount = new ConcurrentHashMap<>();
     public static final Map<Player, Integer> richelieuCritCooldown = new ConcurrentHashMap<>();
     public static final Map<Player, Integer> richelieuDamageBuffTimer = new ConcurrentHashMap<>();
-    
+
     public static final Map<Player, Integer> samandaHealCooldown = new ConcurrentHashMap<>();
     public static final Map<Player, Integer> samandaAuraCooldown = new ConcurrentHashMap<>();
     public static final Map<Player, net.minecraft.world.phys.AABB> samandaAuraArea = new ConcurrentHashMap<>();
     public static final Map<Player, Integer> samandaAuraTimer = new ConcurrentHashMap<>();
-    
+
     public static final Map<Player, Boolean> mozartHadHyperSpace = new ConcurrentHashMap<>();
-    
+
     public static final Map<Player, Integer> boudicaStacks = new ConcurrentHashMap<>();
     public static final Map<Player, Integer> boudicaStackTimer = new ConcurrentHashMap<>();
     public static final Map<Player, Boolean> boudicaStacksReset = new ConcurrentHashMap<>();
@@ -123,18 +125,95 @@ public class AwarenessEffectHandler {
     public static final Map<UUID, Integer> basiloneExplosionCooldown = new ConcurrentHashMap<>();
     public static final Set<UUID> basiloneExplosionProcessing = ConcurrentHashMap.newKeySet();
 
+    public static final Map<Player, Integer> friedrichStacks = new ConcurrentHashMap<>();
+    public static final Map<Player, Integer> friedrichStackTimer = new ConcurrentHashMap<>();
+    public static final Map<Player, Integer> friedrichHyperCooldown = new ConcurrentHashMap<>();
+    public static final Map<Player, Integer> friedrichWeakenTimer = new ConcurrentHashMap<>();
+    public static final Map<Player, Set<UUID>> friedrichWeakenedTargets = new ConcurrentHashMap<>();
+
+    public AwarenessEffectHandler() {
+        com.icylib.dodge.DodgeSystem.registerListener(this::onDodge);
+    }
+
+    private void onDodge(ServerPlayer player) {
+        if (player == null || player.level().isClientSide) {
+            return;
+        }
+        for (AwarenessSet set : getAllEquippedSets(player)) {
+            if (set.getId().getPath().equals("friedrich") && set.countEquipped(player) >= 2) {
+                int stacks = Math.min(3, friedrichStacks.getOrDefault(player, 0) + 1);
+                friedrichStacks.put(player, stacks);
+                friedrichStackTimer.put(player, 5 * 20);
+                updateFriedrichSpeed(player, stacks);
+                return;
+            }
+        }
+    }
+
+    private static void updateFriedrichSpeed(Player player, int stacks) {
+        var speedAttr = player.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speedAttr == null) {
+            return;
+        }
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath("icy_punishing", "friedrich_dodge_speed");
+        speedAttr.removeModifier(id);
+        if (stacks > 0) {
+            speedAttr.addTransientModifier(new AttributeModifier(id, 0.15 * stacks, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        }
+    }
+
+    private void triggerFriedrichHyper(Player player) {
+        friedrichHyperCooldown.put(player, 8 * 20);
+        friedrichWeakenTimer.put(player, 4 * 20);
+        clearFriedrichWeakened(player);
+        ResourceLocation slowId = ResourceLocation.fromNamespaceAndPath("icy_punishing", "friedrich_hyper_slow");
+        net.minecraft.world.phys.AABB area = new net.minecraft.world.phys.AABB(
+                player.getX() - 32, player.getY() - 16, player.getZ() - 32,
+                player.getX() + 32, player.getY() + 16, player.getZ() + 32);
+        Set<UUID> targets = new HashSet<>();
+        for (LivingEntity entity : player.level().getEntitiesOfClass(LivingEntity.class, area)) {
+            if (entity instanceof Player || entity.isAlliedTo(player)) {
+                continue;
+            }
+            var speedAttr = entity.getAttribute(Attributes.MOVEMENT_SPEED);
+            if (speedAttr != null) {
+                speedAttr.removeModifier(slowId);
+                speedAttr.addTransientModifier(new AttributeModifier(slowId, -0.2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            }
+            targets.add(entity.getUUID());
+        }
+        friedrichWeakenedTargets.put(player, targets);
+    }
+
+    private static void clearFriedrichWeakened(Player player) {
+        Set<UUID> targets = friedrichWeakenedTargets.remove(player);
+        if (targets == null || !(player.level() instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        ResourceLocation slowId = ResourceLocation.fromNamespaceAndPath("icy_punishing", "friedrich_hyper_slow");
+        for (UUID id : targets) {
+            Entity entity = serverLevel.getEntity(id);
+            if (entity instanceof LivingEntity living) {
+                var speedAttr = living.getAttribute(Attributes.MOVEMENT_SPEED);
+                if (speedAttr != null) {
+                    speedAttr.removeModifier(slowId);
+                }
+            }
+        }
+    }
+
     @SubscribeEvent
     public void onCriticalHit(CriticalHitEvent event) {
         if (event.getEntity() instanceof Player && !event.getEntity().level().isClientSide) {
             Player player = (Player) event.getEntity();
             boolean isVanillaCrit = event.isVanillaCritical();
-            
+
             Set<AwarenessSet> equippedSets = getAllEquippedSets(player);
             for (AwarenessSet equippedSet : equippedSets) {
                 int count = equippedSet.countEquipped(player);
-                
+
                 if (isVanillaCrit) {
-                    // 爱迪生：暴伤叠加（2）/5s 增伤计时（4）
+
                     if (equippedSet.getId().getPath().equals("edison")) {
                         if (count >= 2) {
                             var addAttr = player.getAttribute(ModAttributes.CRITICAL_STRIKE_MULTIPLIER_ADD);
@@ -146,8 +225,7 @@ public class AwarenessEffectHandler {
                             edisonCritTimer.put(player, 5 * 20);
                         }
                     }
-                    
-                    // 尼米兹 4件套：暴击伤害倍率 ×1.05
+
                     if (equippedSet.getId().getPath().equals("nimitiz")) {
                         if (count >= 4) {
                             var multAttr = player.getAttribute(ModAttributes.CRITICAL_STRIKE_MULTIPLIER_MULTIPLY);
@@ -156,8 +234,7 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 黎塞留 4件套：累计 8 次暴击
+
                     if (equippedSet.getId().getPath().equals("richelieu")) {
                         if (count >= 4) {
                             int critCooldown = richelieuCritCooldown.getOrDefault(player, 0);
@@ -172,8 +249,7 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 达尔文：暴击叠层（2）/记录暴击类型（4）
+
                     if (equippedSet.getId().getPath().equals("darwin")) {
                         if (count >= 2) {
                             int stacks = darwinCritStacks.getOrDefault(player, 0);
@@ -186,8 +262,7 @@ public class AwarenessEffectHandler {
                             types.add("vanilla_crit");
                         }
                     }
-                    
-                    // 凯瑟琳 2件套：暴击削减目标物抗
+
                     if (equippedSet.getId().getPath().equals("catherine")) {
                         if (count >= 2) {
                             Entity targetEntity = event.getTarget();
@@ -208,7 +283,7 @@ public class AwarenessEffectHandler {
                         }
                     }
                 } else {
-                    // 达尔文 4件套：记录冰系暴击类型
+
                     if (equippedSet.getId().getPath().equals("darwin")) {
                         if (count >= 2) {
                             int stacks = darwinCritStacks.getOrDefault(player, 0);
@@ -221,8 +296,7 @@ public class AwarenessEffectHandler {
                             types.add("icy_crit");
                         }
                     }
-                    
-                    // 艾芙：暴击叠层（2）/5 层触发超算（4）
+
                     if (equippedSet.getId().getPath().equals("aifu")) {
                         if (count >= 2) {
                             int stacks = aifuCritStacks.getOrDefault(player, 0);
@@ -243,8 +317,7 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 汉娜 4件套：暴击触发超算
+
                     if (equippedSet.getId().getPath().equals("hanna")) {
                         if (count >= 4) {
                             if (hannaNextCritHyperSpace.getOrDefault(player, false)) {
@@ -263,34 +336,30 @@ public class AwarenessEffectHandler {
     public void onLivingAttack(LivingIncomingDamageEvent event) {
         if (event.getContainer().getSource().getEntity() instanceof Player player && !player.level().isClientSide) {
             LivingEntity target = event.getEntity();
-            
+
             Set<AwarenessSet> equippedSets = getAllEquippedSets(player);
-            
+
             for (AwarenessSet equippedSet : equippedSets) {
                 int count = equippedSet.countEquipped(player);
-                
-                // 居里·科赫特 2件套：火炮支援
+
                 if (equippedSet.getId().getPath().equals("curie_cohet")) {
                     if (count >= 2) {
                         tryCallArtillery(player, target);
                     }
                 }
-                
-                // 坎宁安 4件套：攻击后获得格挡
+
                 if (equippedSet.getId().getPath().equals("cunningham")) {
                     if (count >= 4) {
                         handleCunninghamShield(player);
                     }
                 }
-                
-                // 阿基米德 4件套：蓄力计时
+
                 if (equippedSet.getId().getPath().equals("archimedes")) {
                     if (count >= 4) {
                         handleArchimedes(player);
                     }
                 }
-                
-                // 伏尔泰 2件套：降低目标防御
+
                 if (equippedSet.getId().getPath().equals("voltaire")) {
                     if (count >= 2) {
                         int cooldown = voltaireCooldown.getOrDefault(player, 0);
@@ -304,8 +373,7 @@ public class AwarenessEffectHandler {
                         }
                     }
                 }
-                
-                // 戈罗达 2件套：降低目标元素抗
+
                 if (equippedSet.getId().getPath().equals("goroda")) {
                     if (count >= 2) {
                         int cooldown = gorodaCooldown.getOrDefault(player, 0);
@@ -319,8 +387,7 @@ public class AwarenessEffectHandler {
                         }
                     }
                 }
-                
-                // 爱因斯坦娜 2件套：按伤害元素降低对应抗性
+
                 if (equippedSet.getId().getPath().equals("einsteinna")) {
                     if (count >= 2) {
                         int cooldown = einsteinnaMinionCooldown.getOrDefault(player, 0);
@@ -352,8 +419,7 @@ public class AwarenessEffectHandler {
                         }
                     }
                 }
-                
-                // 坎特琳娜 4件套：概率获得狂暴
+
                 if (equippedSet.getId().getPath().equals("kantlina")) {
                     if (count >= 4) {
                         int cooldown = kantlinaRageCooldown.getOrDefault(player, 0);
@@ -364,8 +430,7 @@ public class AwarenessEffectHandler {
                         }
                     }
                 }
-                
-                // 莎士比亚 4件套：灼烧
+
                 if (equippedSet.getId().getPath().equals("shakespeare")) {
                     if (count >= 4) {
                         int cooldown = shakespeareScorchingCooldown.getOrDefault(player, 0);
@@ -377,8 +442,7 @@ public class AwarenessEffectHandler {
                         }
                     }
                 }
-                
-                // 海森堡 4件套：电击
+
                 if (equippedSet.getId().getPath().equals("heisenberg")) {
                     if (count >= 4) {
                         int cooldown = heisenbergElectrocutionCooldown.getOrDefault(player, 0);
@@ -390,15 +454,13 @@ public class AwarenessEffectHandler {
                         }
                     }
                 }
-                
-                // 达尔文 4件套：确保伤害类型集合存在
+
                 if (equippedSet.getId().getPath().equals("darwin")) {
                     if (count >= 4) {
                         Set<String> types = darwinDamageTypes.computeIfAbsent(player, k -> new HashSet<>());
                     }
                 }
-                
-                // 凯瑟琳 2件套：攻击削减目标物抗
+
                 if (equippedSet.getId().getPath().equals("catherine")) {
                     if (count >= 2) {
                         int cooldown = catherineResistCooldown.getOrDefault(player, 0);
@@ -413,8 +475,7 @@ public class AwarenessEffectHandler {
                         }
                     }
                 }
-                
-                // 巴顿 4件套：穿甲
+
                 if (equippedSet.getId().getPath().equals("patton")) {
                     if (count >= 4) {
                         int cooldown = pattonPiercingCooldown.getOrDefault(player, 0);
@@ -426,8 +487,7 @@ public class AwarenessEffectHandler {
                         }
                     }
                 }
-                
-                // 巴西隆 4件套：腐蚀
+
                 if (equippedSet.getId().getPath().equals("basilone")) {
                     if (count >= 4) {
                         int cooldown = basiloneCorrosionCooldown.getOrDefault(player, 0);
@@ -439,8 +499,7 @@ public class AwarenessEffectHandler {
                         }
                     }
                 }
-                
-                // 达芬奇 4件套：召唤物集火目标
+
                 if (equippedSet.getId().getPath().equals("da_vinci")) {
                     if (count >= 4) {
                         net.minecraft.world.phys.AABB area = new net.minecraft.world.phys.AABB(
@@ -461,9 +520,7 @@ public class AwarenessEffectHandler {
     public void onLivingDamage(LivingDamageEvent.Pre event) {
         if (!event.getEntity().level().isClientSide) {
             LivingEntity target = event.getEntity();
-            
-            
-            
+
             if (event.getContainer().getSource().getEntity() instanceof Player player) {
                 handleMinionDamage(event, player);
             } else if (event.getContainer().getSource().getEntity() instanceof LivingEntity attacker) {
@@ -472,17 +529,16 @@ public class AwarenessEffectHandler {
                     handleMinionDamage(event, owner);
                 }
             }
-            
+
             if (event.getContainer().getSource().getEntity() instanceof Player) {
                 Player player = (Player) event.getContainer().getSource().getEntity();
                 float damage = event.getNewDamage();
-                
+
                 Set<AwarenessSet> equippedSets = getAllEquippedSets(player);
-                
+
                 for (AwarenessSet equippedSet : equippedSets) {
                     int count = equippedSet.countEquipped(player);
-                    
-                    // 爱迪生 4件套：暴击后增伤
+
                     if (equippedSet.getId().getPath().equals("edison")) {
                         if (count >= 4) {
                             if (edisonCritTimer.getOrDefault(player, 0) > 0) {
@@ -490,8 +546,7 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 坎宁安 2件套：对坚韧目标增伤
+
                     if (equippedSet.getId().getPath().equals("cunningham")) {
                         if (count >= 2) {
                             if (target.hasEffect(com.icypunishing.registry.ModEffects.FORTITUDE)) {
@@ -502,8 +557,7 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 爱丽丝 4件套：治疗后增伤
+
                     if (equippedSet.getId().getPath().equals("alice")) {
                         if (count >= 4) {
                             if (aliceBuffTimer.getOrDefault(player, 0) > 0) {
@@ -511,8 +565,7 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 阿基米德：常驻增伤（2）/蓄力后增伤（4）
+
                     if (equippedSet.getId().getPath().equals("archimedes")) {
                         if (count >= 2) {
                             damage *= 1.05f;
@@ -525,16 +578,14 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 艾芙 2件套：每层暴击 +2% 伤害
+
                     if (equippedSet.getId().getPath().equals("aifu")) {
                         if (count >= 2) {
                             int stacks = aifuCritStacks.getOrDefault(player, 0);
                             damage *= 1.0f + stacks * 0.02f;
                         }
                     }
-                    
-                    // 艾克：元素增伤（2）/概率元素追伤（4）
+
                     if (equippedSet.getId().getPath().equals("aike")) {
                         if (count >= 2) {
                             damage *= 1.02f;
@@ -555,8 +606,7 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 黎塞留：物理增伤（2）/满 8 层追伤（4）
+
                     if (equippedSet.getId().getPath().equals("richelieu")) {
                         if (count >= 2) {
                             if (richelieuDamageBuffTimer.getOrDefault(player, 0) > 0 && DamageTypeHelper.isPhysicalDamage(event.getContainer().getSource())) {
@@ -571,8 +621,7 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 莫扎特 2件套：超算空间内增伤 15%
+
                     if (equippedSet.getId().getPath().equals("mozart")) {
                         if (count >= 2) {
                             if (player.hasEffect(com.icypunishing.registry.ModEffects.HYPER_CALCULATION_SPACE)) {
@@ -580,23 +629,20 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 布狄卡 6件套：叠层增伤
+
                     if (equippedSet.getId().getPath().equals("boudica")) {
                         if (count >= 6) {
                             int stacks = boudicaStacks.getOrDefault(player, 0);
                             damage *= 1.0f + stacks * 0.03f;
                         }
                     }
-                    
-                    // 爱因斯坦娜 2件套：增伤 5%
+
                     if (equippedSet.getId().getPath().equals("einsteinna")) {
                         if (count >= 2) {
                             damage *= 1.05f;
                         }
                     }
-                    
-                    // 吉尼 2件套：元素伤害增伤
+
                     if (equippedSet.getId().getPath().equals("guiney")) {
                         if (count >= 2 && guineyElementalTimer.containsKey(player)) {
                             DamageSource source = event.getContainer().getSource();
@@ -605,8 +651,22 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 坎特琳娜：增伤（2）/狂暴增伤（4）
+
+                    if (equippedSet.getId().getPath().equals("friedrich")) {
+                        if (count >= 2) {
+                            int stacks = friedrichStacks.getOrDefault(player, 0);
+                            if (stacks > 0) {
+                                damage *= 1.0f + stacks * 0.05f;
+                            }
+                        }
+                        if (count >= 4) {
+                            Set<UUID> weakened = friedrichWeakenedTargets.get(player);
+                            if (weakened != null && weakened.contains(target.getUUID())) {
+                                damage *= 1.15f;
+                            }
+                        }
+                    }
+
                     if (equippedSet.getId().getPath().equals("kantlina")) {
                         if (count >= 2) {
                             damage *= 1.05f;
@@ -617,8 +677,7 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 莎士比亚：火伤（2）/灼烧引爆（4）
+
                     if (equippedSet.getId().getPath().equals("shakespeare")) {
                         if (count >= 2) {
                             damage *= 1.03f;
@@ -633,7 +692,7 @@ public class AwarenessEffectHandler {
                                 if (explosionCooldown <= 0 && !shakespeareExplosionProcessing.contains(target.getUUID())) {
                                     shakespeareExplosionProcessing.add(target.getUUID());
                                     float explosionDamage = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE) * 6.0f;
-                                    // 爆炸需 icy_fire 且带玩家来源，才能吃到火系增益
+
                                     DamageSource fireSource = DamageTypeHelper.createDamageSource(player, IcyDamageTypes.FIRE);
                                     target.hurt(fireSource != null ? fireSource : player.damageSources().onFire(), explosionDamage);
                                     shakespeareExplosionProcessing.remove(target.getUUID());
@@ -642,8 +701,7 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 海森堡：光伤（2）/电击引爆（4）
+
                     if (equippedSet.getId().getPath().equals("heisenberg")) {
                         if (count >= 2) {
                             damage *= 1.03f;
@@ -665,8 +723,7 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 达尔文：叠层增伤（2）/三类型齐聚触发冲击波（4）
+
                     if (equippedSet.getId().getPath().equals("darwin")) {
                         if (!darwinShockwaveProcessing.contains(target.getUUID())) {
                             if (count >= 2) {
@@ -693,8 +750,7 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 巴顿：物理伤（2）/穿甲引爆（4）
+
                     if (equippedSet.getId().getPath().equals("patton")) {
                         if (count >= 2) {
                             damage *= 1.03f;
@@ -716,8 +772,7 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 巴西隆：暗伤（2）/腐蚀引爆（4）
+
                     if (equippedSet.getId().getPath().equals("basilone")) {
                         if (count >= 2) {
                             damage *= 1.03f;
@@ -740,24 +795,23 @@ public class AwarenessEffectHandler {
                         }
                     }
                 }
-                
+
                 event.setNewDamage(damage);
             }
 
             if (event.getEntity() instanceof Player) {
                 Player player = (Player) event.getEntity();
-                // 坎宁安 4件套：格挡减伤 30%
+
                 if (cunninghamShield.getOrDefault(player, false)) {
                     float reducedDamage = event.getNewDamage() * 0.7f;
                     event.setNewDamage(reducedDamage);
                     cunninghamShield.put(player, false);
                 }
-                
+
                 Set<AwarenessSet> equippedSets = getAllEquippedSets(player);
                 for (AwarenessSet equippedSet : equippedSets) {
                     int count = equippedSet.countEquipped(player);
-                    
-                    // 凯瑟琳 4件套：受击获得护盾
+
                     if (equippedSet.getId().getPath().equals("catherine")) {
                         if (count >= 4) {
                             int cooldown = catherineShieldCooldown.getOrDefault(player, 0);
@@ -765,7 +819,7 @@ public class AwarenessEffectHandler {
                                 com.icylib.shield.ShieldSystem.setShield(player, 1000.0f);
                                 catherineShieldTimer.put(player, 5 * 20);
                                 catherineShieldCooldown.put(player, 8 * 20);
-                                
+
                                 player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
                                     ModEffects.CATHERINE_SHIELD, 5 * 20, 0, false, true, true));
                             }
@@ -774,8 +828,7 @@ public class AwarenessEffectHandler {
                 }
                 for (AwarenessSet equippedSet : equippedSets) {
                     int count = equippedSet.countEquipped(player);
-                    
-                    // 伏尔泰 4件套：受击削减攻击者全抗
+
                     if (equippedSet.getId().getPath().equals("voltaire")) {
                         if (count >= 4) {
                             net.minecraft.world.entity.Entity attackerEntity = event.getContainer().getSource().getDirectEntity();
@@ -786,7 +839,7 @@ public class AwarenessEffectHandler {
                                 stacks = Math.min(stacks + 1, 2);
                                 voltaireDefenseReduction.put(attackerUUID, stacks);
                                 voltaireDefenseTimer.put(attackerUUID, 7 * 20);
-                                
+
                                 var resistanceAttr = attacker.getAttribute(ModAttributes.UNIVERSAL_RESISTANCE);
                                 if (resistanceAttr != null) {
                                     resistanceAttr.setBaseValue(Math.max(0.1, resistanceAttr.getBaseValue() - 0.15 * stacks));
@@ -794,8 +847,7 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 戈罗达 4件套：受击降低周围元素抗
+
                     if (equippedSet.getId().getPath().equals("goroda")) {
                         if (count >= 4) {
                             net.minecraft.world.phys.AABB area = new net.minecraft.world.phys.AABB(
@@ -812,8 +864,7 @@ public class AwarenessEffectHandler {
                             }
                         }
                     }
-                    
-                    // 爱因斯坦娜 4件套：受击提升自身四抗
+
                     if (equippedSet.getId().getPath().equals("einsteinna")) {
                         if (count >= 4) {
                             int cooldown = einsteinnaAuraCooldown.getOrDefault(player, 0);
@@ -822,7 +873,7 @@ public class AwarenessEffectHandler {
                                 var lightResist = player.getAttribute(ModAttributes.LIGHT_RESISTANCE);
                                 var iceResist = player.getAttribute(ModAttributes.ICE_RESISTANCE);
                                 var shadowResist = player.getAttribute(ModAttributes.SHADOW_RESISTANCE);
-                                
+
                                 if (fireResist != null) {
                                     fireResist.setBaseValue(fireResist.getBaseValue() + 0.2);
                                 }
@@ -835,7 +886,7 @@ public class AwarenessEffectHandler {
                                 if (shadowResist != null) {
                                     shadowResist.setBaseValue(shadowResist.getBaseValue() + 0.2);
                                 }
-                                
+
                                 einsteinnaAuraTimer.put(player, 5 * 20);
                                 einsteinnaAuraCooldown.put(player, 8 * 20);
                             }
@@ -851,11 +902,10 @@ public class AwarenessEffectHandler {
         if (!event.getEntity().level().isClientSide && event.getEntity() instanceof Player) {
             Player player = (Player) event.getEntity();
             Set<AwarenessSet> equippedSets = getAllEquippedSets(player);
-            
+
             for (AwarenessSet equippedSet : equippedSets) {
                 int count = equippedSet.countEquipped(player);
-                
-                // 爱丽丝：治疗加成（2）/治疗后增伤计时（4）
+
                 if (equippedSet.getId().getPath().equals("alice")) {
                     if (count >= 2) {
                         event.setAmount(event.getAmount() * 1.15f);
@@ -864,8 +914,7 @@ public class AwarenessEffectHandler {
                         aliceBuffTimer.put(player, 4 * 20);
                     }
                 }
-                
-                // 黎塞留 2件套：治疗增强并触发物理增伤
+
                 if (equippedSet.getId().getPath().equals("richelieu")) {
                     if (count >= 2) {
                         event.setAmount(event.getAmount() * 1.05f);
@@ -876,8 +925,7 @@ public class AwarenessEffectHandler {
                         }
                     }
                 }
-                
-                // 萨曼达：治疗加成（2）/治疗触发光环（4）
+
                 if (equippedSet.getId().getPath().equals("samanda")) {
                     if (count >= 2) {
                         event.setAmount(event.getAmount() * 1.05f);
@@ -890,8 +938,7 @@ public class AwarenessEffectHandler {
                         }
                     }
                 }
-                
-                // 弗雷特II：治疗增益（2）/5 次治疗召唤小精灵（4）
+
                 if (equippedSet.getId().getPath().equals("feriet_ii")) {
                     if (count >= 2) {
                         event.setAmount(event.getAmount() * 1.1f);
@@ -899,7 +946,7 @@ public class AwarenessEffectHandler {
                         if (healCooldown <= 0) {
                             ferietBuffTimer.put(player, 5 * 20);
                             ferietHealCooldown.put(player, 8 * 20);
-                            
+
                             net.minecraft.world.phys.AABB area = new net.minecraft.world.phys.AABB(
                                     player.getX() - 10, player.getY() - 10, player.getZ() - 10,
                                     player.getX() + 10, player.getY() + 10, player.getZ() + 10);
@@ -917,7 +964,7 @@ public class AwarenessEffectHandler {
                             charges = 0;
                             ferietAuraTimer.put(player, 5 * 20);
                             ferietAuraCooldown.put(player, 12 * 20);
-                            
+
                             net.minecraft.world.entity.animal.allay.Allay allay = new net.minecraft.world.entity.animal.allay.Allay(
                                     net.minecraft.world.entity.EntityType.ALLAY, player.level());
                             allay.setPos(player.position().add(0, 1, 0));
@@ -926,8 +973,7 @@ public class AwarenessEffectHandler {
                         ferietChargeCount.put(player, charges);
                     }
                 }
-                
-                // 吉尼：治疗增益（2）/5 次治疗召唤小精灵（4）
+
                 if (equippedSet.getId().getPath().equals("guiney")) {
                     if (count >= 2) {
                         event.setAmount(event.getAmount() * 1.1f);
@@ -944,7 +990,7 @@ public class AwarenessEffectHandler {
                             charges = 0;
                             guineyAuraTimer.put(player, 5 * 20);
                             guineyAuraCooldown.put(player, 12 * 20);
-                            
+
                             net.minecraft.world.entity.animal.allay.Allay allay = new net.minecraft.world.entity.animal.allay.Allay(
                                     net.minecraft.world.entity.EntityType.ALLAY, player.level());
                             allay.setPos(player.position().add(0, 1, 0));
@@ -956,17 +1002,17 @@ public class AwarenessEffectHandler {
             }
         }
     }
-    
+
     @SubscribeEvent
     public void onPlayerInteractEntity(PlayerInteractEvent.EntityInteract event) {
         if (!event.getEntity().level().isClientSide && event.getEntity() instanceof Player) {
             Player player = (Player) event.getEntity();
             ItemStack stack = player.getMainHandItem();
-            
-            if (stack.is(net.minecraft.world.item.Items.SPLASH_POTION) || 
+
+            if (stack.is(net.minecraft.world.item.Items.SPLASH_POTION) ||
                 stack.is(net.minecraft.world.item.Items.LINGERING_POTION) ||
                 stack.is(net.minecraft.world.item.Items.POTION)) {
-                
+
                 net.minecraft.world.item.alchemy.PotionContents contents = stack.getOrDefault(net.minecraft.core.component.DataComponents.POTION_CONTENTS, net.minecraft.world.item.alchemy.PotionContents.EMPTY);
                 for (net.minecraft.world.effect.MobEffectInstance effect : contents.getAllEffects()) {
                     if (effect.getEffect().value().isBeneficial()) {
@@ -977,13 +1023,13 @@ public class AwarenessEffectHandler {
             }
         }
     }
-    
+
     @SubscribeEvent
     public void onPlayerUseItem(PlayerInteractEvent.RightClickItem event) {
         if (!event.getEntity().level().isClientSide && event.getEntity() instanceof Player) {
             Player player = (Player) event.getEntity();
             ItemStack stack = event.getItemStack();
-            
+
             if (stack.is(net.minecraft.world.item.Items.POTION)) {
                 net.minecraft.world.item.alchemy.PotionContents contents = stack.getOrDefault(net.minecraft.core.component.DataComponents.POTION_CONTENTS, net.minecraft.world.item.alchemy.PotionContents.EMPTY);
                 for (net.minecraft.world.effect.MobEffectInstance effect : contents.getAllEffects()) {
@@ -995,14 +1041,13 @@ public class AwarenessEffectHandler {
             }
         }
     }
-    
+
     private static void handleHealingCharge(Player player) {
         Set<AwarenessSet> equippedSets = getAllEquippedSets(player);
-        
+
         for (AwarenessSet equippedSet : equippedSets) {
             int count = equippedSet.countEquipped(player);
-            
-            // 弗雷特II 4件套：5 次治疗召唤小精灵
+
             if (equippedSet.getId().getPath().equals("feriet_ii")) {
                 if (count >= 4 && ferietAuraCooldown.getOrDefault(player, 0) <= 0) {
                     int charges = ferietChargeCount.getOrDefault(player, 0);
@@ -1011,7 +1056,7 @@ public class AwarenessEffectHandler {
                         charges = 0;
                         ferietAuraTimer.put(player, 5 * 20);
                         ferietAuraCooldown.put(player, 12 * 20);
-                        
+
                         net.minecraft.world.entity.animal.allay.Allay allay = new net.minecraft.world.entity.animal.allay.Allay(
                                 net.minecraft.world.entity.EntityType.ALLAY, player.level());
                         allay.setPos(player.position().add(0, 1, 0));
@@ -1020,8 +1065,7 @@ public class AwarenessEffectHandler {
                     ferietChargeCount.put(player, charges);
                 }
             }
-            
-            // 吉尼 4件套：5 次治疗召唤小精灵
+
             if (equippedSet.getId().getPath().equals("guiney")) {
                 if (count >= 4 && guineyAuraCooldown.getOrDefault(player, 0) <= 0) {
                     int charges = guineyChargeCount.getOrDefault(player, 0);
@@ -1030,7 +1074,7 @@ public class AwarenessEffectHandler {
                         charges = 0;
                         guineyAuraTimer.put(player, 5 * 20);
                         guineyAuraCooldown.put(player, 12 * 20);
-                        
+
                         net.minecraft.world.entity.animal.allay.Allay allay = new net.minecraft.world.entity.animal.allay.Allay(
                                 net.minecraft.world.entity.EntityType.ALLAY, player.level());
                         allay.setPos(player.position().add(0, 1, 0));
@@ -1046,9 +1090,9 @@ public class AwarenessEffectHandler {
     public void onPlayerTick(PlayerTickEvent.Pre event) {
         if (!event.getEntity().level().isClientSide) {
             Player player = event.getEntity();
-            
+
             curieCooldown.merge(player, 1, Integer::sum);
-            
+
             if (aliceBuffTimer.containsKey(player)) {
                 int timer = aliceBuffTimer.get(player) - 1;
                 if (timer <= 0) {
@@ -1057,12 +1101,11 @@ public class AwarenessEffectHandler {
                     aliceBuffTimer.put(player, timer);
                 }
             }
-            
+
             Set<AwarenessSet> equippedSets = getAllEquippedSets(player);
             for (AwarenessSet set : equippedSets) {
                 int count = set.countEquipped(player);
-                
-                // 汉娜：暴伤 +25%（2）/暴击率 +10%（4）
+
                 if (set.getId().getPath().equals("hanna")) {
                     if (count >= 2) {
                         AttributeModifier critMultModifier = new AttributeModifier(
@@ -1084,8 +1127,7 @@ public class AwarenessEffectHandler {
                         hannaNextCritHyperSpace.putIfAbsent(player, true);
                     }
                 }
-                
-                // 达芬奇：按召唤物数量加攻防，3 个以上给召唤物加攻
+
                 if (set.getId().getPath().equals("da_vinci")) {
                     net.minecraft.world.phys.AABB area = new net.minecraft.world.phys.AABB(
                             player.getX() - 5.5, player.getY() - 5.5, player.getZ() - 5.5,
@@ -1096,7 +1138,7 @@ public class AwarenessEffectHandler {
                             minionCount++;
                         }
                     }
-                    
+
                     AttributeModifier attackModifier = new AttributeModifier(
                             ResourceLocation.fromNamespaceAndPath("icy_punishing", "da_vinci_attack"),
                             0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
@@ -1106,10 +1148,10 @@ public class AwarenessEffectHandler {
                     AttributeModifier allAttackModifier = new AttributeModifier(
                             ResourceLocation.fromNamespaceAndPath("icy_punishing", "da_vinci_all_attack"),
                             0.2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-                    
+
                     var attackAttr = player.getAttribute(Attributes.ATTACK_DAMAGE);
                     var defenseAttr = player.getAttribute(Attributes.ARMOR);
-                    
+
                     if (count >= 2 && minionCount > 0) {
                         if (attackAttr != null && !attackAttr.hasModifier(attackModifier.id())) {
                             attackAttr.addTransientModifier(attackModifier);
@@ -1125,7 +1167,7 @@ public class AwarenessEffectHandler {
                             defenseAttr.removeModifier(defenseModifier.id());
                         }
                     }
-                    
+
                     if (count >= 4 && minionCount >= 3) {
                         for (LivingEntity entity : player.level().getEntitiesOfClass(LivingEntity.class, area)) {
                             if (entity.isAlliedTo(player)) {
@@ -1137,10 +1179,7 @@ public class AwarenessEffectHandler {
                         }
                     }
                 }
-                
-                
-                
-                // 弗雷特II：buff 属性（2）/小精灵光环（4）
+
                 if (set.getId().getPath().equals("feriet_ii")) {
                     if (count >= 2 && ferietBuffTimer.containsKey(player)) {
                         AttributeModifier damageModifier = new AttributeModifier(
@@ -1149,10 +1188,10 @@ public class AwarenessEffectHandler {
                         AttributeModifier defenseModifier = new AttributeModifier(
                                 ResourceLocation.fromNamespaceAndPath("icy_punishing", "feriet_ii_defense"),
                                 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-                        
+
                         var attackAttr = player.getAttribute(Attributes.ATTACK_DAMAGE);
                         var defenseAttr = player.getAttribute(Attributes.ARMOR);
-                        
+
                         if (attackAttr != null && !attackAttr.hasModifier(damageModifier.id())) {
                             attackAttr.addTransientModifier(damageModifier);
                         }
@@ -1160,18 +1199,18 @@ public class AwarenessEffectHandler {
                             defenseAttr.addTransientModifier(defenseModifier);
                         }
                     }
-                    
+
                     if (count >= 4 && ferietAuraTimer.containsKey(player)) {
                         boolean nearAllay = false;
                         for (net.minecraft.world.entity.animal.allay.Allay allay : player.level().getEntitiesOfClass(
-                                net.minecraft.world.entity.animal.allay.Allay.class, 
+                                net.minecraft.world.entity.animal.allay.Allay.class,
                                 player.getBoundingBox().inflate(5.0))) {
                             if (allay.distanceTo(player) <= 5.0) {
                                 nearAllay = true;
                                 break;
                             }
                         }
-                        
+
                         AttributeModifier auraDamageModifier = new AttributeModifier(
                                 ResourceLocation.fromNamespaceAndPath("icy_punishing", "feriet_ii_aura_damage"),
                                 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
@@ -1185,8 +1224,7 @@ public class AwarenessEffectHandler {
                         }
                     }
                 }
-                
-                // 吉尼：元素抗性（2）/小精灵光环（4）
+
                 if (set.getId().getPath().equals("guiney")) {
                     if (count >= 2 && guineyElementalTimer.containsKey(player)) {
                         AttributeModifier fireResist = new AttributeModifier(ResourceLocation.fromNamespaceAndPath("icy_punishing", "guiney_fire_resistance"), 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
@@ -1194,31 +1232,31 @@ public class AwarenessEffectHandler {
                         AttributeModifier iceResist = new AttributeModifier(ResourceLocation.fromNamespaceAndPath("icy_punishing", "guiney_ice_resistance"), 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
                         AttributeModifier shadowResist = new AttributeModifier(ResourceLocation.fromNamespaceAndPath("icy_punishing", "guiney_shadow_resistance"), 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
                         AttributeModifier elementalResist = new AttributeModifier(ResourceLocation.fromNamespaceAndPath("icy_punishing", "guiney_elemental_resistance"), 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-                        
+
                         var fireAttr = player.getAttribute(com.icylib.init.ModAttributes.FIRE_RESISTANCE);
                         var lightAttr = player.getAttribute(com.icylib.init.ModAttributes.LIGHT_RESISTANCE);
                         var iceAttr = player.getAttribute(com.icylib.init.ModAttributes.ICE_RESISTANCE);
                         var shadowAttr = player.getAttribute(com.icylib.init.ModAttributes.SHADOW_RESISTANCE);
                         var elementalAttr = player.getAttribute(com.icylib.init.ModAttributes.ELEMENTAL_RESISTANCE);
-                        
+
                         if (fireAttr != null && !fireAttr.hasModifier(fireResist.id())) fireAttr.addTransientModifier(fireResist);
                         if (lightAttr != null && !lightAttr.hasModifier(lightResist.id())) lightAttr.addTransientModifier(lightResist);
                         if (iceAttr != null && !iceAttr.hasModifier(iceResist.id())) iceAttr.addTransientModifier(iceResist);
                         if (shadowAttr != null && !shadowAttr.hasModifier(shadowResist.id())) shadowAttr.addTransientModifier(shadowResist);
                         if (elementalAttr != null && !elementalAttr.hasModifier(elementalResist.id())) elementalAttr.addTransientModifier(elementalResist);
                     }
-                    
+
                     if (count >= 4 && guineyAuraTimer.containsKey(player)) {
                         boolean nearAllay = false;
                         for (net.minecraft.world.entity.animal.allay.Allay allay : player.level().getEntitiesOfClass(
-                                net.minecraft.world.entity.animal.allay.Allay.class, 
+                                net.minecraft.world.entity.animal.allay.Allay.class,
                                 player.getBoundingBox().inflate(5.0))) {
                             if (allay.distanceTo(player) <= 5.0) {
                                 nearAllay = true;
                                 break;
                             }
                         }
-                        
+
                         AttributeModifier auraDamageModifier = new AttributeModifier(
                                 ResourceLocation.fromNamespaceAndPath("icy_punishing", "guiney_aura_damage"),
                                 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
@@ -1233,7 +1271,7 @@ public class AwarenessEffectHandler {
                     }
                 }
             }
-            
+
             if (edisonCritTimer.containsKey(player)) {
                 int timer = edisonCritTimer.get(player) - 1;
                 if (timer <= 0) {
@@ -1242,7 +1280,7 @@ public class AwarenessEffectHandler {
                     edisonCritTimer.put(player, timer);
                 }
             }
-            
+
             if (archimedesTimer.containsKey(player)) {
                 int timer = archimedesTimer.get(player) + 1;
                 if (timer >= 10 * 20) {
@@ -1253,7 +1291,7 @@ public class AwarenessEffectHandler {
             } else {
                 archimedesTimer.put(player, 0);
             }
-            
+
             if (cunninghamCooldown.containsKey(player)) {
                 int cd = cunninghamCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1262,7 +1300,7 @@ public class AwarenessEffectHandler {
                     cunninghamCooldown.put(player, cd);
                 }
             }
-            
+
             if (aifuStackTimer.containsKey(player)) {
                 int timer = aifuStackTimer.get(player) - 1;
                 if (timer <= 0) {
@@ -1272,7 +1310,7 @@ public class AwarenessEffectHandler {
                     aifuStackTimer.put(player, timer);
                 }
             }
-            
+
             if (aifuUltimateCooldown.containsKey(player)) {
                 int cd = aifuUltimateCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1281,7 +1319,7 @@ public class AwarenessEffectHandler {
                     aifuUltimateCooldown.put(player, cd);
                 }
             }
-            
+
             if (voltaireCooldown.containsKey(player)) {
                 int cd = voltaireCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1290,7 +1328,7 @@ public class AwarenessEffectHandler {
                     voltaireCooldown.put(player, cd);
                 }
             }
-            
+
             if (gorodaCooldown.containsKey(player)) {
                 int cd = gorodaCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1299,7 +1337,7 @@ public class AwarenessEffectHandler {
                     gorodaCooldown.put(player, cd);
                 }
             }
-            
+
             if (richelieuHealCooldown.containsKey(player)) {
                 int cd = richelieuHealCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1308,7 +1346,7 @@ public class AwarenessEffectHandler {
                     richelieuHealCooldown.put(player, cd);
                 }
             }
-            
+
             if (richelieuDamageBuffTimer.containsKey(player)) {
                 int timer = richelieuDamageBuffTimer.get(player) - 1;
                 if (timer <= 0) {
@@ -1317,7 +1355,7 @@ public class AwarenessEffectHandler {
                     richelieuDamageBuffTimer.put(player, timer);
                 }
             }
-            
+
             if (richelieuCritCooldown.containsKey(player)) {
                 int cd = richelieuCritCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1326,7 +1364,7 @@ public class AwarenessEffectHandler {
                     richelieuCritCooldown.put(player, cd);
                 }
             }
-            
+
             if (samandaHealCooldown.containsKey(player)) {
                 int cd = samandaHealCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1335,7 +1373,7 @@ public class AwarenessEffectHandler {
                     samandaHealCooldown.put(player, cd);
                 }
             }
-            
+
             if (samandaAuraCooldown.containsKey(player)) {
                 int cd = samandaAuraCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1344,7 +1382,7 @@ public class AwarenessEffectHandler {
                     samandaAuraCooldown.put(player, cd);
                 }
             }
-            
+
             if (samandaAuraTimer.containsKey(player)) {
                 int timer = samandaAuraTimer.get(player) - 1;
                 if (timer <= 0) {
@@ -1352,13 +1390,13 @@ public class AwarenessEffectHandler {
                     samandaAuraArea.remove(player);
                 } else {
                     samandaAuraTimer.put(player, timer);
-                    
+
                     if (timer % 5 == 0) {
                         net.minecraft.world.phys.AABB auraArea = new net.minecraft.world.phys.AABB(
                                 player.getX() - 5, player.getY() - 5, player.getZ() - 5,
                                 player.getX() + 5, player.getY() + 5, player.getZ() + 5);
                         samandaAuraArea.put(player, auraArea);
-                        
+
                         for (int i = 0; i < 12; i++) {
                             double angle = (Math.PI * 2 / 12) * i;
                             double x = player.getX() + Math.cos(angle) * 5;
@@ -1368,7 +1406,7 @@ public class AwarenessEffectHandler {
                                     net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,
                                     x, y, z, 0, 0, 0);
                         }
-                        
+
                         for (LivingEntity entity : player.level().getEntitiesOfClass(LivingEntity.class, auraArea)) {
                             if (entity instanceof Player || entity.isAlliedTo(player)) {
                                 if (!entity.hasEffect(com.icypunishing.registry.ModEffects.HYPER_CALCULATION_SPACE)) {
@@ -1380,11 +1418,20 @@ public class AwarenessEffectHandler {
                     }
                 }
             }
-            
+
             if (player.hasEffect(com.icypunishing.registry.ModEffects.HYPER_CALCULATION_SPACE)) {
                 boolean hadHyperSpace = mozartHadHyperSpace.getOrDefault(player, false);
-                
-                // 莫扎特 4件套：进入超算瞬间对周围造成 2 倍攻击魔法伤害
+
+                if (!hadHyperSpace && friedrichHyperCooldown.getOrDefault(player, 0) <= 0) {
+                    Set<AwarenessSet> friedrichSets = getAllEquippedSets(player);
+                    for (AwarenessSet set : friedrichSets) {
+                        if (set.getId().getPath().equals("friedrich") && set.countEquipped(player) >= 4) {
+                            triggerFriedrichHyper(player);
+                            break;
+                        }
+                    }
+                }
+
                 if (!hadHyperSpace) {
                     Set<AwarenessSet> sets = getAllEquippedSets(player);
                     for (AwarenessSet set : sets) {
@@ -1404,12 +1451,12 @@ public class AwarenessEffectHandler {
                         }
                     }
                 }
-                
+
                 mozartHadHyperSpace.put(player, true);
-                
+
                 Set<AwarenessSet> boudicaSets = getAllEquippedSets(player);
                 for (AwarenessSet set : boudicaSets) {
-                    // 布狄卡 4件套：超算空间内攻速加成
+
                     if (set.getId().getPath().equals("boudica")) {
                         int count = set.countEquipped(player);
                         if (count >= 4) {
@@ -1419,10 +1466,10 @@ public class AwarenessEffectHandler {
                             AttributeModifier speedModifier = new AttributeModifier(
                                     ResourceLocation.fromNamespaceAndPath("icy_punishing", "boudica_hyper_speed"),
                                     0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-                            
+
                             var attackAttr = player.getAttribute(Attributes.ATTACK_DAMAGE);
                             var speedAttr = player.getAttribute(Attributes.MOVEMENT_SPEED);
-                            
+
                             if (attackAttr != null && !attackAttr.hasModifier(attackModifier.id())) {
                                 attackAttr.addTransientModifier(attackModifier);
                             }
@@ -1435,7 +1482,7 @@ public class AwarenessEffectHandler {
             } else {
                 mozartHadHyperSpace.put(player, false);
             }
-            
+
             if (boudicaStackTimer.containsKey(player)) {
                 int timer = boudicaStackTimer.get(player) - 1;
                 if (timer <= 0) {
@@ -1444,7 +1491,7 @@ public class AwarenessEffectHandler {
                     boudicaStackTimer.put(player, timer);
                 }
             }
-            
+
             if (einsteinnaMinionCooldown.containsKey(player)) {
                 int cd = einsteinnaMinionCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1453,7 +1500,7 @@ public class AwarenessEffectHandler {
                     einsteinnaMinionCooldown.put(player, cd);
                 }
             }
-            
+
             if (einsteinnaAuraCooldown.containsKey(player)) {
                 int cd = einsteinnaAuraCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1462,7 +1509,7 @@ public class AwarenessEffectHandler {
                     einsteinnaAuraCooldown.put(player, cd);
                 }
             }
-            
+
             if (einsteinnaAuraTimer.containsKey(player)) {
                 int timer = einsteinnaAuraTimer.get(player) - 1;
                 if (timer <= 0) {
@@ -1471,7 +1518,7 @@ public class AwarenessEffectHandler {
                     var lightResist = player.getAttribute(ModAttributes.LIGHT_RESISTANCE);
                     var iceResist = player.getAttribute(ModAttributes.ICE_RESISTANCE);
                     var shadowResist = player.getAttribute(ModAttributes.SHADOW_RESISTANCE);
-                    
+
                     if (fireResist != null) {
                         fireResist.setBaseValue(Math.max(0.1, fireResist.getBaseValue() - 0.2));
                     }
@@ -1488,7 +1535,7 @@ public class AwarenessEffectHandler {
                     einsteinnaAuraTimer.put(player, timer);
                 }
             }
-            
+
             if (kantlinaRageCooldown.containsKey(player)) {
                 int cd = kantlinaRageCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1497,7 +1544,7 @@ public class AwarenessEffectHandler {
                     kantlinaRageCooldown.put(player, cd);
                 }
             }
-            
+
             if (shakespeareScorchingCooldown.containsKey(player)) {
                 int cd = shakespeareScorchingCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1506,7 +1553,7 @@ public class AwarenessEffectHandler {
                     shakespeareScorchingCooldown.put(player, cd);
                 }
             }
-            
+
             if (heisenbergElectrocutionCooldown.containsKey(player)) {
                 int cd = heisenbergElectrocutionCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1515,7 +1562,7 @@ public class AwarenessEffectHandler {
                     heisenbergElectrocutionCooldown.put(player, cd);
                 }
             }
-            
+
             shakespeareExplosionCooldown.forEach((p, cd) -> {
                 int newCd = cd - 1;
                 if (newCd <= 0) {
@@ -1524,7 +1571,7 @@ public class AwarenessEffectHandler {
                     shakespeareExplosionCooldown.put(p, newCd);
                 }
             });
-            
+
             heisenbergStormCooldown.forEach((p, cd) -> {
                 int newCd = cd - 1;
                 if (newCd <= 0) {
@@ -1533,7 +1580,7 @@ public class AwarenessEffectHandler {
                     heisenbergStormCooldown.put(p, newCd);
                 }
             });
-            
+
             if (darwinStackTimer.containsKey(player)) {
                 int timer = darwinStackTimer.get(player) - 1;
                 if (timer <= 0) {
@@ -1543,7 +1590,7 @@ public class AwarenessEffectHandler {
                     darwinStackTimer.put(player, timer);
                 }
             }
-            
+
             if (hannaUltimateCooldown.containsKey(player)) {
                 int cd = hannaUltimateCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1553,7 +1600,7 @@ public class AwarenessEffectHandler {
                     hannaUltimateCooldown.put(player, cd);
                 }
             }
-            
+
             if (catherineResistCooldown.containsKey(player)) {
                 int cd = catherineResistCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1562,7 +1609,7 @@ public class AwarenessEffectHandler {
                     catherineResistCooldown.put(player, cd);
                 }
             }
-            
+
             if (catherineShieldCooldown.containsKey(player)) {
                 int cd = catherineShieldCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1571,7 +1618,7 @@ public class AwarenessEffectHandler {
                     catherineShieldCooldown.put(player, cd);
                 }
             }
-            
+
             if (catherineShieldTimer.containsKey(player)) {
                 int timer = catherineShieldTimer.get(player) - 1;
                 if (timer <= 0) {
@@ -1582,7 +1629,7 @@ public class AwarenessEffectHandler {
                     catherineShieldTimer.put(player, timer);
                 }
             }
-            
+
             Set<UUID> keysToRemove = new HashSet<>();
             catherinePhysicalResistTimer.forEach((entityUUID, timer) -> {
                 int newTimer = timer - 1;
@@ -1609,7 +1656,7 @@ public class AwarenessEffectHandler {
                 }
             });
             keysToRemove.forEach(catherinePhysicalResistTimer::remove);
-            
+
             if (ferietHealCooldown.containsKey(player)) {
                 int cd = ferietHealCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1618,7 +1665,7 @@ public class AwarenessEffectHandler {
                     ferietHealCooldown.put(player, cd);
                 }
             }
-            
+
             if (ferietAuraCooldown.containsKey(player)) {
                 int cd = ferietAuraCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1627,27 +1674,27 @@ public class AwarenessEffectHandler {
                     ferietAuraCooldown.put(player, cd);
                 }
             }
-            
+
             if (ferietAuraTimer.containsKey(player)) {
                 int timer = ferietAuraTimer.get(player) - 1;
                 boolean nearAllay = false;
-                
+
                 for (net.minecraft.world.entity.animal.allay.Allay allay : player.level().getEntitiesOfClass(
-                        net.minecraft.world.entity.animal.allay.Allay.class, 
+                        net.minecraft.world.entity.animal.allay.Allay.class,
                         player.getBoundingBox().inflate(5.0))) {
                     if (allay.distanceTo(player) <= 5.0) {
                         nearAllay = true;
                         break;
                     }
                 }
-                
+
                 if (nearAllay) {
                     if (timer % 20 == 0) {
                         float healAmount = player.getMaxHealth() * 0.02f;
                         player.heal(healAmount);
                     }
                 }
-                
+
                 if (timer <= 0) {
                     ferietAuraTimer.remove(player);
                     AttributeModifier auraDamageModifier = new AttributeModifier(
@@ -1661,7 +1708,7 @@ public class AwarenessEffectHandler {
                     ferietAuraTimer.put(player, timer);
                 }
             }
-            
+
             if (guineyHealCooldown.containsKey(player)) {
                 int cd = guineyHealCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1670,7 +1717,7 @@ public class AwarenessEffectHandler {
                     guineyHealCooldown.put(player, cd);
                 }
             }
-            
+
             if (guineyElementalTimer.containsKey(player)) {
                 int timer = guineyElementalTimer.get(player) - 1;
                 if (timer <= 0) {
@@ -1679,7 +1726,7 @@ public class AwarenessEffectHandler {
                     guineyElementalTimer.put(player, timer);
                 }
             }
-            
+
             if (ferietBuffTimer.containsKey(player)) {
                 int timer = ferietBuffTimer.get(player) - 1;
                 if (timer <= 0) {
@@ -1688,7 +1735,7 @@ public class AwarenessEffectHandler {
                     ferietBuffTimer.put(player, timer);
                 }
             }
-            
+
             if (guineyAuraCooldown.containsKey(player)) {
                 int cd = guineyAuraCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1697,27 +1744,27 @@ public class AwarenessEffectHandler {
                     guineyAuraCooldown.put(player, cd);
                 }
             }
-            
+
             if (guineyAuraTimer.containsKey(player)) {
                 int timer = guineyAuraTimer.get(player) - 1;
                 boolean nearAllay = false;
-                
+
                 for (net.minecraft.world.entity.animal.allay.Allay allay : player.level().getEntitiesOfClass(
-                        net.minecraft.world.entity.animal.allay.Allay.class, 
+                        net.minecraft.world.entity.animal.allay.Allay.class,
                         player.getBoundingBox().inflate(5.0))) {
                     if (allay.distanceTo(player) <= 5.0) {
                         nearAllay = true;
                         break;
                     }
                 }
-                
+
                 if (nearAllay) {
                     if (timer % 20 == 0) {
                         float healAmount = player.getMaxHealth() * 0.02f;
                         player.heal(healAmount);
                     }
                 }
-                
+
                 if (timer <= 0) {
                     guineyAuraTimer.remove(player);
                     AttributeModifier auraDamageModifier = new AttributeModifier(
@@ -1731,7 +1778,7 @@ public class AwarenessEffectHandler {
                     guineyAuraTimer.put(player, timer);
                 }
             }
-            
+
             if (pattonPiercingCooldown.containsKey(player)) {
                 int cd = pattonPiercingCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1740,7 +1787,7 @@ public class AwarenessEffectHandler {
                     pattonPiercingCooldown.put(player, cd);
                 }
             }
-            
+
             pattonExplosionCooldown.forEach((p, cd) -> {
                 int newCd = cd - 1;
                 if (newCd <= 0) {
@@ -1749,7 +1796,7 @@ public class AwarenessEffectHandler {
                     pattonExplosionCooldown.put(p, newCd);
                 }
             });
-            
+
             if (basiloneCorrosionCooldown.containsKey(player)) {
                 int cd = basiloneCorrosionCooldown.get(player) - 1;
                 if (cd <= 0) {
@@ -1758,7 +1805,7 @@ public class AwarenessEffectHandler {
                     basiloneCorrosionCooldown.put(player, cd);
                 }
             }
-            
+
             basiloneExplosionCooldown.forEach((p, cd) -> {
                 int newCd = cd - 1;
                 if (newCd <= 0) {
@@ -1767,6 +1814,36 @@ public class AwarenessEffectHandler {
                     basiloneExplosionCooldown.put(p, newCd);
                 }
             });
+
+            if (friedrichStackTimer.containsKey(player)) {
+                int timer = friedrichStackTimer.get(player) - 1;
+                if (timer <= 0) {
+                    friedrichStackTimer.remove(player);
+                    friedrichStacks.remove(player);
+                    updateFriedrichSpeed(player, 0);
+                } else {
+                    friedrichStackTimer.put(player, timer);
+                }
+            }
+
+            if (friedrichHyperCooldown.containsKey(player)) {
+                int cd = friedrichHyperCooldown.get(player) - 1;
+                if (cd <= 0) {
+                    friedrichHyperCooldown.remove(player);
+                } else {
+                    friedrichHyperCooldown.put(player, cd);
+                }
+            }
+
+            if (friedrichWeakenTimer.containsKey(player)) {
+                int timer = friedrichWeakenTimer.get(player) - 1;
+                if (timer <= 0) {
+                    friedrichWeakenTimer.remove(player);
+                    clearFriedrichWeakened(player);
+                } else {
+                    friedrichWeakenTimer.put(player, timer);
+                }
+            }
         }
     }
 
@@ -1806,20 +1883,17 @@ public class AwarenessEffectHandler {
         return foundSets;
     }
 
-    
-
     private static void handleMinionDamage(LivingDamageEvent.Pre event, Player player) {
         Set<AwarenessSet> equippedSets = getAllEquippedSets(player);
         for (AwarenessSet equippedSet : equippedSets) {
             int count = equippedSet.countEquipped(player);
-            // 尼米兹 6件套：召唤物伤害 +10%
+
             if (equippedSet.getId().getPath().equals("nimitiz") && count >= 6) {
                 float damage = event.getNewDamage();
                 damage *= 1.1f;
                 event.setNewDamage(damage);
             }
-            
-            // 凯瑟琳 2件套：召唤物伤害削减目标物抗
+
             if (equippedSet.getId().getPath().equals("catherine") && count >= 2) {
                 int cooldown = catherineResistCooldown.getOrDefault(player, 0);
                 if (cooldown <= 0) {
@@ -1833,8 +1907,7 @@ public class AwarenessEffectHandler {
                     catherineResistCooldown.put(player, 10 * 20);
                 }
             }
-            
-            // 达芬奇 4件套：召唤物集火
+
             if (equippedSet.getId().getPath().equals("da_vinci") && count >= 4) {
                 LivingEntity target = event.getEntity();
                 net.minecraft.world.phys.AABB area = new net.minecraft.world.phys.AABB(
@@ -1861,7 +1934,7 @@ public class AwarenessEffectHandler {
         }
         return null;
     }
-    
+
     private static void applyTrueDamage(LivingEntity target, Player attacker, float damage) {
         if (target == null || target.isDeadOrDying()) return;
         float currentHealth = target.getHealth();
@@ -1874,18 +1947,18 @@ public class AwarenessEffectHandler {
             target.level().broadcastEntityEvent(target, (byte) 33);
         }
     }
-    
+
     @SubscribeEvent
     public void onLivingDamage_Boudica(LivingDamageEvent.Pre event) {
         if (!event.getEntity().level().isClientSide && event.getContainer().getSource().getEntity() instanceof Player player) {
             Set<AwarenessSet> equippedSets = getAllEquippedSets(player);
             for (AwarenessSet equippedSet : equippedSets) {
                 int count = equippedSet.countEquipped(player);
-                // 布狄卡 6件套：攻击叠层
+
                 if (equippedSet.getId().getPath().equals("boudica") && count >= 6) {
                     int currentStacks = boudicaStacks.getOrDefault(player, 0);
                     int stackTimer = boudicaStackTimer.getOrDefault(player, 0);
-                    
+
                     if (stackTimer <= 0) {
                         currentStacks = Math.min(currentStacks + 1, 5);
                         boudicaStacks.put(player, currentStacks);
@@ -1894,13 +1967,13 @@ public class AwarenessEffectHandler {
                 }
             }
         }
-        
+
         if (!event.getEntity().level().isClientSide && event.getEntity() instanceof Player player) {
             boudicaStacksReset.put(player, true);
-            
+
             Set<AwarenessSet> equippedSets = getAllEquippedSets(player);
             for (AwarenessSet equippedSet : equippedSets) {
-                // 布狄卡：受击清空叠层
+
                 if (equippedSet.getId().getPath().equals("boudica")) {
                     boudicaStacks.remove(player);
                     boudicaStackTimer.remove(player);

@@ -11,9 +11,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/**
- * 手持太刀时检测左键长按：按下与松开各发一次，由服务端按持续时间结算蓄力技能。
- */
 @EventBusSubscriber(modid = IcyPunishing.MODID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
 public class KatanaHoldHandler {
 

@@ -1,0 +1,12 @@
+{
+    "vertex": "icypunishing:pgr_post",
+    "fragment": "icypunishing:pgr_bloom_up",
+    "attributes": [ "Position", "UV0" ],
+    "samplers": [
+        { "name": "Sampler0" }
+    ],
+    "uniforms": [
+        { "name": "OutSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "Weight", "type": "float", "count": 1, "values": [ 1.0 ] }
+    ]
+}

@@ -9,8 +9,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import java.util.UUID;
 
-/** S2C：通知客户端某玩家开始播放太刀大招模型动画，持续 durationTicks。 */
-public record ClientboundUltStartPayload(UUID playerId, int durationTicks) implements CustomPacketPayload {
+public record ClientboundUltStartPayload(UUID playerId, String timeline) implements CustomPacketPayload {
 
     public static final CustomPacketPayload.Type<ClientboundUltStartPayload> TYPE =
             new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(IcyPunishing.MODID, "ult_start"));
@@ -19,12 +18,12 @@ public record ClientboundUltStartPayload(UUID playerId, int durationTicks) imple
             StreamCodec.ofMember(ClientboundUltStartPayload::write, ClientboundUltStartPayload::read);
 
     private static ClientboundUltStartPayload read(FriendlyByteBuf buf) {
-        return new ClientboundUltStartPayload(buf.readUUID(), buf.readVarInt());
+        return new ClientboundUltStartPayload(buf.readUUID(), buf.readUtf(24));
     }
 
     private void write(FriendlyByteBuf buf) {
         buf.writeUUID(playerId);
-        buf.writeVarInt(durationTicks);
+        buf.writeUtf(timeline, 24);
     }
 
     @Override
@@ -34,6 +33,6 @@ public record ClientboundUltStartPayload(UUID playerId, int durationTicks) imple
 
     public static void handle(ClientboundUltStartPayload payload, IPayloadContext context) {
         context.enqueueWork(() ->
-                com.icypunishing.client.ult.UltPlayerAnimation.start(payload.playerId(), payload.durationTicks()));
+                com.icypunishing.client.ult.UltPlayerAnimation.start(payload.playerId(), payload.timeline()));
     }
 }

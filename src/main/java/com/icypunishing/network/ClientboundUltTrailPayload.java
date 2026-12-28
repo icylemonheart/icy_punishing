@@ -7,7 +7,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** S2C：大招刀光控制，action=0 残留刀光转红，action=1 清除全部刀光。 */
 public record ClientboundUltTrailPayload(byte action) implements CustomPacketPayload {
 
     public static final byte ACTION_RECOLOR = 0;

@@ -7,7 +7,6 @@ import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-/** 材料物品：构造时传入的 tooltip 行会追加到物品提示。 */
 public class MaterialItem extends Item {
     private final List<Component> tooltipLines;
 

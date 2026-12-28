@@ -1,6 +1,5 @@
 {
   "item.icy_punishing.humanity_stands_here": "Humanity Stands Here",
-
   "item.icy_punishing.tachi": "Standard Tachi",
   "item.icy_punishing.hugotou": "Hugotou",
   "item.icy_punishing.mumei": "Mumei",
@@ -41,7 +40,6 @@
   "item.icy_punishing.xunyezhihu": "Bow (Somber Arc)",
   "item.icy_punishing.xiaye": "Bow (Eternal Nightfall: Dreamless Ode)",
   "item.icy_punishing.rexiahongxian": "Bow (Summer Rain-Bow)",
-
   "item.icy_punishing.nut": "Nut",
   "item.icy_punishing.nut_pack_small": "Small Nut Pack",
   "item.icy_punishing.nut_pack_medium": "Medium Nut Pack",
@@ -66,7 +64,6 @@
   "item.icy_punishing.exp_container_medium": "EXP Container (Medium)",
   "item.icy_punishing.exp_container_large": "EXP Container (Large)",
   "item.icy_punishing.exp_container_xlarge": "EXP Container (X-Large)",
-
   "item.icy_punishing.mernie_awareness_1": "Mernie Awareness #1",
   "item.icy_punishing.mernie_awareness_2": "Mernie Awareness #2",
   "item.icy_punishing.mernie_awareness_3": "Mernie Awareness #3",
@@ -247,32 +244,25 @@
   "item.icy_punishing.basilone_awareness_4": "Basilone Awareness #4",
   "item.icy_punishing.basilone_awareness_5": "Basilone Awareness #5",
   "item.icy_punishing.basilone_awareness_6": "Basilone Awareness #6",
-
   "tooltip.icy_punishing.weapon.tachi.data": "Blade length 1.0 m, forged from general-purpose high-speed steel.\nA mass-produced blade assigned to constructs; a common model that is also the easiest to use.",
   "tooltip.icy_punishing.weapon.tachi.story": "The standard-issue tachi for constructs, used by those who specialize in tachi attacks.",
-
   "tooltip.icy_punishing.weapon.hugotou.data": "Blade length 0.8 m, forged from general-purpose high-speed steel. Sturdier than the standard tachi,\nand its slightly shorter design makes it easier to carry as a self-defense weapon.\nA short blade slightly longer than an arm, generally used for self-defense.",
   "tooltip.icy_punishing.weapon.hugotou.story": "A factory-line weapon, adequate as a self-defense arm. - Weapon Designer Z",
-
   "tooltip.icy_punishing.weapon.mumei.skill_name": "Unsheathe: Mumei",
   "tooltip.icy_punishing.weapon.mumei.skill_desc": "Crit DMG bonus +0.15.",
   "tooltip.icy_punishing.weapon.mumei.data": "Blade length 0.9 m, forged from experimental high-speed steel with solid overall quality.\nA blade with no craftsman's name engraved, yet no less cold and sharp as a weapon.",
   "tooltip.icy_punishing.weapon.mumei.story": "Like its name, Mumei - unremarkable. - Weapon Designer Z",
-
   "tooltip.icy_punishing.weapon.kyuuji.skill_name": "Phantom Sword Line",
   "tooltip.icy_punishing.weapon.kyuuji.skill_desc": "Attacks have a 20% chance to call down lightning, dealing 50% physical DMG. 3-second cooldown.",
   "tooltip.icy_punishing.weapon.kyuuji.data": "Blade length 0.9 m, forged from ultra-hard high-speed steel and fitted with a small firing device.\nSlashes have a chance to trigger the device, producing an attack that resembles lightning.\nA strange tachi modeled after an old-era famous blade.",
   "tooltip.icy_punishing.weapon.kyuuji.story": "Dealing ranged damage with a melee weapon - a wonderful idea. - Weapon Designer Z",
-
   "tooltip.icy_punishing.weapon.honglian.construct": "Lucia: Lotus",
   "tooltip.icy_punishing.weapon.honglian.skill_name": "Raging Blade",
   "tooltip.icy_punishing.weapon.honglian.skill_desc": "Basic attack extra DMG bonus +10%. Each basic attack increases physical DMG by 5% for 2 seconds, stacking up to 5 times. Reapplication refreshes the duration.",
   "tooltip.icy_punishing.weapon.honglian.data": "Blade length 1.0 m, forged from reinforced tungsten high-speed steel with excellent heat resistance;\nno known surface high temperature can affect it in the slightest.\nBeyond its edge, Honglian can also qualitatively change a construct's attack patterns.",
   "tooltip.icy_punishing.weapon.honglian.story": "By my calculations, Honglian's performance will not drop even against a volcanic eruption.\nDo not stop me - I am going to throw it in to prove my algorithm. - Weapon Designer I",
-
   "tooltip.icy_punishing.inverse_fragment_honglian.desc": "A fragment exclusive to Honglian. Hold Honglian in your main hand with this in your offhand and right-click to raise its ascension.",
   "tooltip.icy_punishing.inverse_fragment_honglian.lore": "A residual inverse fragment peeled from Honglian's blade, still bearing traces of the resonance between construct and weapon.",
-
   "tooltip.icy_punishing.inverse_fragment_dawn.desc": "A fragment exclusive to Shadowblade - Inverse Severance. Hold it in your main hand with this in your offhand and right-click to raise its ascension.",
   "tooltip.icy_punishing.inverse_fragment_dawn.lore": "A residual inverse fragment peeled from the blade, still bearing traces of the resonance between Dawn and lightning.",
   "tooltip.icy_punishing.ascension_chip_dawn.desc": "A leap chip exclusive to Shadowblade - Inverse Severance. Hold it in your main hand with this in your offhand and right-click to raise its leap level (max 54).",
@@ -281,40 +271,33 @@
   "tooltip.icy_punishing.inverse_fragment_hongying.lore": "An inverse fragment peeled from Hongying's blade, still echoing the sword-song of the Crimson Abyss.",
   "tooltip.icy_punishing.ascension_chip_hongying.desc": "A leap chip exclusive to Hongying. Hold Hongying in your main hand with this in your offhand and right-click to raise its leap level (max 54).",
   "tooltip.icy_punishing.ascension_chip_hongying.lore": "A chip recording Lucia: Crimson Abyss's combat data; each leap sharpens the edge of her sword aura.",
-
   "tooltip.icy_punishing.weapon.hongying.construct": "Lucia: Crimson Abyss",
   "tooltip.icy_punishing.weapon.hongying.skill_name": "Falling Sakura",
   "tooltip.icy_punishing.weapon.hongying.skill_desc": "Each orb cleared increases physical DMG by 2% for 5 seconds, stacking up to 10 times. Reapplication refreshes the duration.\nEntering Sword Aura state grants 1 extra sword orb; 10-second cooldown.",
   "tooltip.icy_punishing.weapon.hongying.data": "Blade length 1.0 m, forged by violently blending many materials together;\nsurprisingly, the blade's strength did not decrease because of it.\nFor some reason, the more it is used to slash, the redder the blade becomes.",
   "tooltip.icy_punishing.weapon.hongying.story": "Before the falling sakura could touch the ground, they were all split in two by the high-speed blade light.\nThe white-haired girl sheathed the crimson tachi, looking very satisfied with this forging.",
-
   "tooltip.icy_punishing.weapon.tianlang.skill_name": "Energy Manifest",
   "tooltip.icy_punishing.weapon.tianlang.skill_desc": "When placed in the offhand, it floats behind and above the player, automatically attacking hostile mobs within 12 blocks,\nprioritizing the player's most recently attacked target (regardless of faction), once per second.",
   "tooltip.icy_punishing.weapon.tianlang.data": "Blade length 1.1 m, equipped with a kinetic conversion device and a simple autonomous attack module.\nThe conversion device turns the kinetic energy of the weapon's motion into aggressive light blades.\nPress the switch on the hilt to extend or retract the light blades.\nOutside combat, Sirius appears as only a hilt, making it very easy to carry.\nIts strength is comparable to other weapons, but its stunning appearance has made it widely sought after and collected.",
   "tooltip.icy_punishing.weapon.tianlang.story": "It breaks the limits of material and expresses its nature with pure energy.\nThis blade deserves to be recorded in history. - Weapon Designer Z",
-
   "tooltip.icy_punishing.weapon.yingda.construct": "Lucia: Dawn",
   "tooltip.icy_punishing.weapon.yingda.skill_name": "Shadow of Severance",
   "tooltip.icy_punishing.weapon.yingda.skill_desc": "Each time lightning DMG is dealt, lightning DMG bonus +5% for 4 seconds, stacking up to 4 times; reapplication refreshes the duration.\nCasting the Signature grants an extra DMG bonus +10% for 10 seconds; reapplication refreshes the duration.",
   "tooltip.icy_punishing.weapon.yingda.data": "Blade length 1.1 m, forged from a high-entropy alloy with a trace of silver.\nCompared with physical slashing, Inverse Severance is better suited to attacks imbued with elements;\nits excellent conductivity greatly benefits constructs that rely on lightning attacks.\nDesigner ■■■■■ was ■■■■ due to ■■■■ and is now ■■■■■■■■.",
   "tooltip.icy_punishing.weapon.yingda.story": "According to records, Inverse Severance was forged from the leftover material of True Severance.\nEven as leftovers it possesses considerable power, and where True Severance is now, no one knows.",
-
   "tooltip.icy_punishing.weapon.zhuhua.construct": "Lucia: Plume",
   "tooltip.icy_punishing.weapon.zhuhua.skill_name": "Crimson Snow",
   "tooltip.icy_punishing.weapon.zhuhua.skill_desc": "Ice DMG +15%. After a 3-orb clear, all DMG +10% for 5 seconds.",
   "tooltip.icy_punishing.weapon.zhuhua.data": "Blade length 0.9 m, forged with a composite process of extremely high precision.\nAs temperature changes, the blade's color gradually changes as well,\nand in extreme cases faint dark-red ice patterns even appear.",
   "tooltip.icy_punishing.weapon.zhuhua.story": "Where it cuts, no blood flows, for the wound is frozen the instant it is opened.\nThe effects of the low temperature mean even the victim cannot notice when they were cut down.",
-
   "tooltip.icy_punishing.weapon.sarariel.construct": "Vera: Garnet",
   "tooltip.icy_punishing.weapon.sarariel.skill_name": "Heart of Thorns",
   "tooltip.icy_punishing.weapon.sarariel.skill_desc": "Dark DMG +15%. Attacks have a 15% chance to release a shadow shockwave, dealing 75% dark DMG. 0.5-second cooldown.",
   "tooltip.icy_punishing.weapon.sarariel.data": "Blade length 0.9 m; the blade can unfold from a single edge into a double edge, leaving double wounds on enemies.\nIt does not deal much damage after piercing an enemy's body,\nbut when withdrawn it draws out the circulatory fluid within, causing prolonged torment.",
   "tooltip.icy_punishing.weapon.sarariel.story": "\"Miss Vera, let's talk this out. I'll change your request right away - please put the blade down first.\" - Weapon Designer N",
-
   "tooltip.icy_punishing.nut.desc": "A common material containing important compounds.",
   "tooltip.icy_punishing.nut.lore": "A standard nut widely used in Golden Age industry. After the palladium-193 copolymer it contains was found to have extremely high biocompatibility, it became a key material for developing constructs.",
   "tooltip.icy_punishing.nut.obtain": "Obtained by: Crafting Table",
-
   "tooltip.icy_punishing.nut_pack_small.desc": "Contains 10000 Nuts. Place in the central slot of the Upgrade screen to submit.",
   "tooltip.icy_punishing.nut_pack_medium.desc": "Contains 20000 Nuts. Place in the central slot of the Upgrade screen to submit.",
   "tooltip.icy_punishing.nut_pack_large.desc": "Contains 50000 Nuts. Place in the central slot of the Upgrade screen to submit.",
@@ -322,218 +305,174 @@
   "tooltip.icy_punishing.nut_pack_xxlarge.desc": "Contains 200000 Nuts. Place in the central slot of the Upgrade screen to submit.",
   "tooltip.icy_punishing.nut_pack.lore": "Crates of nuts. Now that the compounds they contain are essential to construct production, these crates are worth far more than anyone could have imagined.",
   "tooltip.icy_punishing.nut_pack.obtain": "Obtained by: Chance drop from mobs based on armor value",
-
   "tooltip.icy_punishing.skill_point.desc": "A data program that deepens a member's understanding of skills, used to raise skill levels. Place in the central slot of the Upgrade screen to submit.",
   "tooltip.icy_punishing.skill_point.lore": "A chip loaded with various skill data that assists members in learning and strengthens their skills.",
   "tooltip.icy_punishing.skill_point.obtain": "Obtained by: 1 per 10 experience levels gained",
-
   "tooltip.icy_punishing.weapon_material.desc": "An enhancement kit that improves weapons; the high-entropy alloy content determines the degree of improvement.",
   "tooltip.icy_punishing.weapon_material.lore": "A rod-shaped weapon containing high-entropy alloy, commonly used to reinforce other weapons.",
   "tooltip.icy_punishing.weapon_material.obtain": "Obtained by: Recycling iron swords / diamond swords / netherite swords",
-
   "tooltip.icy_punishing.awareness_material.desc": "An enhancement kit that improves awareness chips; the capacity determines the degree of improvement.",
   "tooltip.icy_punishing.awareness_material.lore": "The Science Council preserved the enhancement data of awareness chips to strengthen other awareness chips.",
   "tooltip.icy_punishing.awareness_material.obtain": "Obtained by: Recycling 2 / 3 / 4-star awareness",
-
   "tooltip.icy_punishing.compute_fragment.desc": "Obtained by recycling awareness. Can be used as material to enhance awareness.",
   "tooltip.icy_punishing.compute_fragment.lore": "After recycling redundant awareness shard data, a large amount of compute fragments can be efficiently organized and used to improve other awareness.",
   "tooltip.icy_punishing.compute_fragment.obtain": "Obtained by: Recycling awareness",
-
   "tooltip.icy_punishing.breakthrough_alloy_low.desc": "Can be fused with other materials to break the equipment level cap. Effective on low-star equipment.",
   "tooltip.icy_punishing.breakthrough_alloy_low.lore": "An enhancement part containing trace high-entropy alloy, used to strengthen construct equipment.",
   "tooltip.icy_punishing.breakthrough_alloy_low.obtain": "Obtained by: Crafting Table",
-
   "tooltip.icy_punishing.breakthrough_alloy_high.desc": "Can be fused with other materials to break the equipment level cap. Effective on high-star equipment.",
   "tooltip.icy_punishing.breakthrough_alloy_high.lore": "An enhancement part containing a large amount of high-entropy alloy, used to strengthen construct equipment.",
   "tooltip.icy_punishing.breakthrough_alloy_high.obtain": "Obtained by: Crafting Table",
-
   "tooltip.icy_punishing.weapon_breakthrough_core_low.desc": "A key material that can break the weapon level cap. Effective on low-star equipment.",
   "tooltip.icy_punishing.weapon_breakthrough_core_low.lore": "A low-level computation core that strengthens weapon data, used to improve weapon strength.",
   "tooltip.icy_punishing.weapon_breakthrough_core_low.obtain": "Obtained by: Crafting Table",
-
   "tooltip.icy_punishing.weapon_breakthrough_core_high.desc": "A key material that can break the weapon level cap. Effective on high-star equipment.",
   "tooltip.icy_punishing.weapon_breakthrough_core_high.lore": "An advanced computation core that strengthens weapon data, used to improve weapon strength.",
   "tooltip.icy_punishing.weapon_breakthrough_core_high.obtain": "Obtained by: Crafting Table",
-
   "tooltip.icy_punishing.awareness_circuit_low.desc": "A key material that can break the awareness level cap. Effective on low-star equipment.",
   "tooltip.icy_punishing.awareness_circuit_low.lore": "A primary part that expands the computation circuits of awareness chips, used to improve awareness strength.",
   "tooltip.icy_punishing.awareness_circuit_low.obtain": "Obtained by: Crafting Table",
-
   "tooltip.icy_punishing.awareness_circuit_high.desc": "A key material that can break the awareness level cap. Effective on high-star equipment.",
   "tooltip.icy_punishing.awareness_circuit_high.lore": "An advanced part that expands the computation circuits of awareness chips, used to improve awareness strength.",
   "tooltip.icy_punishing.awareness_circuit_high.obtain": "Obtained by: Crafting Table",
-
   "tooltip.icy_punishing.exp_container_small.desc": "An item that raises member level. Contains a small amount of experience.",
   "tooltip.icy_punishing.exp_container_medium.desc": "An item that raises member level. Contains a moderate amount of experience.",
   "tooltip.icy_punishing.exp_container_large.desc": "An item that raises member level. Contains a large amount of experience.",
   "tooltip.icy_punishing.exp_container_xlarge.desc": "An item that raises member level. Contains an enormous amount of experience.",
   "tooltip.icy_punishing.exp_container.lore": "The Science Council converted constructs' combat data into mature combat experience and preserved it for other members to study.",
   "tooltip.icy_punishing.exp_container.obtain": "Obtained by: Chance drop from mobs based on experience dropped",
-
   "set.mernie": "Mernie Set",
   "set.effect.mernie_2pc.desc": "2-piece: ATK +10",
   "set.effect.mernie_4pc.desc": "4-piece: HP +50",
   "set.story.mernie": "\n[Mernie's Story]\nAs a human, Mernie was one of Universal Heavy Industries' architects, and many Golden Age buildings came from her hands.\nNow Mernie aids the Art Association's archaeology team, working to find and preserve the ruins on the surface.",
-
   "set.pavty": "Pavty Set",
   "set.effect.pavty_2pc.desc": "2-piece: DMG +3% when attacking monsters within 2 blocks",
   "set.effect.pavty_4pc.desc": "4-piece: DMG taken -3% when attacked by monsters within 2 blocks",
   "set.story.pavty": "\n[Pavty's Story]\nAs a human, Pavty was a famous master of defense; any line she held would be miraculously defended no matter how unfavorable the conditions.\nNow Pavty still protects constructs as best she can and launches fierce counterattacks against enemies who enter her attack range.",
-
   "set.pamelie": "Pamelie Set",
   "set.effect.pamelie_2pc.desc": "2-piece: DMG +3% when attacking monsters beyond 3 blocks",
   "set.effect.pamelie_4pc.desc": "4-piece: DMG taken -3% when attacked by monsters beyond 3 blocks",
   "set.story.pamelie": "\n[Pamelie's Story]\nAs a human, Pamelie was an outstanding scout who could always read the battlefield precisely and never missed any information in her surroundings.\nLong-range combat is Pamelie's specialty, and she provides considerable help to constructs fighting at a distance.",
-
   "set.curie_cohet": "Curie-Cohet Set",
   "set.effect.curie_cohet_2pc.desc": "2-piece: 20% chance to call in artillery when attacking a target, dealing 40% physical DMG (15-second cooldown)",
   "set.story.curie_cohet": "\n[Curie-Cohet's Story]\nOnly donuts and donuts and donuts must not be let down - Curie.",
-
   "set.cunningham": "Cunningham Set",
   "set.effect.cunningham_2pc.desc": "2-piece: Physical and elemental DMG +5% when attacking enemies with super armor",
   "set.effect.cunningham_4pc.desc": "4-piece: Taking consecutive hits within 5 seconds grants a damage-reduction shield; the next instance of DMG taken is reduced by 30% (5-second cooldown)",
   "set.story.cunningham": "\n[Cunningham's Story]\nAs a human, Cunningham had excellent navigation skills and rich naval combat experience, providing much help to constructs in maritime operations.\nNow Cunningham is overwhelmed dealing with matters in Murmansk.",
-
   "set.alice": "Alice Set",
   "set.effect.alice_2pc.desc": "2-piece: Healing +15%",
   "set.effect.alice_4pc.desc": "4-piece: Healing a target grants it +4% physical and elemental DMG for 4 seconds",
   "set.story.alice": "\n[Alice's Story]\nAs a human, Alice was a famous magician of the Golden Age whose card tricks and rabbit wand became signature features of her performances. A sweep of her rabbit wand leaves body and mind healed.\nNow Alice keeps researching new magic acts and new ways to prank the Commandant.",
-
   "set.edison": "Edison Set",
   "set.effect.edison_2pc.desc": "2-piece: Crit DMG +5%",
   "set.effect.edison_4pc.desc": "4-piece: After a crit, own DMG +5% for 5 seconds",
   "set.story.edison": "\n[Edison's Story]\nAs a human, Edison was a famous Golden Age scientist whose inventions greatly helped the era's development. Her appearance always brings new hope.\nBesides developing high technology, Edison loves restoring relics of the old era; recently she has become obsessed with a device called a phonograph.",
-
   "set.archimedes": "Archimedes Set",
   "set.effect.archimedes_2pc.desc": "2-piece: Basic attack DMG +5%",
   "set.effect.archimedes_4pc.desc": "4-piece: Every 10 seconds, the next basic attack deals +10% DMG",
   "set.story.archimedes": "\n[Archimedes's Story]\nArchimedes opposes machines; rather than mechanical invention she prefers exploring mathematical models. Her calculations are incredibly precise on the battlefield and have helped constructs through many crises.\nNow that she has become what she hates, she looks listless and unwilling to work.",
-
   "set.nimitiz": "Nimitz Set",
   "set.effect.nimitiz_2pc.desc": "2-piece: Basic attack DMG +5%",
   "set.effect.nimitiz_4pc.desc": "4-piece: Crit DMG +5%",
   "set.effect.nimitiz_6pc.desc": "6-piece: Minion DMG +10% (permanent)",
   "set.story.nimitiz": "\n[Nimitz's Story]\nAs a human, Nimitz had excellent navigation skills and deep expertise in deep-sea operations, providing much help to constructs working underwater.\nNow Nimitz handles matters at Murmansk Port together with Cunningham.",
-
   "set.aifu": "Aifu Set",
   "set.effect.aifu_2pc.desc": "2-piece: Each crit increases all DMG by 2% for 3 seconds, stacking up to 5 times",
   "set.effect.aifu_4pc.desc": "4-piece: Every 60 seconds, the next crit grants the Supercomputing Space buff for 3 seconds",
   "set.story.aifu": "\n[Aifu's Story]\nAs a human, Aifu was a sniper under Aidef. She remains alert at all times and holds her weapon in a sniping stance; when meeting someone for the first time she raises her gun and shoots instead of greeting them. Aifu's precise marksmanship provided enormous help to constructs on the battlefield.\nEven with acquaintances, Aifu habitually wants to raise her gun and shoot, so she must struggle to control her grip. After much effort she realizes she has no body left and cannot shoot anyone at all.",
-
   "set.aike": "Aike Set",
   "set.effect.aike_2pc.desc": "2-piece: Extra DMG bonus +2%, all elemental DMG +4%",
   "set.effect.aike_4pc.desc": "4-piece: Elemental DMG has a 15% chance to deal extra DMG of the matching element (8-second cooldown)",
   "set.story.aike": "\n[Aike's Story]\nAs a human, Aike belonged to an underground organization from the mid-Immunity Era. Its members all bore obvious mechanical features; unlike constructs, they hated full-body modification and reinforced only certain parts. Aike was one of the organization's elite, though he seemed to harbor plans of his own. In combat, Aike's technique is always worthy of praise.\nNow Aike has lost his body, yet he appears quite calm about it. Notably, Aike and Speaker Hassan seem to have known each other long ago.",
-
   "set.voltaire": "Voltaire Set",
   "set.effect.voltaire_2pc.desc": "2-piece: Attacks reduce the target's defense by 10% for 5 seconds (12-second cooldown)",
   "set.effect.voltaire_4pc.desc": "4-piece: Each time DMG is taken, reduce the damage source's generic RES by 0.15 for 7 seconds, stacking up to 2 times",
   "set.story.voltaire": "\n[Voltaire's Story]\nAs a human, Voltaire held an incomparable place in literature; her ideas inspired a generation of Golden Age writers. The prototype of the World Government first appeared in her works, laying the theoretical foundation for its formation. Voltaire can pinpoint an enemy's weak point and help constructs strike effectively.\nNow Voltaire seems to be on bad terms with Shakespeare, and even the Commandant has not been told why.",
-
   "set.goroda": "Goroda Set",
   "set.effect.goroda_2pc.desc": "2-piece: Attacking a target reduces its all-elemental RES by 0.06 for 5 seconds (12-second cooldown)",
   "set.effect.goroda_4pc.desc": "4-piece: Each time DMG is taken, reduce the all-elemental RES of monsters within 5 blocks by 0.06 for 7 seconds",
   "set.story.goroda": "\n[Goroda's Story]\nAs a human, Goroda was an artillery gunner in the army and a firm no-sweets advocate. She excels at destroying all kinds of enemies and crushing their defenses to help constructs.\nGoroda is confident in her aim; her creed is \"if it won't blow open, blow it up again.\" In this she gets along well with Karenina.",
-
   "set.richelieu": "Richelieu Set",
   "set.effect.richelieu_2pc.desc": "2-piece: Healing +5%; the next heal grants the target +8% physical DMG for 4 seconds (5-second cooldown)",
   "set.effect.richelieu_4pc.desc": "4-piece: Every 8 crits, add an extra crit DMG instance (on the 9th crit, additionally deal DMG equal to that crit) (5-second cooldown)",
   "set.story.richelieu": "\n[Richelieu's Story]\nAs a human, Richelieu was one of the Church's cardinals in the early Golden Age. Foreseeing the decline of theology in that era, she proposed creating bionic robots to conduct religious activities. The plan was opposed and banned by the entire Church until everything unfolded exactly as Richelieu foresaw, at which point the Church urgently activated the \"Church members\" she had made. Notably, even within the Church, Richelieu's medical skill was second to none.",
-
   "set.samanda": "Samanda Set",
   "set.effect.samanda_2pc.desc": "2-piece: Healing +5%; the next heal grants the player +8% all elemental DMG for 4 seconds (5-second cooldown)",
   "set.effect.samanda_4pc.desc": "4-piece: The next healing skill leaves an elemental aura; allies inside gain +8% all elemental DMG and +0.05 all elemental RES (10-second cooldown)",
   "set.story.samanda": "\n[Samanda's Story]\nAs a human, Samanda had a strong affinity for creatures of all species from childhood, and being born a wealthy young lady, becoming the manager of the city's ecological research center was only natural. Now, besides aiding constructs with healing as an awareness chip, Samanda works at the Air Garden's ecological research center, offering all the help she can.",
-
   "set.mozart": "Mozart Set",
   "set.effect.mozart_2pc.desc": "2-piece: While the player has the Supercomputing Space buff, all DMG +15%",
   "set.effect.mozart_4pc.desc": "4-piece: When the player gains the Supercomputing Space buff, deal 200% full-screen DMG (deal 200% void DMG based on the player's attack panel to entities affected by the buff)",
   "set.story.mozart": "\n[Mozart's Story]\nAs a human, Mozart was devoted to exploring musical works from before the Golden Age. She integrated and reshaped these forgotten works, creating a new era's musical style; her compositions had a profound influence on the entire Golden Age music scene, and they are now all preserved in the square-wave radio station. Mozart's music is deeply soothing and inspiring in battle.",
-
   "set.boudica": "Boudica Set",
   "set.effect.boudica_2pc.desc": "2-piece: Basic attack DMG +7%",
   "set.effect.boudica_4pc.desc": "4-piece: While the player has the Supercomputing Space buff, all ATK +5% and movement speed +10%",
   "set.effect.boudica_6pc.desc": "6-piece: When dealing DMG, extra DMG bonus +3%, triggers once per 2 seconds, stacking up to 5 times, lasting until the next time DMG is taken",
   "set.story.boudica": "\n[Boudica's Story]\nAs a human, Boudica was a key figure during the Mechanical Restoration movement. She believed in mechanical awakening and held that machines should have equal rights with humans. To that end she led a large group of followers in armed resistance against those who oppressed machines. Boudica's awareness was later recovered by the World Government; her leadership and combat ability provide considerable help to frontline soldiers.",
-
   "set.einsteinna": "Einsteinna Set",
   "set.effect.einsteinna_2pc.desc": "2-piece: Minion DMG reduces the target's corresponding elemental RES by 15% for 8 seconds (10-second cooldown)",
   "set.effect.einsteinna_4pc.desc": "4-piece: When DMG is taken, deploy an elemental aura granting 20% all elemental RES for 5 seconds; while the aura exists, elemental DMG +15% (8-second cooldown)",
   "set.story.einsteinna": "\n[Einsteinna's Story]\nAs a human, Einsteinna was one of the most outstanding physicists of the Golden Age; her theory of relativity completely changed humanity's understanding of space and time. Her research not only advanced physics but also provided the theoretical basis for interstellar travel. On the battlefield, her theories help constructs better understand and wield elemental power.\nThough Einsteinna has lost her body, her wisdom still shines, offering scientific guidance to the Commandant and constructs.",
-
   "set.kantlina": "Kantlina Set",
   "set.effect.kantlina_2pc.desc": "2-piece: All ATK +5%",
   "set.effect.kantlina_4pc.desc": "4-piece: 50% chance on attack to gain the Fury buff; basic attack extra DMG bonus +20% for 5 seconds (8-second cooldown)",
   "set.story.kantlina": "\n[Kantlina's Story]\nAs a human, Kantlina was a great Golden Age philosopher whose \"categorical imperative\" became the cornerstone of the era's ethics. Her thought deeply influenced Golden Age law and social institutions. In battle, her philosophy grants constructs firm will and powerful combat strength.\nKantlina always believes in the power of reason and will not waver even in the hardest times.",
-
   "set.shakespeare": "Shakespeare Set",
   "set.effect.shakespeare_2pc.desc": "2-piece: All ATK +3%, fire DMG +7%",
   "set.effect.shakespeare_4pc.desc": "4-piece: Extra DMG bonus +10%. Attacks inflict Burn on the target (fire RES -15%) for 8 seconds (10-second cooldown). Attacking a burning target triggers an explosion dealing 600% fire DMG (6-second cooldown)",
   "set.story.shakespeare": "\n[Shakespeare's Story]\nAs a human, Shakespeare was the greatest playwright and poet of the Golden Age; her works deeply depicted the complexity and beauty of human nature. Her plays are not only pinnacles of art but also carry profound life philosophy. On the battlefield, Shakespeare's words turn into flame, burning the enemy's will.\nThere seems to be some unknown entanglement between Shakespeare and Voltaire, which has become one of the Air Garden's great mysteries.",
-
   "set.heisenberg": "Heisenberg Set",
   "set.effect.heisenberg_2pc.desc": "2-piece: All ATK +3%, lightning DMG +7%",
   "set.effect.heisenberg_4pc.desc": "4-piece: Extra DMG bonus +10%. Attacks inflict Electrified on the target (lightning RES -15%) for 8 seconds (10-second cooldown). Attacking an electrified target triggers a thunderstorm dealing 600% lightning DMG (6-second cooldown)",
   "set.story.heisenberg": "\n[Heisenberg's Story]\nAs a human, Heisenberg was an outstanding Golden Age physicist; her uncertainty principle completely changed humanity's understanding of the microscopic world. Her research laid the foundation for quantum computing and energy weapons. On the battlefield, her theories help constructs command lightning and deliver fatal blows.\nHeisenberg always wears a mysterious mask; no one knows her true face.",
-
   "set.darwin": "Darwin Set",
   "set.effect.darwin_2pc.desc": "2-piece: Each crit increases the extra DMG bonus by 3% for 4 seconds, stacking up to 5 times",
   "set.effect.darwin_4pc.desc": "4-piece: Record crits, jump-attack crits and normal DMG; once all three are recorded, release a 12-block-diameter shockwave dealing 600% physical DMG",
   "set.story.darwin": "\n[Darwin's Story]\nAs a human, Darwin was a great Golden Age biologist; her theory of evolution completely changed humanity's understanding of the origin of life. Her research not only advanced biology but also provided the theoretical basis for genetic engineering and biological modification. In battle, her theories help constructs adapt to any environment and evolve stronger combat ability.\nDarwin deeply understands natural selection and believes only the strongest can survive in a cruel world.",
-
   "set.hanna": "Hanna Set",
   "set.effect.hanna_2pc.desc": "2-piece: Crit extra DMG bonus +25% (x1.25)",
   "set.effect.hanna_4pc.desc": "4-piece: Additionally multiply the player's crit stat by 1.1; every 30 seconds, the next crit grants the Supercomputing Space buff for 3 seconds",
   "set.story.hanna": "\n[Hanna's Story]\nAs a human, Hanna was a famous Golden Age musician and composer whose works were full of longing for a beautiful life and the pursuit of freedom. Her music heals people's hearts and inspires their fighting spirit. On the battlefield, Hanna's music becomes power, providing strong combat support to constructs.\nHanna always believes music can change the world and will not give up hope even in the darkest moments.",
-
   "set.da_vinci": "Da Vinci Set",
   "set.effect.da_vinci_2pc.desc": "2-piece: With a minion within an 11x11x11 area around the player, player ATK +10% and defense stats +20%",
   "set.effect.da_vinci_4pc.desc": "4-piece: When one minion attacks a target, other minions' aggro is forcibly locked onto it; with 3 or more minions nearby, all characters gain 20% ATK",
   "set.story.da_vinci": "\n[Da Vinci's Story]\nAs a human, Da Vinci was one of the greatest geniuses of the Golden Age - not only an outstanding painter and sculptor but also a brilliant scientist, engineer and inventor. Her design blueprints laid a solid foundation for Golden Age technology. On the battlefield, Da Vinci's wisdom helps constructs better understand and wield mechanical power.\nDa Vinci is always full of curiosity and eager to explore everything unknown.",
-
   "set.catherine": "Catherine Set",
   "set.effect.catherine_2pc.desc": "2-piece: When the player's minions attack or the player crits, reduce the target's physical RES by 20% for 8 seconds (10-second cooldown)",
   "set.effect.catherine_4pc.desc": "4-piece: When DMG is taken, gain a 1000-point HP shield and +15% physical DMG for 5 seconds (8-second cooldown)",
   "set.story.catherine": "\n[Catherine's Story]\nAs a human, Catherine was a famous Golden Age military strategist who excelled at commanding large-scale campaigns and directing battles from afar. Her tactical thought provided important guidance for construct combat. In battle, her strategies help constructs win at the lowest cost.\nCatherine believes true victory lies not in destroying the enemy but in protecting what you treasure.",
-
   "set.feriet_ii": "Feriet II Set",
   "set.effect.feriet_ii_2pc.desc": "2-piece: Healing +10%; healed allies gain +10% physical DMG and +10% defense stats for 5 seconds (8-second cooldown)",
   "set.effect.feriet_ii_4pc.desc": "4-piece: Each heal charges once (5 needed); when full, the next heal clears charges and summons an Allay; within 5 blocks it restores 2% of the player's max HP per second and grants +15% physical DMG for 5 seconds (12-second cooldown)",
   "set.story.feriet_ii": "\n[Feriet II's Story]\nAs a human, Feriet II was a famous Golden Age medical expert devoted to researching new healing techniques who saved countless lives. Her medical philosophy emphasized both prevention and treatment, contributing enormously to the era's healthcare system. On the battlefield, her healing ability provides strong life support to constructs.\nFeriet II always keeps the physician's oath, doing her utmost to save the wounded no matter how dangerous the situation.",
-
   "set.guiney": "Guiney Set",
   "set.effect.guiney_2pc.desc": "2-piece: Healing +10%; the healed target gains +10% all elemental DMG and RES for 5 seconds (8-second cooldown)",
   "set.effect.guiney_4pc.desc": "4-piece: Same effect as Feriet II's 4-piece set",
   "set.story.guiney": "\n[Guiney's Story]\nAs a human, Guiney was a famous Golden Age elementalist who studied the properties and interactions of the elements in depth, opening new territory for the application of elemental power. Her research helps constructs better control and utilize elemental forces. On the battlefield, her elemental knowledge provides powerful elemental support.\nGuiney believes the elements are the cornerstone of the universe, and mastering their power means mastering the world's secrets.",
-
   "set.friedrich": "Friedrich Set",
-  "set.effect.friedrich_2pc.desc": "2-piece: Each dodge grants +15% movement speed and +5% extra DMG bonus for 5 seconds, stacking up to 3 times; reapplication refreshes the duration. (Set effect not yet implemented)",
-  "set.effect.friedrich_4pc.desc": "4-piece: When a character triggers Supercomputing Space, all enemies' speed is reduced by 20%, and extra DMG reduction is lowered by 15% during Supercomputing Space / Supercomputing Prediction for 4 seconds. 8-second cooldown. (Set effect not yet implemented)",
+  "set.effect.friedrich_2pc.desc": "2-piece: Each dodge grants +15% movement speed and +5% extra DMG bonus for 5 seconds, stacking up to 3 times; reapplication refreshes the duration.",
+  "set.effect.friedrich_4pc.desc": "4-piece: When a character triggers Supercomputing Space, all enemies' speed is reduced by 20%, and extra DMG reduction is lowered by 15% during Supercomputing Space / Supercomputing Prediction for 4 seconds. 8-second cooldown.",
   "set.story.friedrich": "\n[Friedrich's Story]\nAs a human, Friedrich was a \"famous\" virtual idol during the Mechanical Restoration movement. She had no fixed stage but hid beneath the torrent of the network like a virus, appearing on someone's terminal from time to time to perform. Who created Friedrich can no longer be determined; some researchers believe she was likely modeled after Feriet II, a member of the early Golden Age Art Association, though the Culture Chairman has never responded to this. Her concealment and evasion techniques taught many constructs how to dodge in battle.\nFriedrich herself does not know how she became an awareness chip, but that does not hinder her performances; since Friedrich joined, the Commandant is woken by her singing on time every day.",
-
   "set.patton": "Patton Set",
   "set.effect.patton_2pc.desc": "2-piece: ATK +3%, physical DMG +7%",
   "set.effect.patton_4pc.desc": "4-piece: Extra DMG bonus +10%. Attacks inflict Bleed on the target, reducing its physical RES by 7% for 8 seconds. 10-second cooldown per target. Attacking a bleeding target triggers an explosion dealing 600% physical DMG; 6-second cooldown per target.",
   "set.story.patton": "\n[Patton's Story]\nAs a human, Patton was less a soldier than a bandit. She never wore a uniform, regarding such garments as useless paper; on the battlefield she only needed to know one thing - who to cut down. Patton's ferocious fighting style set an example for many constructs.\nUntil a certain conversation with the Commandant, Patton never understood why creatures around her would flee in fear whenever she appeared. Now Patton is working hard to control her fierce expression and her left hand's urge to draw her saber and start slashing.",
-
   "set.basilone": "Basilone Set",
   "set.effect.basilone_2pc.desc": "2-piece: ATK +3%, dark DMG +7%",
   "set.effect.basilone_4pc.desc": "4-piece: Extra DMG bonus +10%. Attacks inflict Erosion on the target, reducing its dark RES by 15% for 8 seconds. 10-second cooldown per target. Attacking an eroded target triggers an explosion dealing 600% dark DMG; 6-second cooldown per target.",
   "set.story.basilone": "\n[Basilone's Story]\nAs a human, Basilone was called the \"King of Solo Combat\" in the army; fighting many alone was her speciality. Despite repeated extraordinary achievements, Basilone remained an ordinary soldier until death, refusing honor and fame because she knew a comfortable life would never belong to her - only the battlefield was her home. Her combat experience helps constructs in battle.\nNow Basilone returns to the battlefield in the form of an awareness chip, continuing to display her military talent. She does not mind lacking a body - in fact she is rather pleased, because she no longer has to worry about her hairline receding.",
-
   "curios.identifier.awareness_1": "Awareness #1",
   "curios.identifier.awareness_2": "Awareness #2",
   "curios.identifier.awareness_3": "Awareness #3",
   "curios.identifier.awareness_4": "Awareness #4",
   "curios.identifier.awareness_5": "Awareness #5",
   "curios.identifier.awareness_6": "Awareness #6",
-
   "itemGroup.icy_punishing": "Icy Punishing",
   "itemGroup.icy_punishing.weapons": "Icy Punishing - Weapons",
   "itemGroup.icy_punishing.awareness": "Icy Punishing - Awareness",
   "itemGroup.icy_punishing.material": "Icy Punishing - Materials",
   "itemGroup.icy_punishing.creature": "Icy Punishing - Creatures",
-
   "key.categories.icy_punishing": "Punishing: Gray Raven",
   "key.icy_punishing.combat": "Toggle Combat Mode",
   "key.icy_punishing.ult": "Signature Move",
@@ -555,6 +494,8 @@
   "hud.icy_punishing.orb_buff": "Falling Petals %s/%s",
   "hud.icy_punishing.ult_sword": "Sword Burst %ss",
   "message.icy_punishing.ult_not_ready": "Not enough Signature Energy",
+  "message.icy_punishing.yayu_switch_cd": "Form switch on cooldown",
+  "message.icy_punishing.yayu_ult_points": "Not enough Ult Points",
   "message.icy_punishing.ascension_success": "Ascension: %s",
   "message.icy_punishing.ascension_invalid": "This core cannot be used at current ascension",
   "message.icy_punishing.leap_success": "Leap level raised: %s",
@@ -566,7 +507,6 @@
   "tooltip.icy_punishing.weapon.combat_toggle": "Press Z to toggle Combat Mode",
   "tooltip.icy_punishing.weapon.combat_orb": "In Combat Mode, press a number key to consume that orb and adjacent same-color orbs",
   "tooltip.icy_punishing.weapon.combat_ult": "In Combat Mode, press X to unleash the Signature Move",
-
   "tooltip.icy_punishing.label.health": "HP: ",
   "tooltip.icy_punishing.label.crit": "Crit: ",
   "tooltip.icy_punishing.label.attack": "Attack: ",
@@ -581,10 +521,8 @@
   "tooltip.icy_punishing.label.construct": "Construct: ",
   "tooltip.icy_punishing.label.skill": "Skill: ",
   "tooltip.icy_punishing.upgrade_key": "Right-click to open the upgrade and breakthrough menu",
-
   "hud.icy_punishing.charge.feriet": "Feriet",
   "hud.icy_punishing.charge.guiney": "Guiney",
-
   "skill.icy_punishing.red": "Red Orb",
   "skill.icy_punishing.yellow": "Yellow Orb",
   "skill.icy_punishing.blue": "Blue Orb",
@@ -593,7 +531,6 @@
   "skill.icy_punishing.leap1": "Leap I",
   "skill.icy_punishing.leap2": "Leap II",
   "skill.icy_punishing.leap3": "Leap III",
-
   "skill_desc.icy_punishing.placeholder": "[Placeholder] %s skill description to be added.",
   "skill_desc.icy_punishing.honglian.red": "Honglian - Opening Thrust: Lunge forward, pulling in the targets hit and dealing physical DMG. Deals %s/%s/%s physical DMG based on orbs consumed.",
   "skill_desc.icy_punishing.honglian.yellow": "Honglian - Flash Strike: Swiftly strike the target, launching it into the air and dealing physical DMG. Deals %s/%s/%s physical DMG based on orbs consumed.",
@@ -606,8 +543,8 @@
   "skill_desc.icy_punishing.yingda.blue": "Honglian - Arc Moon Slash: Swiftly attack the target, dealing lightning DMG and pulling it toward you, then deal physical DMG and mark it; marks stack up to 3 times; reapplication refreshes the duration. Deals %s/%s/%s lightning DMG based on orbs consumed; the pull deals %s/%s/%s physical DMG.",
   "skill_desc.icy_punishing.yingda.ult": "Honglian Sword: 50 Signature Energy + press Signature. While active, basic attacks and skills trigger additional Honglian Sword strikes dealing lightning DMG; recasting during the Signature state refreshes the duration. Strikes deal %s lightning DMG and last 15 seconds.",
   "skill_desc.icy_punishing.yingda.passive": "Core Passive - Honglian Thunder Dance: After clearing yellow/blue orbs, attacks against marked enemies have a chance to call down lightning, dealing lightning DMG. Based on the enemy's mark stacks, 25%/50%/75% chance to trigger lightning dealing %s lightning DMG. Leader Skill - Dawn Guide: All attacking constructs gain 10% ATK. Class Skill - Attacker: Extra DMG bonus +20%.",
-  "skill_desc.icy_punishing.yingda.leap1": "Leap [Elegant Wild Dance]: Enhances [Honglian - Wild Dance] - extra DMG bonus on 3-orb clears +10%; after level 9, 3-orb clears pull nearby enemies; after level 18, during the Signature state a 3-orb clear allows holding basic attack to add Iai - Finishing Strike, dealing 360% lightning DMG.",
-  "skill_desc.icy_punishing.yingda.leap2": "Leap [Thunder Realm]: Enhances [Honglian - Thunder Dance] - lightning strike extra DMG bonus +10%; after level 9, lightning trigger chance rises to 50%/75%/100%; after level 18, lightning is upgraded to Heaven's Thunder with an additional +10% DMG.",
+  "skill_desc.icy_punishing.yingda.leap1": "Leap [Vortex Wild Dance]: Enhances [Honglian - Wild Dance] - extra DMG bonus on 3-orb clears +10%; after level 9, 3-orb clears pull nearby enemies; after level 18, during the Signature state a 3-orb clear allows holding basic attack to add Iai - Finishing Strike, dealing 360% lightning DMG.",
+  "skill_desc.icy_punishing.yingda.leap2": "Leap [Thunder-Execution Realm]: Enhances [Honglian - Thunder Dance] - lightning strike extra DMG bonus +10%; after level 9, lightning trigger chance rises to 50%/75%/100%; after level 18, lightning is upgraded to Heaven's Thunder with an additional +10% DMG.",
   "skill_desc.icy_punishing.yingda.leap3": "Leap [Myriad Lotus Honglian Sword]: When casting [Signature - Honglian Sword], extra DMG bonus +10% for 10 seconds; reapplication refreshes the duration; after level 9, Honglian Sword energy regenerates automatically for 10 seconds after the Signature; after level 18, no Honglian Sword energy is consumed while off-field.",
   "skill_desc.icy_punishing.hongying.red": "Crimson Abyss - Shining Bloom: Clear red orbs to dash and strike targets in front, dealing physical DMG; on a 3-orb clear the final attack deals extra physical DMG and launches the target, and you gain super armor during the attack. Each attack deals %s/%s/%s physical DMG based on orbs consumed; the final 3-orb attack deals an extra %s physical DMG.",
   "skill_desc.icy_punishing.hongying.yellow": "Crimson Abyss - Wild Chaos: Clear yellow orbs to dash forward through enemies, dealing physical DMG to targets along the path. Deals %s/%s/%s physical DMG based on orbs consumed.",
@@ -617,7 +554,6 @@
   "skill_desc.icy_punishing.hongying.leap1": "Leap [Crimson Abyss Heartflow]: 3-orb clears accumulate 1 Heart Blade (max 2); holding basic attack with a Heart Blade consumes 1 to release Reverse Flash Slash, dealing a total of 300% physical DMG; outside Sword Aura state, releasing it grants 1 random orb and rearranges orbs by 3-orb rules. After level 9, the blue-orb empowered state lasts 10 seconds; after level 18, Reverse Flash Slash base DMG +100%, and 3-orb yellow clears can also trigger [Crimson Abyss Unleashed].",
   "skill_desc.icy_punishing.hongying.leap2": "Leap [Creative No-Self]: In Sword Aura state, hold basic attack to consume 1 Heart Blade and release Reverse Flash Slash; releasing the hold consumes the remaining Heart Blades to release Sheathed Slash, dealing 600% physical DMG, invulnerable during it. After level 9, entering Sword Aura state restores 15 Signature Energy; after level 18, Sheathed Slash base DMG +100%, and you gain 35 Signature Energy on first entering combat. [Crimson Will] added: gain 2 extra orbs (blue) when leaving Sword Aura state.",
   "skill_desc.icy_punishing.hongying.leap3": "Leap [Abyss Rift - Thousand Slash Art]: In Sword Aura state, after pressing Signature you can hold basic attack to consume 2 Heart Blades and continuously consume sword orbs, releasing a sword aura burst when sheathing the Signature, dealing 350% physical DMG; each extra sword orb consumed increases base DMG by 50%; after level 9 this rises to 100%; after level 18, [Abyss Echo]'s physical DMG in the blue-orb state rises to 30%.",
-
   "asc_desc.icy_punishing.honglian.1": "Flash Strike - Aura Slash: When attacking launched targets, each attack adds 20% physical DMG.",
   "asc_desc.icy_punishing.honglian.2": "Endless Blade: In Twin Blades Burst state, extra DMG bonus +15%.",
   "asc_desc.icy_punishing.honglian.3": "Clear Mirror Core: Basic attack extra DMG bonus +15%. Final Liberation: On first entering combat, immediately gain three orbs.",
@@ -626,5 +562,37 @@
   "asc_desc.icy_punishing.yingda.3": "Dawn Liberation: After casting the Signature, extra DMG bonus +15% for 10 seconds; reapplication refreshes the duration. Final Liberation: On first entering combat, immediately gain three orbs.",
   "asc_desc.icy_punishing.hongying.1": "Crimson Abyss Unleashed: On a 3-orb red clear, physical DMG +10% for 4 seconds.",
   "asc_desc.icy_punishing.hongying.2": "Crimson Will: Extra DMG +5%; when Sword Aura state ends and returns to normal, gain 2 extra orbs.",
-  "asc_desc.icy_punishing.hongying.3": "Abyss Echo: In the blue-orb empowered state, physical DMG +20%. Final Liberation: On first entering combat, immediately gain three orbs."
+  "asc_desc.icy_punishing.hongying.3": "Abyss Echo: In the blue-orb empowered state, physical DMG +20%. Final Liberation: On first entering combat, immediately gain three orbs.",
+  "item.icy_punishing.inverse_fragment_vera": "Inverse Fragment - Garnet",
+  "item.icy_punishing.inverse_fragment_yayu": "Inverse Fragment - Plume",
+  "item.icy_punishing.ascension_chip_vera": "Ascension Chip - Garnet",
+  "tooltip.icy_punishing.inverse_fragment_vera.desc": "Exclusive Inverse Fragment of Sariel. Hold Sariel in main hand and this in off hand, then right-click to raise its ascension.",
+  "tooltip.icy_punishing.inverse_fragment_vera.lore": "A shard peeled from Sariel's twin blades, still carrying Vera's merciless edge.",
+  "tooltip.icy_punishing.inverse_fragment_yayu.desc": "Exclusive Inverse Fragment of Zhuhua. Hold Zhuhua in main hand and this in off hand, then right-click to raise its ascension.",
+  "tooltip.icy_punishing.inverse_fragment_yayu.lore": "A shard peeled from Zhuhua's blade, its icy fracture still carrying Plume's chill.",
+  "tooltip.icy_punishing.ascension_chip_vera.desc": "Exclusive Ascension Chip of Sariel. Hold Sariel in main hand and this in off hand, then right-click to raise its leap level (max 54).",
+  "tooltip.icy_punishing.ascension_chip_vera.lore": "Combat data of Vera: Garnet. Every leap deepens the encroaching shadow.",
+  "hud.icy_punishing.overload": "Overload %s/%s",
+  "hud.icy_punishing.ult_field": "Dark Field %ss",
+  "hud.icy_punishing.polar_form": "Polar Night %ss",
+  "hud.icy_punishing.radiation": "Dark Radiation %ss",
+  "hud.icy_punishing.brand": "Brand %s stacks %ss",
+  "hud.icy_punishing.core_atk_stacks": "Core Attack ATK +%s%%  %ss",
+  "hud.icy_punishing.polar_chain": "Polar Slash +%s%%",
+  "hud.icy_punishing.yayu_polar": "Frost Mode Core Passive %ss",
+  "hud.icy_punishing.yayu_polar_plain": "Frost Mode (Core Passive Ended)",
+  "hud.icy_punishing.yayu_ult_ready_full": "Finisher: Moment of Frost Ready",
+  "hud.icy_punishing.yayu_ult_points": "Ult Points %s/%s",
+  "hud.icy_punishing.yayu_ice": "Crimson Snow +10%% %ss",
+  "skill_desc.icy_punishing.vera.red": "Crimson Flurry: Consume red orbs to dash-slash repeatedly, dealing physical damage (dark damage at 3-orbs). Deals %s/%s/%s physical damage by orb count.",
+  "skill_desc.icy_punishing.vera.yellow": "Scarlet Raid: Consume yellow orbs to release a dark wave and then dash forward (dark damage at 3-orbs). Wave: %s/%s/%s dark damage; dash: %s/%s/%s physical damage per hit.",
+  "skill_desc.icy_punishing.vera.blue": "Erosion Brand: Consume blue orbs to short-dash and mark the first target hit (one mark at a time, 5s). Deals %s/%s/%s physical damage. Marked target pulses %s/%s/%s dark damage per second and heals allies for %s/%s/%s of Vera's ATK.",
+  "skill_desc.icy_punishing.vera.ult": "Dark Field: 100 energy. Deals %s dark damage on cast and creates a field following you for 6s, pulsing %s dark damage and healing allies for %s ATK every second. Allies inside gain +10% dark damage and +20% movement speed.",
+  "skill_desc.icy_punishing.vera.passive": "Core Passive - Mass Afterimage: Consuming orbs grants 3/7/12 overload (max 60, +2/s). With enough overload, hold attack to release Core Attack, keep tapping to continue the 5-stage combo: %s/%s/%s/%s/%s dark damage plus %s/%s/%s/%s/%s physical damage to nearby targets. Each stage costs 12 overload and grants 6 energy.",
+  "skill_desc.icy_punishing.vera.leap1": "Leap [Shadow Engraving]: Blue orb damage and healing +20%. Lv9: after leaving the field, every 1.5s cast a Core Attack at a random target in the field. Lv18: Core Attack / Polar Slash hitting a branded target in a field detonates the brand at full effect and spreads it to another random enemy.",
+  "skill_desc.icy_punishing.vera.leap2": "Leap [Deep Night Void]: Casting ultimate at full overload enters Polar Night: 480% dark damage and a polar field dealing 120% dark damage/s for 6s; no energy or overload gain during Polar Night. Press ultimate to cast Final Night Slash (800% dark damage) and end Polar Night. Lv9: deploy grants 80 energy and 1 orb; Final Night Slash converts remaining polar orbs into up to 3 blue orbs. Lv18: Final Night Slash immediately creates a Dark Field.",
+  "skill_desc.icy_punishing.vera.leap3": "Leap [Disordered Simulacrum]: During Polar Night you may start Core Attack anytime; all orbs become polar orbs. Consuming a polar orb uses Polar Slash (600% dark damage, with dodge judgment; perfect dodge grants 2 polar orbs). Polar orbs revert on exiting Polar Night. Lv9: consecutive Polar Slashes escalate 0/25/50/75%. Lv18: each orb consumed in Polar Night increases Final Night Slash base damage by 50%, up to 200%.",
+  "asc_desc.icy_punishing.sarariel.1": "Multi-Tear: Each Core Attack grants +5% ATK for 5s, stacking up to 3 times.",
+  "asc_desc.icy_punishing.sarariel.2": "Dark Domain: Dark Radiation bonus granted by Vera increases to 20%.",
+  "asc_desc.icy_punishing.sarariel.3": "Extra Capacity: Dark Field duration +4s. Final Liberation: gain 3 signal orbs when first entering combat."
 }

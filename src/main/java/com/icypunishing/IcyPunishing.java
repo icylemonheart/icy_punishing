@@ -5,7 +5,6 @@ import com.icypunishing.config.IcyPunishingConfig;
 import com.icypunishing.core.AwarenessItem;
 import com.icypunishing.event.AwarenessDropHandler;
 import com.icypunishing.event.AwarenessEffectHandler;
-import com.icypunishing.event.AwarenessStatsHandler;
 import com.icypunishing.event.ProgressionDropHandler;
 import com.icypunishing.event.HyperCalculationSpaceHandler;
 import com.icypunishing.event.SkillCombatHandler;
@@ -39,6 +38,7 @@ public class IcyPunishing {
         ModAwarenessSlots.register(bus);
         ModEffects.register(bus);
         ModEntities.register(bus);
+        com.icypunishing.registry.ModSounds.register(bus);
         ModAttachments.register(bus);
         com.icypunishing.recipe.ModRecipes.SERIALIZERS.register(bus);
 
@@ -48,12 +48,10 @@ public class IcyPunishing {
         NeoForge.EVENT_BUS.register(new SkillCombatHandler());
         NeoForge.EVENT_BUS.register(new AwarenessEffectHandler());
         NeoForge.EVENT_BUS.register(new AwarenessDropHandler());
-        NeoForge.EVENT_BUS.register(new AwarenessStatsHandler());
         NeoForge.EVENT_BUS.register(new HyperCalculationSpaceHandler());
         NeoForge.EVENT_BUS.register(new com.icypunishing.event.WeaponSkillHandler());
         NeoForge.EVENT_BUS.register(new ProgressionDropHandler());
 
-        // 配置文件迁移到 icy/ 子目录，提前创建目录
         try {
             java.nio.file.Files.createDirectories(net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("icy"));
         } catch (java.io.IOException e) {
@@ -64,6 +62,7 @@ public class IcyPunishing {
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            com.icylib.menu.UpgradeMenu.registerItemSource(new com.icypunishing.core.CuriosUpgradeItemSource());
             ModItems.ITEMS.getEntries().forEach(holder -> {
                 Item item = holder.get();
                 if (item instanceof AwarenessItem awarenessItem) {
@@ -78,7 +77,6 @@ public class IcyPunishing {
         });
     }
 
-    /** 注册螺母包/经验仓对应的玩家升级资源数值（Shift+左键提交） */
     private void registerUpgradeResources() {
         com.icylib.upgrade.PlayerUpgradeItems.registerNutItem(ModItems.NUT_PACK_SMALL.get(), 10000);
         com.icylib.upgrade.PlayerUpgradeItems.registerNutItem(ModItems.NUT_PACK_MEDIUM.get(), 20000);

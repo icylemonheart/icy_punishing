@@ -9,7 +9,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** 在 setupAnim 末尾接管玩家四肢与头部旋转，播放太刀大招关键帧动作。 */
 @Mixin(HumanoidModel.class)
 public class HumanoidModelMixin {
 

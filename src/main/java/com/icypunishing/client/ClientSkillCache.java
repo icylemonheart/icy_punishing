@@ -31,6 +31,18 @@ public final class ClientSkillCache {
     private static volatile int crimsonTicks;
     private static volatile int orbBuffStacks;
     private static volatile int ultSwordTicks;
+    private static volatile int overload;
+    private static volatile int ultFieldTicks;
+    private static volatile int polarTicks;
+    private static volatile int radiationTicks;
+    private static volatile int brandTicks;
+    private static volatile int brandTier;
+    private static volatile int coreAtkStacks;
+    private static volatile int coreAtkTicks;
+    private static volatile int polarChain;
+    private static volatile boolean yayuPolar;
+    private static volatile int yayuUltPoints;
+    private static volatile int yayuIceBuffTicks;
 
     private ClientSkillCache() {
     }
@@ -63,6 +75,18 @@ public final class ClientSkillCache {
         crimsonTicks = payload.crimsonTicks();
         orbBuffStacks = payload.orbBuffStacks();
         ultSwordTicks = payload.ultSwordTicks();
+        overload = payload.overload();
+        ultFieldTicks = payload.ultFieldTicks();
+        polarTicks = payload.polarTicks();
+        radiationTicks = payload.radiationTicks();
+        brandTicks = payload.brandTicks();
+        brandTier = payload.brandTier();
+        coreAtkStacks = payload.coreAtkStacks();
+        coreAtkTicks = payload.coreAtkTicks();
+        polarChain = payload.polarChain();
+        yayuPolar = payload.yayuPolar();
+        yayuUltPoints = payload.yayuUltPoints();
+        yayuIceBuffTicks = payload.yayuIceBuffTicks();
     }
 
     public static List<SignalOrb> orbsSnapshot() {
@@ -115,7 +139,6 @@ public final class ClientSkillCache {
         return dawnExtraTicks;
     }
 
-    /** 当前武器的必杀能量需求（默认满能量 100）。 */
     public static int ultEnergyCost() {
         return ultEnergyCost > 0 ? ultEnergyCost : com.icypunishing.skill.SkillState.MAX_ENERGY;
     }
@@ -146,5 +169,53 @@ public final class ClientSkillCache {
 
     public static int ultSwordTicks() {
         return ultSwordTicks;
+    }
+
+    public static int overload() {
+        return overload;
+    }
+
+    public static int ultFieldTicks() {
+        return ultFieldTicks;
+    }
+
+    public static int polarTicks() {
+        return polarTicks;
+    }
+
+    public static int radiationTicks() {
+        return radiationTicks;
+    }
+
+    public static int brandTicks() {
+        return brandTicks;
+    }
+
+    public static int brandTier() {
+        return brandTier;
+    }
+
+    public static int coreAtkStacks() {
+        return coreAtkStacks;
+    }
+
+    public static int coreAtkTicks() {
+        return coreAtkTicks;
+    }
+
+    public static int polarChain() {
+        return polarChain;
+    }
+
+    public static boolean yayuPolar() {
+        return yayuPolar;
+    }
+
+    public static int yayuUltPoints() {
+        return yayuUltPoints;
+    }
+
+    public static int yayuIceBuffTicks() {
+        return yayuIceBuffTicks;
     }
 }

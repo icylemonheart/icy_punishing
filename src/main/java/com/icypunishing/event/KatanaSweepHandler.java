@@ -15,23 +15,19 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 太刀左键攻击：按挥刀轨迹扫过的刀身区域判定命中，每个被扫到的生物结算一次伤害。
- */
 public final class KatanaSweepHandler {
 
-    /** 刀身长度与碰撞半径（格） */
     private static final double BLADE_LENGTH = 3.0D;
     private static final double BLADE_RADIUS = 0.35D;
-    /** 手部锚点前移 / 侧移 / 下移 */
+
     private static final double HAND_FORWARD = 0.35D;
     private static final double HAND_SIDE = 0.35D;
     private static final double HAND_DROP = 0.15D;
-    /** 挥刀弧线：视线斜上劈到斜下 */
+
     private static final double ARC_START_DEG = 65.0D;
     private static final double ARC_END_DEG = -55.0D;
     private static final int ARC_STEPS = 9;
-    /** 横向偏移，覆盖身前一条横带 */
+
     private static final double[] LATERAL_DEG = {-15.0D, 0.0D, 15.0D};
 
     private KatanaSweepHandler() {
@@ -70,11 +66,11 @@ public final class KatanaSweepHandler {
 
         if (targets.size() > 1) {
             player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0F, 1.0F);
+                    com.icypunishing.registry.ModSounds.CM_DAOGUANG.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
             player.sweepAttack();
         } else {
             player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 1.0F, 1.0F);
+                    com.icypunishing.registry.ModSounds.CM_DAOGUANG.get(), SoundSource.PLAYERS, 1.0F, 1.05F);
         }
         player.causeFoodExhaustion(0.1F);
     }
@@ -129,7 +125,6 @@ public final class KatanaSweepHandler {
         return false;
     }
 
-    /** 绕世界 Y 轴旋转，横向扩展刀身覆盖 */
     private static Vec3 rotateY(Vec3 vec, double degrees) {
         double rad = Math.toRadians(degrees);
         double cos = Math.cos(rad);

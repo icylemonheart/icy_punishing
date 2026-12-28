@@ -10,7 +10,6 @@ import java.util.Map;
 public class WeaponUpgradeData {
     public record Entry(int rank, double baseAttack, double maxAttack, int baseCrit, int maxCrit, int levelCap) {}
 
-    // WIKI 数值（属性 初始/MAX、等级上限）；朱桦/沙利叶仅形态一有数据
     private static final Map<String, Entry> WEAPONS = Map.ofEntries(
             Map.entry("tachi", new Entry(2, 32, 37, 14, 19, 10)),
             Map.entry("hugotou", new Entry(3, 35, 104, 15, 55, 25)),
@@ -21,7 +20,13 @@ public class WeaponUpgradeData {
             Map.entry("tianlang", new Entry(6, 52, 458, 21, 221, 45)),
             Map.entry("yingda", new Entry(6, 48, 445, 23, 226, 45)),
             Map.entry("zhuhua_c1", new Entry(6, 53, 463, 23, 234, 45)),
-            Map.entry("sarariel_c1", new Entry(6, 50, 441, 24, 241, 45))
+            Map.entry("zhuhua_c2", new Entry(6, 53, 463, 23, 234, 45)),
+            Map.entry("zhuhua_c3", new Entry(6, 53, 463, 23, 234, 45)),
+            Map.entry("zhuhua_c4", new Entry(6, 53, 463, 23, 234, 45)),
+            Map.entry("sarariel_c1", new Entry(6, 50, 441, 24, 241, 45)),
+            Map.entry("sarariel_c2", new Entry(6, 50, 441, 24, 241, 45)),
+            Map.entry("sarariel_c3", new Entry(6, 50, 441, 24, 241, 45)),
+            Map.entry("sarariel_c4", new Entry(6, 50, 441, 24, 241, 45))
     );
 
     public static boolean hasUpgradeData(String modelId) {
@@ -58,7 +63,6 @@ public class WeaponUpgradeData {
         return entry != null ? entry.levelCap() : 0;
     }
 
-    // 朱桦/沙利叶四形态共用一份 tooltip
     public static String getLoreId(String modelId) {
         if (modelId.startsWith("zhuhua")) {
             return "zhuhua";
@@ -80,7 +84,6 @@ public class WeaponUpgradeData {
         };
     }
 
-    // 突破材料取自 WIKI（螺母按 1:1000 折算）
     public static List<ItemStack> getBreakthroughMaterials(int rank, int stage) {
         List<ItemStack> materials = new ArrayList<>();
 

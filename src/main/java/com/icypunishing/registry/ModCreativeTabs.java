@@ -269,10 +269,13 @@ public class ModCreativeTabs {
                         output.accept(ModItems.ZHUHUA_C2.get());
                         output.accept(ModItems.ZHUHUA_C3.get());
                         output.accept(ModItems.ZHUHUA_C4.get());
+                        output.accept(ModItems.INVERSE_FRAGMENT_YAYU.get());
                         output.accept(ModItems.SARARIEL_C1.get());
                         output.accept(ModItems.SARARIEL_C2.get());
                         output.accept(ModItems.SARARIEL_C3.get());
                         output.accept(ModItems.SARARIEL_C4.get());
+                        output.accept(ModItems.INVERSE_FRAGMENT_VERA.get());
+                        output.accept(ModItems.ASCENSION_CHIP_VERA.get());
                         output.accept(ModItems.FENYING.get());
                         output.accept(ModItems.LUPERCALIA.get());
                         output.accept(ModItems.CANGUANG.get());

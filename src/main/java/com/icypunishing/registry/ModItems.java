@@ -43,12 +43,12 @@ public class ModItems {
     public static final AwarenessSet EDISON_SET = create4StarSet("edison", new AwarenessStats(102, 1059, 4, 48, 9, 97, 15, 162));
     public static final AwarenessSet ARCHIMEDES_SET = create4StarSet("archimedes", new AwarenessStats(102, 1059, 4, 49, 9, 97, 15, 158));
     public static final AwarenessSet NIMITZ_SET = create4StarSet("nimitiz", new AwarenessStats(104, 1081, 4, 48, 9, 97, 15, 158));
-    
+
     public static final AwarenessSet AIFU_SET = create5StarSet("aifu", new AwarenessStats(132, 1184, 6, 53, 12, 109, 20, 181));
     public static final AwarenessSet AIKE_SET = create5StarSet("aike", new AwarenessStats(134, 1208, 5, 51, 12, 109, 20, 181));
     public static final AwarenessSet VOLTAIRE_SET = create5StarSet("voltaire", new AwarenessStats(137, 1232, 5, 51, 12, 107, 20, 181));
     public static final AwarenessSet GORODA_SET = create5StarSet("goroda", new AwarenessStats(137, 1232, 6, 53, 12, 107, 19, 177));
-    
+
     public static final AwarenessSet RICHELIEU_SET = create5StarSet("richelieu", new AwarenessStats(134, 1208, 6, 53, 12, 107, 20, 181));
     public static final AwarenessSet SAMANDA_SET = create5StarSet("samanda", new AwarenessStats(134, 1208, 5, 51, 12, 107, 20, 185));
     public static final AwarenessSet MOZART_SET = create5StarSet("mozart", new AwarenessStats(134, 1208, 6, 53, 12, 109, 19, 177));
@@ -463,7 +463,6 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> HUMANITY_STANDS_HERE = ITEMS.register("humanity_stands_here",
             () -> new UpgradeKeyItem(new Item.Properties().stacksTo(1)));
 
-    // 太刀类（ObjKatanaItem 静态模型）
     public static final DeferredHolder<Item, Item> TACHI = ITEMS.register("tachi",
             () -> new ObjKatanaItem(new Item.Properties().stacksTo(1)
                     .attributes(SwordItem.createAttributes(Tiers.IRON, 8, -2.4F)), "tachi"));
@@ -536,7 +535,22 @@ public class ModItems {
                     Component.translatable("tooltip.icy_punishing.ascension_chip_hongying.lore")
                             .withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC))));
 
-    // 朱桦——四阶段
+    public static final DeferredHolder<Item, Item> INVERSE_FRAGMENT_VERA = ITEMS.register("inverse_fragment_vera",
+            () -> new MaterialItem(new Item.Properties().stacksTo(64), List.of(
+                    Component.translatable("tooltip.icy_punishing.inverse_fragment_vera.desc")
+                            .withStyle(ChatFormatting.GRAY),
+                    Component.empty(),
+                    Component.translatable("tooltip.icy_punishing.inverse_fragment_vera.lore")
+                            .withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC))));
+
+    public static final DeferredHolder<Item, Item> ASCENSION_CHIP_VERA = ITEMS.register("ascension_chip_vera",
+            () -> new MaterialItem(new Item.Properties().stacksTo(64), List.of(
+                    Component.translatable("tooltip.icy_punishing.ascension_chip_vera.desc")
+                            .withStyle(ChatFormatting.GRAY),
+                    Component.empty(),
+                    Component.translatable("tooltip.icy_punishing.ascension_chip_vera.lore")
+                            .withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC))));
+
     public static final DeferredHolder<Item, Item> ZHUHUA_C1 = ITEMS.register("zhuhua_c1",
             () -> new ObjKatanaItem(new Item.Properties().stacksTo(1)
                     .attributes(SwordItem.createAttributes(Tiers.IRON, 8, -2.5F)), "zhuhua_c1"));
@@ -550,7 +564,14 @@ public class ModItems {
             () -> new ObjKatanaItem(new Item.Properties().stacksTo(1)
                     .attributes(SwordItem.createAttributes(Tiers.IRON, 9, -2.3F)), "zhuhua_c4"));
 
-    // 沙利叶——四阶段
+    public static final DeferredHolder<Item, Item> INVERSE_FRAGMENT_YAYU = ITEMS.register("inverse_fragment_yayu",
+            () -> new MaterialItem(new Item.Properties().stacksTo(64), List.of(
+                    Component.translatable("tooltip.icy_punishing.inverse_fragment_yayu.desc")
+                            .withStyle(ChatFormatting.GRAY),
+                    Component.empty(),
+                    Component.translatable("tooltip.icy_punishing.inverse_fragment_yayu.lore")
+                            .withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC))));
+
     public static final DeferredHolder<Item, Item> SARARIEL_C1 = ITEMS.register("sarariel_c1",
             () -> new ObjKatanaItem(new Item.Properties().stacksTo(1)
                     .attributes(SwordItem.createAttributes(Tiers.IRON, 8, -2.5F)), "sarariel_c1"));
@@ -564,7 +585,6 @@ public class ModItems {
             () -> new ObjKatanaItem(new Item.Properties().stacksTo(1)
                     .attributes(SwordItem.createAttributes(Tiers.IRON, 9, -2.3F)), "sarariel_c4"));
 
-    // 太刀涂层——纯外观
     public static final DeferredHolder<Item, Item> FENYING = ITEMS.register("fenying",
             () -> new Item(new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> LUPERCALIA = ITEMS.register("lupercalia",
@@ -578,7 +598,6 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> FLORANUM = ITEMS.register("floranum",
             () -> new Item(new Item.Properties().stacksTo(1)));
 
-    // 弓类
     public static final DeferredHolder<Item, Item> LEIMIER = ITEMS.register("leimier",
             () -> new BowItem(new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> LAITENING = ITEMS.register("laitening",
@@ -592,7 +611,6 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> LIANXI = ITEMS.register("lianxi",
             () -> new BowItem(new Item.Properties().stacksTo(1)));
 
-    // 弓涂层——纯外观
     public static final DeferredHolder<Item, Item> ZIYUAN = ITEMS.register("ziyuan",
             () -> new Item(new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> CHUNBAISHENGZAN = ITEMS.register("chunbaishengzan",
@@ -628,7 +646,6 @@ public class ModItems {
             () -> new MaterialItem(new Item.Properties().stacksTo(64),
                     materialTooltip("tooltip.icy_punishing.awareness_circuit_high.desc", "tooltip.icy_punishing.awareness_circuit_high.lore", "tooltip.icy_punishing.awareness_circuit_high.obtain")));
 
-    // 意识强化素材 II/III/IV（共用 tooltip）
     public static final DeferredHolder<Item, Item> AWARENESS_MATERIAL_2 = ITEMS.register("awareness_material_2",
             () -> new MaterialItem(new Item.Properties().stacksTo(64),
                     materialTooltip("tooltip.icy_punishing.awareness_material.desc", "tooltip.icy_punishing.awareness_material.lore", "tooltip.icy_punishing.awareness_material.obtain")));
@@ -639,7 +656,6 @@ public class ModItems {
             () -> new MaterialItem(new Item.Properties().stacksTo(64),
                     materialTooltip("tooltip.icy_punishing.awareness_material.desc", "tooltip.icy_punishing.awareness_material.lore", "tooltip.icy_punishing.awareness_material.obtain")));
 
-    // 武器强化素材 II/III/IV（共用 tooltip）
     public static final DeferredHolder<Item, Item> WEAPON_MATERIAL_2 = ITEMS.register("weapon_material_2",
             () -> new MaterialItem(new Item.Properties().stacksTo(64),
                     materialTooltip("tooltip.icy_punishing.weapon_material.desc", "tooltip.icy_punishing.weapon_material.lore", "tooltip.icy_punishing.weapon_material.obtain")));
@@ -650,7 +666,6 @@ public class ModItems {
             () -> new MaterialItem(new Item.Properties().stacksTo(64),
                     materialTooltip("tooltip.icy_punishing.weapon_material.desc", "tooltip.icy_punishing.weapon_material.lore", "tooltip.icy_punishing.weapon_material.obtain")));
 
-    // 武器突破核心·初/高
     public static final DeferredHolder<Item, Item> WEAPON_BREAKTHROUGH_CORE_LOW = ITEMS.register("weapon_breakthrough_core_low",
             () -> new MaterialItem(new Item.Properties().stacksTo(64),
                     materialTooltip("tooltip.icy_punishing.weapon_breakthrough_core_low.desc", "tooltip.icy_punishing.weapon_breakthrough_core_low.lore", "tooltip.icy_punishing.weapon_breakthrough_core_low.obtain")));
@@ -658,12 +673,10 @@ public class ModItems {
             () -> new MaterialItem(new Item.Properties().stacksTo(64),
                     materialTooltip("tooltip.icy_punishing.weapon_breakthrough_core_high.desc", "tooltip.icy_punishing.weapon_breakthrough_core_high.lore", "tooltip.icy_punishing.weapon_breakthrough_core_high.obtain")));
 
-    // 碎片算力
     public static final DeferredHolder<Item, Item> COMPUTE_FRAGMENT = ITEMS.register("compute_fragment",
             () -> new MaterialItem(new Item.Properties().stacksTo(64),
                     materialTooltip("tooltip.icy_punishing.compute_fragment.desc", "tooltip.icy_punishing.compute_fragment.lore", "tooltip.icy_punishing.compute_fragment.obtain")));
 
-    // 经验仓·小/中/大/特大
     public static final DeferredHolder<Item, Item> EXP_CONTAINER_SMALL = ITEMS.register("exp_container_small",
             () -> new MaterialItem(new Item.Properties().stacksTo(64),
                     materialTooltip("tooltip.icy_punishing.exp_container_small.desc", "tooltip.icy_punishing.exp_container.lore", "tooltip.icy_punishing.exp_container.obtain")));
@@ -677,7 +690,6 @@ public class ModItems {
             () -> new MaterialItem(new Item.Properties().stacksTo(64),
                     materialTooltip("tooltip.icy_punishing.exp_container_xlarge.desc", "tooltip.icy_punishing.exp_container.lore", "tooltip.icy_punishing.exp_container.obtain")));
 
-    // 螺母包·小/中/大/特大/超大（Shift+左键提交为升级货币）
     public static final DeferredHolder<Item, Item> NUT_PACK_SMALL = ITEMS.register("nut_pack_small",
             () -> new MaterialItem(new Item.Properties().stacksTo(64),
                     materialTooltip("tooltip.icy_punishing.nut_pack_small.desc", "tooltip.icy_punishing.nut_pack.lore", "tooltip.icy_punishing.nut_pack.obtain")));
@@ -694,7 +706,6 @@ public class ModItems {
             () -> new MaterialItem(new Item.Properties().stacksTo(64),
                     materialTooltip("tooltip.icy_punishing.nut_pack_xxlarge.desc", "tooltip.icy_punishing.nut_pack.lore", "tooltip.icy_punishing.nut_pack.obtain")));
 
-    // 技能点——放入强化界面中央槽位提交，用于专属武器技能升级
     public static final DeferredHolder<Item, Item> SKILL_POINT = ITEMS.register("skill_point",
             () -> new MaterialItem(new Item.Properties().stacksTo(64),
                     materialTooltip("tooltip.icy_punishing.skill_point.desc", "tooltip.icy_punishing.skill_point.lore", "tooltip.icy_punishing.skill_point.obtain")));
@@ -758,7 +769,6 @@ public class ModItems {
         return set;
     }
 
-    /** 材料 tooltip：描述、空行、背景故事、空行、获取方法。 */
     private static List<Component> materialTooltip(String descKey, String loreKey, String obtainKey) {
         return List.of(
                 Component.translatable(descKey).withStyle(ChatFormatting.GRAY),
@@ -769,7 +779,6 @@ public class ModItems {
         );
     }
 
-    /** 不含描述行的材料 tooltip（螺母包等使用）。 */
     private static List<Component> materialTooltipNoDesc(String loreKey, String obtainKey) {
         return List.of(
                 Component.translatable(loreKey).withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC),
@@ -860,42 +869,14 @@ public class ModItems {
 
             @Override
             public void remove(LivingEntity entity) {}
-
-            public float onAttackFortitude(boolean hasFortitude) {
-                return hasFortitude ? 1.05f : 1.0f;
-            }
         });
 
         CUNNINGHAM_SET.addEffect(new SetEffect(ResourceLocation.fromNamespaceAndPath(IcyPunishing.MODID, "cunningham_4pc"), 4) {
-            private int cooldown = 0;
-            private boolean hasShield = false;
-
-            @Override
-            public void tick(LivingEntity entity, int equippedCount) {
-                if (cooldown > 0) cooldown--;
-                if (hasShield && cooldown == 0) hasShield = false;
-            }
-
             @Override
             public void apply(LivingEntity entity, int equippedCount) {}
 
             @Override
             public void remove(LivingEntity entity) {}
-
-            public void onHit(LivingEntity entity) {
-                if (cooldown == 0) {
-                    hasShield = true;
-                    cooldown = 5 * 20;
-                }
-            }
-
-            public float reduceDamage(float damage) {
-                if (hasShield) {
-                    hasShield = false;
-                    return damage * 0.7f;
-                }
-                return damage;
-            }
         });
 
         ALICE_SET.addEffect(new SetEffect(ResourceLocation.fromNamespaceAndPath(IcyPunishing.MODID, "alice_2pc"), 2) {
@@ -1034,10 +1015,6 @@ public class ModItems {
 
             @Override
             public void remove(LivingEntity entity) {}
-
-            public float getDamageBonus() {
-                return 1.05f;
-            }
         });
 
         NIMITZ_SET.addEffect(new SetEffect(ResourceLocation.fromNamespaceAndPath(IcyPunishing.MODID, "nimitiz_6pc"), 6) {
@@ -1046,11 +1023,6 @@ public class ModItems {
 
             @Override
             public void remove(LivingEntity entity) {}
-
-            @Override
-            public float getMinionDamageBonus() {
-                return 1.1f;
-            }
         });
 
         AIFU_SET.addEffect(new SetEffect(ResourceLocation.fromNamespaceAndPath(IcyPunishing.MODID, "aifu_2pc"), 2) {

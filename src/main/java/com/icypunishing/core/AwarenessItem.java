@@ -15,9 +15,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.level.Level;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
@@ -80,14 +77,6 @@ public class AwarenessItem extends Item implements IPortraitProvider, IUpgradeab
         return slotIndex;
     }
 
-    @Override
-    public InteractionResultHolder<ItemStack> use(Level level, net.minecraft.world.entity.player.Player player, InteractionHand hand) {
-        if (!level.isClientSide) {
-            UpgradeUIHelper.openUpgradeMenu(player);
-        }
-        return InteractionResultHolder.success(player.getItemInHand(hand));
-    }
-
     public boolean isUpperSlot() {
         return slotIndex < 3;
     }
@@ -113,7 +102,8 @@ public class AwarenessItem extends Item implements IPortraitProvider, IUpgradeab
 
     public int getHealth(ItemStack stack) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        int base = tag.getInt(TAG_HEALTH);
+        int base = tag.contains(TAG_HEALTH) ? tag.getInt(TAG_HEALTH)
+                : (set.getStats() != null ? set.getStats().getMinHealth() : 0);
         if (tag.contains(TAG_UPGRADE_STATS)) {
             return getUpgradeStats(stack).map(stats -> {
                 var attr = stats.statMap.get("health");
@@ -125,7 +115,8 @@ public class AwarenessItem extends Item implements IPortraitProvider, IUpgradeab
 
     public int getAttack(ItemStack stack) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        int base = tag.getInt(TAG_ATTACK);
+        int base = tag.contains(TAG_ATTACK) ? tag.getInt(TAG_ATTACK)
+                : (set.getStats() != null ? set.getStats().getMinAttack() : 0);
         if (tag.contains(TAG_UPGRADE_STATS)) {
             return getUpgradeStats(stack).map(stats -> {
                 var attr = stats.statMap.get("attack");
@@ -137,7 +128,8 @@ public class AwarenessItem extends Item implements IPortraitProvider, IUpgradeab
 
     public int getDefense(ItemStack stack) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        int base = tag.getInt(TAG_DEFENSE);
+        int base = tag.contains(TAG_DEFENSE) ? tag.getInt(TAG_DEFENSE)
+                : (set.getStats() != null ? set.getStats().getMinDefense() : 0);
         if (tag.contains(TAG_UPGRADE_STATS)) {
             return getUpgradeStats(stack).map(stats -> {
                 var attr = stats.statMap.get("defense");
@@ -149,7 +141,8 @@ public class AwarenessItem extends Item implements IPortraitProvider, IUpgradeab
 
     public int getCriticalStrike(ItemStack stack) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        int base = tag.getInt(TAG_CRITICAL_STRIKE);
+        int base = tag.contains(TAG_CRITICAL_STRIKE) ? tag.getInt(TAG_CRITICAL_STRIKE)
+                : (set.getStats() != null ? set.getStats().getMinCriticalStrike() : 0);
         if (tag.contains(TAG_UPGRADE_STATS)) {
             return getUpgradeStats(stack).map(stats -> {
                 var attr = stats.statMap.get("critical_strike");
@@ -159,7 +152,6 @@ public class AwarenessItem extends Item implements IPortraitProvider, IUpgradeab
         return base;
     }
 
-    // 1.21.1 中 ICurioItem 直接在 Item 上实现，无需 initCapabilities
     @Override
     public void curioTick(SlotContext slotContext, ItemStack stack) {
         set.tickEffects(slotContext.entity());
@@ -304,7 +296,7 @@ public class AwarenessItem extends Item implements IPortraitProvider, IUpgradeab
     }
 
     private void applyBaseStats(LivingEntity entity, ItemStack stack) {
-        if (!stack.has(DataComponents.CUSTOM_DATA)) {
+        if (!entity.level().isClientSide && !stack.has(DataComponents.CUSTOM_DATA)) {
             initRandomStats(stack);
         }
 
@@ -406,10 +398,6 @@ public class AwarenessItem extends Item implements IPortraitProvider, IUpgradeab
 
     @Override
     public Optional<AwarenessUpgradeStats> getUpgradeStats(ItemStack stack) {
-        if (!stack.has(DataComponents.CUSTOM_DATA)) {
-            initRandomStats(stack);
-        }
-
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (!tag.contains(TAG_UPGRADE_STATS)) {
             AwarenessUpgradeStats stats = new AwarenessUpgradeStats(getRank());
@@ -420,7 +408,6 @@ public class AwarenessItem extends Item implements IPortraitProvider, IUpgradeab
                 stats.addAttribute("attack", getAttack(stack));
                 stats.addAttribute("defense", getDefense(stack));
             }
-            setUpgradeStats(stack, stats);
             return Optional.of(stats);
         }
 
@@ -477,10 +464,6 @@ public class AwarenessItem extends Item implements IPortraitProvider, IUpgradeab
 
     @Override
     public boolean tryUpgrade(ItemStack stack, net.minecraft.world.entity.player.Player player) {
-        if (!stack.has(DataComponents.CUSTOM_DATA)) {
-            initRandomStats(stack);
-        }
-
         AwarenessUpgradeStats stats = getUpgradeStats(stack).orElseGet(() -> {
             AwarenessUpgradeStats newStats = new AwarenessUpgradeStats(getRank());
             if (isUpperSlot()) {
@@ -490,11 +473,9 @@ public class AwarenessItem extends Item implements IPortraitProvider, IUpgradeab
                 newStats.addAttribute("attack", getAttack(stack));
                 newStats.addAttribute("defense", getDefense(stack));
             }
-            setUpgradeStats(stack, newStats);
             return newStats;
         });
 
-        // 升级只消耗强化素材（UpgradeMenu 中已扣除），不消耗经验
         if (!AwarenessUpgradeManager.canUpgrade(stats)) {
             return false;
         }
@@ -534,10 +515,6 @@ public class AwarenessItem extends Item implements IPortraitProvider, IUpgradeab
 
     @Override
     public boolean tryBreakthrough(ItemStack stack, net.minecraft.world.entity.player.Player player, List<ItemStack> materials) {
-        if (!stack.has(DataComponents.CUSTOM_DATA)) {
-            initRandomStats(stack);
-        }
-
         return getUpgradeStats(stack).map(stats -> {
             boolean success = AwarenessUpgradeManager.tryBreakthrough(stats, player, materials, getAttributeGrowthFunctions());
             if (success) {
